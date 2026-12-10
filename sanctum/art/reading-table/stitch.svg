@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 140" fill="none" stroke="#c6a674" stroke-width="1"><!-- Floral embroidery curls away from each corner of the cloth. -->
+<defs><path id="sprig" d="M0 0Q15-7 32-6Q48-4 62-15M14-5Q11-13 6-14Q7-7 14-5ZM26-6Q22-13 19-16Q27-13 29-6M33-6Q39-1 44-1Q41-7 35-7M41-7Q43-16 48-18Q48-11 44-8M51-9Q60-6 63-8Q58-12 54-11"/><path id="star" d="M0-5Q.5-.5 4 0Q.5.5 0 5Q-.5.5-4 0Q-.5-.5 0-5Z"/></defs>
+<path d="M4 123Q11 86 13 54Q12 23 25 15Q35 6 62 11Q103 17 161 7M7 79Q18 76 16 62M33 12Q37 24 48 20M88 13Q101 5 113 7" opacity=".8"/>
+<use href="#sprig" transform="translate(22 16) rotate(22)"/><use href="#sprig" transform="translate(14 35) rotate(97) scale(.85)"/><use href="#sprig" transform="translate(84 13) rotate(4) scale(.8)"/>
+<path d="M22 18Q38 22 39 36Q35 41 29 38Q25 32 30 25Q36 22 46 27" opacity=".65"/><use href="#star" transform="translate(49 35)"/><use href="#star" transform="translate(24 88) scale(.6)"/><use href="#star" transform="translate(138 14) scale(.5)"/><circle cx="64" cy="27" r="1"/><circle cx="36" cy="49" r="1"/><circle cx="104" cy="23" r=".65"/></svg>
