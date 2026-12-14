@@ -24,3 +24,7 @@ body .episode .open:hover{background:#294f45} /* Confirm a pointer is over the l
 } /* Larger windows retain the two-column spread. */
 @media(max-width:365px){.mvp-brand{gap:7px}.mvp-brand b{font-size:20px}.mvp-brand img{width:63px}} /* Leave enough room to open the existing phone menu. */
 
+
+.artifact-pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:clamp(20px,4vw,48px);margin-top:24px} /* Give both tools space, stacking on phones. */
+.artifact-pair img{display:block;width:100%;height:auto;border-radius:4px;box-shadow:0 6px 16px #462d1b25} /* Preserve the full illustrated exercise. */
+.artifact-pair h3{margin:18px 0 0;font:600 clamp(23px,2vw,29px)/1.12 var(--head);color:#163f37} /* Carry the existing heading hierarchy through both tools. */
