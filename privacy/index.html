@@ -13,7 +13,10 @@
 -->
 <html lang="en">
 <head>
-<script async src="../assets/analytics.js"></script>
+<script data-portfolio-language src="/assets/portfolio-language.js?v=1"></script><!-- Only public destinations follow the reader’s browser language. -->
+<link rel="alternate" hreflang="es-MX" href="https://aerolex.dev/es/privacy/"><!-- Direct access to the Mexican edition. -->
+<link rel="alternate" hreflang="en" href="https://aerolex.dev/privacy/"><!-- Preserve the English original. -->
+<script async src="/assets/analytics.js?v=consent-mx-1"></script>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
 <title>Privacy · AeroLex</title>
@@ -29,21 +32,23 @@
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta name="twitter:card" content="summary" />
-<link rel="icon" type="image/svg+xml" href="/assets/brand/cabin-wing.svg" />
-<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon/favicon-32.png?v=53" />
-<link rel="apple-touch-icon" href="/assets/favicon/apple-touch-icon.png?v=53" />
 <link rel="stylesheet" href="../assets/scene.css" />
 <style>
   .privacy-links { display: flex; flex-wrap: wrap; gap: 10px 24px; margin: 22px 0 0; }
   .privacy-app { border-top: 1px solid var(--line); padding-top: 32px; margin: 36px 0; scroll-margin-top: 24px; }
   .privacy-app h3 { color: var(--ink); font-size: 17px; margin: 25px 0 8px; }
 </style>
+
+<link rel="icon" type="image/svg+xml" href="/assets/portfolio/mark.svg?v=airship-1"><!-- Use the same full airship on the tab. -->
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon/favicon-32.png?v=airship-1"><!-- Supply a raster fallback. -->
+<link rel="apple-touch-icon" href="/assets/favicon/apple-touch-icon.png?v=airship-1"><!-- Match the phone shortcut. -->
+<link rel="stylesheet" href="/assets/brand/airship-navigation.css?v=1"><!-- Scope the short menu and sea-level footer to the portfolio. -->
 </head>
 <body>
 
 <header class="top">
   <div class="wrap">
-    <a href="/" class="mark">AEROLEX</a>
+    <a href="/" class="mark"><img src="/assets/brand/aerolex-airship-b.webp" alt="" width="150" height="49">AEROLEX</a><!-- The privacy notice links back to the same map. -->
     <span class="mark-sub">Privacy notice</span><!-- 2026-11-12: was "The Scene & The Sanctum" -->
   </div>
 </header>
@@ -150,7 +155,11 @@
         erasure.
       </p>
       <p>For account or privacy questions, contact <a href="mailto:noah@aerolex.dev">noah@aerolex.dev</a>.</p>
-    </section>
+    <h3>Private readings between friends</h3><!-- Explain the opt-in trial before a reader posts. -->
+    <p>Two invited adults can exchange readings. Your chosen name appears on a request. If you choose to show your Sun, rising and Moon signs, only accepted friends see them. Your birth date, time and location stay out of the conversation. A friend request expires after seven days.</p>
+    <p>Each reading goes to one accepted friend. The face-up cards are included. You choose whether to include the question and circles, and whether to allow replies. Your private notes, photos and recordings stay out of the copy. Neither the conversation nor its replies appear in a public feed.</p>
+    <p>When you post a paper or voice reply, AeroLex stores the contribution with your name, its time and its position for the two readers. You can remove your own replies. Stop sharing to delete that conversation for both readers. Removing a friend deletes all conversations between you. Neither action removes your original book. A deletion made elsewhere takes effect here after your book syncs. Copies people saved independently may remain.</p>
+</section>
 
     <h2>What the analytics capture</h2>
     <ul>
@@ -176,8 +185,7 @@
       <code>_ga_KKEJ0GQJ9Z</code>) used to tell new visitors from returning ones. If you decline, this site does not load Google Analytics. The site works identically either way.
     </p>
     <p>
-      To change your mind, use <a href="#" data-action="cookie-settings">Cookie settings</a> in the
-      map menu or the footer of a portfolio page, or clear browser data for aerolex.dev.
+      To change your mind, use <a href="#" data-action="cookie-settings">Cookie settings</a> at the bottom of the map or any portfolio page, or clear browser data for aerolex.dev.<!-- The map now has a footer. -->
     </p>
 
     <h2>Where the data goes</h2>

@@ -1,0 +1,29 @@
+/* Use the complete December airship beside the wordmark and give its wing room. */
+.mvp-head .mvp-brand img { width:clamp(86px,8.5vw,120px); height:auto; } /* Keep the same proportions as the original artwork. */
+.mvp-head .mvp-nav > a > svg:first-child { width:22px; height:22px; stroke-linecap:round; color:var(--engraving,#85521e); } /* Enlarge the five existing symbols, leaving phone arrows alone. */
+.mvp-head .mvp-nav > a[href="/"] { --engraving:#295d60; } /* Sea green helps the folded map stand out. */
+.mvp-head .mvp-nav > a[href="/projects/"] { --engraving:#85521e; } /* Brass marks the four project tiles. */
+.mvp-head .mvp-nav > a[href="/about/"] { --engraving:#6b435a; } /* Plum identifies the storybook. */
+.mvp-head .mvp-nav > a[href="/contact/"] { --engraving:#914721; } /* Terracotta distinguishes the envelope. */
+.mvp-head .mvp-nav > a[href="/resume/"] { --engraving:#35516b; } /* Blue ink identifies the résumé. */
+@media(min-width:861px){ /* Keep the links short while maintaining generous press targets. */
+  .mvp-head .mvp-nav { padding:2px 6px; gap:0; } /* Fit the original five links in the parchment strip. */
+  .mvp-head .mvp-nav > a { min-height:44px; padding:6px clamp(6px,.8vw,11px); gap:6px; } /* Control space without abbreviating the labels. */
+} /* End the wide navigation. */
+@media(max-width:860px){ /* Preserve the full illustrated menu on compact screens. */
+  .mvp-head .mvp-brand { gap:8px; } /* Keep the menu button clear. */
+  .mvp-head .mvp-brand img { width:clamp(58px,19vw,90px); } /* The complete airship stays visible beside the title. */
+  .mvp-head .mvp-nav > a > svg:first-child { width:29px; height:29px; } /* Match the phone’s larger lettering. */
+} /* End the compact navigation. */
+@media(max-width:359px){.mvp-head .mvp-brand b{font-size:20px}} /* Prevent the right edge of the title touching the menu on narrow phones. */
+body.atlas-review { position:relative; min-height:316px; } /* Preserve enough room below the islands in short landscape windows. */
+.atlas-review .atlas-privacy { position:absolute; bottom:max(6px,env(safe-area-inset-bottom)); left:50%; transform:translateX(-50%); display:flex; align-items:center; gap:1px; border-radius:24px; padding:0 6px; background:#0b3145da; box-shadow:inset 0 0 0 1px #ffedc35c; } /* Put both links in the water below the island targets, without adding a full-width strip. */
+.atlas-review .atlas-privacy a { display:inline-flex; align-items:center; min-height:44px; padding:0 13px; font:500 14px/1.1 var(--text); color:#fff5da; text-decoration:none; border-radius:24px; } /* Give each link a full phone hit area. */
+.atlas-review .atlas-privacy a+ a::before { content:""; position:absolute; height:14px; margin-left:-14px; border-left:1px solid #ffedc388; } /* Separate controls without adding punctuation to their names. */
+.atlas-review .atlas-privacy a:is(:hover,:focus-visible) { text-decoration:underline; text-underline-offset:.25em; outline-color:#fff1bd; } /* Make focus visible against the sea. */
+.mast nav[aria-label="AeroLex"] a { align-items:center; gap:6px; min-height:44px; } /* Preserve the existing two-link phone layout and three-link desktop layout. */
+.mast nav[aria-label="AeroLex"] a:not(:nth-child(2)) { display:inline-flex; } /* Preserve the Projects link’s existing phone breakpoint. */
+@media(min-width:581px){.mast nav[aria-label="AeroLex"] a:nth-child(2){display:inline-flex}} /* Display the Projects icon only when its label is displayed. */
+.mast nav[aria-label="AeroLex"] svg { width:19px; height:19px; flex:none; color:var(--gold,#efc997); } /* Carry the map symbols into the product pages. */
+@media(max-width:580px){.mast nav[aria-label="AeroLex"] a { flex-direction:column; justify-content:center; gap:1px; line-height:1.2; }} /* Stack each symbol just above its text to keep the header short. */
+.top .mark img { vertical-align:middle; width:clamp(58px,9vw,100px); height:auto; margin-right:10px; } /* Keep the privacy notice on the same full-airship identity. */

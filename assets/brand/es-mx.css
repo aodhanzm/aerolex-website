@@ -1,0 +1,17 @@
+/* Keep the same paintings and use selectable Spanish lettering on the map. */
+html[lang="es-MX"] .atlas-review h1 { width:min(50%,610px); font:700 clamp(20px,4.2vw,72px)/1 var(--wordmark); color:#ffedc3; text-shadow:0 2px 3px #253e56,0 0 1px #253e56; paint-order:stroke fill; -webkit-text-stroke:.04em #2e3544; letter-spacing:.045em; } /* Use the existing display face for the Spanish title. */
+html[lang="es-MX"] .atlas-review h1 small { display:block; font-size:.39em; line-height:1.35; letter-spacing:.1em; } /* Keep the qualifier above the same AeroLex name. */
+@media(max-aspect-ratio:1/1){html[lang="es-MX"] .atlas-review h1 { width:95%;font-size:clamp(34px,10.6vw,67px); }} /* Leave clear space above Witchful on portrait screens. */
+html[lang="es-MX"] .mvp-head .mvp-nav > a[href="/es/"] { --engraving:#295d60; } /* Match the map icon on both versions. */
+html[lang="es-MX"] .mvp-head .mvp-nav > a[href="/es/about/"] { --engraving:#6b435a; } /* Keep the plum story icon. */
+html[lang="es-MX"] .mvp-head .mvp-nav > a[href="/es/contact/"] { --engraving:#914721; } /* Keep the terracotta envelope. */
+html[lang="es-MX"] .mvp-head .mvp-nav > a[href="/es/resume/"] { --engraving:#35516b; } /* Keep the blue résumé icon. */
+html[lang="es-MX"] .mvp-foot nav,html[lang="es-MX"] .doc-bar,html[lang="es-MX"] .doc-actions,html[lang="es-MX"] .secondary,html[lang="es-MX"] footer nav { flex-wrap:wrap; } /* Allow longer Spanish actions to wrap on phones. */
+html[lang="es-MX"] .mvp-foot nav { gap:8px 18px; } /* Keep the footer labels easy to scan. */
+html[lang="es-MX"] .episode .words,html[lang="es-MX"] .episode .artifacts,html[lang="es-MX"] .hq-open-stories article { overflow-wrap:anywhere; } /* Compact screens should keep long text inside the paper. */
+@media(max-width:600px){html[lang="es-MX"] .mvp-foot nav a { min-height:44px;display:inline-flex;align-items:center; } html[lang="es-MX"] .hq-hero {flex-wrap:wrap;} html[lang="es-MX"] .doc-actions,html[lang="es-MX"] .doc-switch {max-width:100%;} } /* Keep the actions within the available width. */
+@media print { /* Preserve two readable CV pages in Spanish on both Letter and A4. */
+  html[lang="es-MX"] .doc-cv .sheet .job li,html[lang="es-MX"] .doc-cv .sheet .job p.job-text { font-size:9.15pt;line-height:1.19;margin-bottom:1pt; } /* Use the available paper for the longer work history. */
+  html[lang="es-MX"] .doc-cv .sheet .job {margin-top:5pt;margin-bottom:4pt;} /* Keep work history entries together. */
+  html[lang="es-MX"] .doc-cv .sheet .job ul {margin-top:2pt;} /* Tie each achievement to its heading. */
+} /* End the Spanish print changes. */
