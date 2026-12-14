@@ -14,15 +14,16 @@
         var r = document.documentElement;
         r.dataset.readFont = d.readFont === "plex" ? "plex" : "cormorant";
         r.dataset.lineSpacing = d.lineSpacing === "roomy" ? "roomy" : "normal";
-        r.dataset.appearance = d.appearance === "night" || d.appearance === "day" ? d.appearance : "auto";
+        r.dataset.appearance = d.appearance === "day" || d.appearance === "auto" ? d.appearance : "night"; // Night unless Day or "follow the device" was chosen (NZ, 12 Dec 2026).
         r.dataset.motion = d.motion === "reduce" ? "reduce" : "auto";
         if (typeof d.textScale === "number") r.style.setProperty("--text-scale", String(Math.min(1.4, Math.max(0.85, d.textScale))));
       } catch (e) {
         /* storage blocked: the stylesheet's defaults apply */
       }
     </script>
-    <script type="module" crossorigin src="/sanctum/coven/assets/index-DB5236iR.js"></script>
-    <link rel="stylesheet" crossorigin href="/sanctum/coven/assets/index-CkzYrDFw.css">
+    <script type="module" crossorigin src="/sanctum/coven/assets/index-Bg9t6F0Y.js"></script>
+    <link rel="modulepreload" crossorigin href="/sanctum/coven/assets/rolldown-runtime-WkwZ5CU-.js">
+    <link rel="stylesheet" crossorigin href="/sanctum/coven/assets/index-DSfXsuSZ.css">
   </head>
   <body>
     <div id="root"></div>

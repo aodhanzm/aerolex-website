@@ -27,9 +27,9 @@
         /* storage blocked: the stylesheet's defaults apply */
       }
     </script>
-    <script type="module" crossorigin src="/witchful/guest/assets/index-DVZ3lidR.js"></script>
+    <script type="module" crossorigin src="/witchful/guest/assets/index-Bv9RKSJq.js"></script>
     <link rel="modulepreload" crossorigin href="/witchful/guest/assets/rolldown-runtime-WkwZ5CU-.js">
-    <link rel="stylesheet" crossorigin href="/witchful/guest/assets/index-DIGIYr4w.css">
+    <link rel="stylesheet" crossorigin href="/witchful/guest/assets/index-B90pRMWZ.css">
   </head>
   <body>
     <div id="root"></div><!-- This layer paints before the app loads and vanishes once the room is ready. -->
@@ -100,13 +100,14 @@
         screen.querySelector(".deck").append(card); // Add each one above the last.
       } // All eleven backs are in place.
     } // The other scenes need no cards.
+    const pattern = document.createElement("template"); pattern.id="wf-pattern"; pattern.content.append(screen.cloneNode(true)); document.body.append(pattern); // Keep the selected animation available during later room changes.
     const still = matchMedia("(prefers-reduced-motion: reduce)").matches || document.documentElement.dataset.motion === "reduce"; // Respect both motion choices.
     const start = performance.now(); // Count real loading time towards the animation.
     const finish = () => { // Release the controls as soon as the screen fades.
       if (!screen.isConnected) return; // A tap may already have removed the layer.
       observer.disconnect(); // Watch only the first render.
       root.inert = false; // Keyboard navigation can now reach the room.
-      screen.style.pointerEvents = "none"; // Pass taps through while fading.
+      screen.dataset.fading="true";screen.style.pointerEvents = "none"; // Pass taps through while fading.
       screen.style.opacity = "0"; // Show the painting underneath.
       setTimeout(() => screen.remove(),still ? 0 : 280); // Stop all animation after the fade.
     }; // End the handoff.
@@ -116,8 +117,8 @@
       observer.disconnect(); // Later room changes never replay the opening.
       const image = root.querySelector(".wf-scene"); // On arrival, allow the full painting to decode.
       const wait = ms => new Promise(resolve => setTimeout(resolve,ms)); // Bound the time spent waiting for pictures.
-      const art = image ? Promise.race([image.decode().catch(() => {}),wait(4500)]) : Promise.resolve(); // Slow or missing art never prevents navigation.
-      const duration = still ? 0 : choices.includes(requested) ? 3900 : location.hash && location.hash !== "#/entrance" ? 0 : 1900; // A direct room link opens promptly and a sample link plays a full cycle.
+      const art = image ? Promise.race([image.decode().catch(() => {}),wait(300)]) : Promise.resolve(); // Slow or missing art never prevents navigation.
+      const duration = still ? 0 : choices.includes(requested) ? 3900 : 0; // A direct room link opens promptly and a sample link plays a full cycle.
       Promise.all([art,wait(Math.max(0,duration-(performance.now()-start)))]).then(finish); // Reveal the prepared room.
       screen.addEventListener("click",finish,{once:true}); // A tap skips the rest once the room is usable.
     }); // End the first-render observer.

@@ -1,1 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 38" fill="none"><path d="m3 33 13-22 13 22H3Zm13 0L29 4l16 29H31L20 15M28 7l-4 9" stroke="#d2b379" stroke-width="1.5" stroke-linejoin="round"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="AeroLex"><!-- The forward wing and two windows from the airship study. -->
+<defs><linearGradient id="gold" x2="0.35" y2="1"><stop stop-color="#ffe4a0"/><stop offset="1" stop-color="#d58420"/></linearGradient></defs><!-- Brass catches sunlight along the leading edge. -->
+<g stroke="#452300" stroke-width="1.8" stroke-linejoin="round"><path fill="url(#gold)" d="M4 7C15 18 31 12 43 16C61 21 68 39 56 48L54 56Q54 59 50 59H33Q29 59 29 55L27 48L17 41L45 40Z"/><!-- The outer wing curves into the cabin. -->
+<path fill="#fff1d2" d="M4 7C15 19 39 10 51 24Q57 30 55 38Q48 25 24 24Q8 24 4 7Z"/><!-- The upper feather. -->
+<path fill="#ee9c2c" d="M2 18C18 27 38 16 54 37Q37 30 25 35C15 35 4 31 2 18Z"/><!-- The middle feather. -->
+<path fill="#c14c29" d="M6 32C23 38 31 28 46 33Q53 35 54 41Q46 38 34 42Q15 49 6 32Z"/><!-- The long terracotta feather. -->
+<path fill="#402003" d="M28 46Q39 44 55 46L54 55H29Z"/><!-- A dark frame keeps the lit cabin distinct at sixteen pixels. --></g>
+<path fill="#fff6d8" d="M32 49Q32 47 35.8 47T39.5 49V54H32ZM43 49Q43 47 46.8 47T50.5 49V54H43Z"/><!-- Two lit windows. --></svg>
