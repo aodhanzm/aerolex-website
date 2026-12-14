@@ -2,14 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><!-- Read accented names and punctuation before the language check. -->
-<script> // Choose a public language locally, without reading any invitation or authentication value.
-(() => { // Direct Spanish links work on any device. An English bookmark may request the original.
-  const language=new URLSearchParams(location.search).get("lang"); // This is the only supported parameter on the invitation.
-  const spanish=document.documentElement.lang==="es-MX"; // The URL and the document have a matching language.
-  if(spanish&&language==="en"){location.replace("/witchful/beta/?lang=en");return;} // Never pass tokens or other query values to the alternate language.
-  if(!spanish&&language!=="en"&&(language==="es"||/^es(?:-|$)/i.test(navigator.languages?.[0]||navigator.language||"en")))location.replace("/es/witchful/beta/"); // Fall back to English on unsupported browsers.
-})(); // No tracking, cookies, code collection or automatic sign-in.
-</script>
+<script src="/assets/portfolio-language.js?v=20261214-switch"></script><!-- Keep language choices outside account and invitation links. -->
 <link rel="alternate" hreflang="es-MX" href="https://aerolex.dev/es/witchful/beta/"><!-- Direct access to the Mexican edition. -->
 <link rel="alternate" hreflang="en" href="https://aerolex.dev/witchful/beta/"><!-- Preserve the English original. -->
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -23,12 +16,13 @@
 <link rel="preload" href="/assets/fonts/cormorant-garamond-400-700-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/dm-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
 
-<link rel="icon" type="image/svg+xml" href="/assets/portfolio/mark.svg?v=airship-1"><!-- Use the same full airship on the tab. -->
-<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon/favicon-32.png?v=airship-1"><!-- Supply a raster fallback. -->
-<link rel="apple-touch-icon" href="/assets/favicon/apple-touch-icon.png?v=airship-1"><!-- Match the phone shortcut. -->
-<link rel="stylesheet" href="/assets/brand/airship-navigation.css?v=1"><!-- Scope the short menu and sea-level footer to the portfolio. -->
+<link rel="icon" type="image/svg+xml" href="/assets/portfolio/mark.svg?v=20261214-full"><!-- Use the same full airship on the tab. -->
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon/favicon-32.png?v=20261214-full"><!-- Supply a raster fallback. -->
+<link rel="apple-touch-icon" href="/assets/favicon/apple-touch-icon.png?v=20261214-full"><!-- Match the phone shortcut. -->
+<link rel="stylesheet" href="/assets/brand/airship-navigation.css?v=20261214-switch"><!-- Scope the short menu and sea-level footer to the portfolio. -->
 <meta name="referrer" content="no-referrer"><!-- Keep the invitation address out of the account request. -->
 <link rel="stylesheet" href="/witchful/beta/invitation.css"><!-- The two languages share one invitation design. -->
+<link rel="icon" type="image/png" sizes="512x512" href="/assets/favicon/icon-512.png?v=20261214-full"><!-- Use the same complete ship on bookmarked pages. -->
 </head>
 <body id="top">
 <a class="skip" href="#main">Skip to content</a>

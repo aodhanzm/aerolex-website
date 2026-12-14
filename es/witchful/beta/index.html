@@ -3,14 +3,7 @@
 <html lang="es-MX">
 <head>
 <meta charset="utf-8"><!-- Read accented names and punctuation before the language check. -->
-<script> // Choose a public language locally, without reading any invitation or authentication value.
-(() => { // Direct Spanish links work on any device. An English bookmark may request the original.
-  const language=new URLSearchParams(location.search).get("lang"); // This is the only supported parameter on the invitation.
-  const spanish=document.documentElement.lang==="es-MX"; // The URL and the document have a matching language.
-  if(spanish&&language==="en"){location.replace("/witchful/beta/?lang=en");return;} // Never pass tokens or other query values to the alternate language.
-  if(!spanish&&language!=="en"&&(language==="es"||/^es(?:-|$)/i.test(navigator.languages?.[0]||navigator.language||"en")))location.replace("/es/witchful/beta/"); // Fall back to English on unsupported browsers.
-})(); // No tracking, cookies, code collection or automatic sign-in.
-</script>
+<script src="/assets/portfolio-language.js?v=20261214-switch"></script><!-- Keep language choices outside account and invitation links. -->
 <link href="https://aerolex.dev/es/witchful/beta/" hreflang="es-MX" rel="alternate"/><!-- Direct access to the Mexican edition. -->
 <link href="https://aerolex.dev/witchful/beta/" hreflang="en" rel="alternate"/><!-- Preserve the English original. -->
 <meta content="width=device-width,initial-scale=1" name="viewport"/>
@@ -22,18 +15,19 @@
 <link as="font" crossorigin="" href="/assets/fonts/cinzel-400-700-latin.woff2" rel="preload" type="font/woff2"/>
 <link as="font" crossorigin="" href="/assets/fonts/cormorant-garamond-400-700-latin.woff2" rel="preload" type="font/woff2"/>
 <link as="font" crossorigin="" href="/assets/fonts/dm-sans-latin.woff2" rel="preload" type="font/woff2"/>
-<link href="/assets/portfolio/mark.svg?v=airship-1" rel="icon" type="image/svg+xml"/><!-- Use the same full airship on the tab. -->
-<link href="/assets/favicon/favicon-32.png?v=airship-1" rel="icon" sizes="32x32" type="image/png"/><!-- Supply a raster fallback. -->
-<link href="/assets/favicon/apple-touch-icon.png?v=airship-1" rel="apple-touch-icon"/><!-- Match the phone shortcut. -->
-<link href="/assets/brand/airship-navigation.css?v=1" rel="stylesheet"/><!-- Scope the short menu and sea-level footer to the portfolio. -->
+<link href="/assets/portfolio/mark.svg?v=20261214-full" rel="icon" type="image/svg+xml"/><!-- Use the same full airship on the tab. -->
+<link href="/assets/favicon/favicon-32.png?v=20261214-full" rel="icon" sizes="32x32" type="image/png"/><!-- Supply a raster fallback. -->
+<link href="/assets/favicon/apple-touch-icon.png?v=20261214-full" rel="apple-touch-icon"/><!-- Match the phone shortcut. -->
+<link href="/assets/brand/airship-navigation.css?v=20261214-switch" rel="stylesheet"/><!-- Scope the short menu and sea-level footer to the portfolio. -->
 <link href="/assets/brand/es-mx.css?v=1" rel="stylesheet"/><meta name="referrer" content="no-referrer"><!-- Keep the invitation address out of the account request. -->
 <link rel="stylesheet" href="/witchful/beta/invitation.css"><!-- The two languages share one invitation design. -->
+<link rel="icon" type="image/png" sizes="512x512" href="/assets/favicon/icon-512.png?v=20261214-full"><!-- Use the same complete ship on bookmarked pages. -->
 </head>
 <body id="top">
 <a class="skip" href="#main">Saltar al contenido</a>
 <header class="mast"><div class="wrap">
-<a aria-label="Mapa de AeroLex" class="brand" href="/"><img alt="" height="49" src="/assets/brand/aerolex-airship-b.webp" width="150"/><!-- Keep the original airship beside the name. -->AeroLex</a>
-<nav aria-label="AeroLex"><a href="/"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="1.6" viewBox="0 0 24 24"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z"></path><path d="M9 4v14M15 6v14"></path></svg>Mapa</a><a href="/projects/"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="1.6" viewBox="0 0 24 24"><rect height="7" rx="1" width="8" x="3" y="4"></rect><rect height="7" rx="1" width="8" x="13" y="4"></rect><rect height="7" rx="1" width="8" x="3" y="13"></rect><rect height="7" rx="1" width="8" x="13" y="13"></rect></svg>Proyectos</a><a href="/hq/"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewBox="0 0 24 24"><path d="m2 10 10-7 10 7H2ZM5 13v6m5-6v6m4-6v6m5-6v6M2 21h20"></path></svg>AeroLex HQ</a></nav><!-- Identify each destination independently of colour. -->
+<a aria-label="Mapa de AeroLex" class="brand" href="/es/"><img alt="" height="49" src="/assets/brand/aerolex-airship-b.webp" width="150"/><!-- Keep the original airship beside the name. -->AeroLex</a>
+<nav aria-label="AeroLex"><a href="/es/"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="1.6" viewBox="0 0 24 24"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z"></path><path d="M9 4v14M15 6v14"></path></svg>Mapa</a><a href="/es/projects/"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="1.6" viewBox="0 0 24 24"><rect height="7" rx="1" width="8" x="3" y="4"></rect><rect height="7" rx="1" width="8" x="13" y="4"></rect><rect height="7" rx="1" width="8" x="3" y="13"></rect><rect height="7" rx="1" width="8" x="13" y="13"></rect></svg>Proyectos</a><a href="/es/hq/"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewBox="0 0 24 24"><path d="m2 10 10-7 10 7H2ZM5 13v6m5-6v6m4-6v6m5-6v6M2 21h20"></path></svg>AeroLex HQ</a></nav><!-- Identify each destination independently of colour. -->
 </div></header>
 <main id="main" class="invitation"><!-- A visitor can read every step without using an account. -->
   <section class="hero" aria-labelledby="name"><!-- Reuse Witchful’s public cottage and the original AeroLex airship above it. -->

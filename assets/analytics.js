@@ -99,7 +99,7 @@
     f.src = '/assets/analytics-frame.html'; document.body.appendChild(f); // Request our own empty page before any third-party script.
   } // End measurement startup.
   const spanish = document.documentElement.lang?.toLowerCase().startsWith('es'); // Preserve the choice controls for older Spanish pages.
-  const words = spanish ? ['¿Permites que AeroLex use Google Analytics para contar visitas y clics?', 'Rechazar','Aceptar','Privacidad','Ajustes de privacidad','La analítica está desactivada aquí.','Cerrar'] : ['May I use Google Analytics to count page visits and clicks on this site?', 'Reject','Accept','Privacy','Cookie settings','Analytics is off on this page.','Close']; // Explain the choice in the visitor's language.
+  const words = spanish ? ['¿Permites que AeroLex use Google Analytics para contar visitas y clics?', 'Rechazar','Aceptar','Privacidad','Configurar cookies','En esta página no se recopilan estadísticas.','Cerrar'] : ['May I use Google Analytics to count page visits and clicks on this site?', 'Reject','Accept','Privacy','Cookie settings','Analytics is off on this page.','Close']; // Explain the choice in the visitor's language.
   function dismiss() { // Return space and keyboard focus to the page after the choice.
     observer?.disconnect(); observer = null; // Release the banner size observer.
     document.getElementById('aerolex-consent')?.remove(); // Remove the notice from the page.
@@ -118,7 +118,7 @@
     box.setAttribute('role','region'); box.setAttribute('aria-label',words[4]); // This is a nonmodal preference region.
     const inner = document.createElement('div'); inner.className = 'cb-inner'; // Keep the existing responsive wrapper.
     const msg = document.createElement('p'); msg.className = 'cb-msg'; msg.textContent = (eligible ? words[0] : words[5]) + ' '; // Previews and private routes clearly say analytics is off.
-    const policy = document.createElement('a'); policy.href = '/privacy/'; policy.className = 'cb-link'; policy.textContent = words[3]; msg.append(policy); // Offer the full public privacy notice.
+    const policy = document.createElement('a'); policy.href = document.documentElement.lang==='es-MX' ? '/es/privacy/' : '/privacy/'; policy.className = 'cb-link'; policy.textContent = words[3]; msg.append(policy); // Offer the full public privacy notice.
     const actions = document.createElement('div'); actions.className = 'cb-actions'; // Place equal buttons together.
     function button(text, cls, click) { const b=document.createElement('button'); b.type='button'; b.className='cb-btn ' + cls; b.textContent=text; b.addEventListener('click',click); actions.append(b); return b; } // Keep both choices equally usable.
     const first = eligible ? button(words[1],'cb-decline',()=>choose('denied')) : button(words[6],'cb-close',dismiss); // Reject is as easy to find as Accept.

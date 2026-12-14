@@ -11,7 +11,7 @@ if (head && menuBtn) { // only on pages that have both
     document.querySelectorAll('main,footer').forEach(part => { part.inert = open; }); // Keep keyboard focus clear of content covered by the full-screen menu.
     if (!open) menuBtn.focus(); // Return keyboard users to the menu control when it closes.
     menuBtn.setAttribute('aria-expanded', String(open)); // tell screen readers whether it is open
-    menuBtn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu'); // and what pressing it again will do
+    menuBtn.setAttribute('aria-label', document.documentElement.lang === 'es-MX' ? (open ? 'Cerrar menú' : 'Abrir menú') : (open ? 'Close menu' : 'Open menu')); // and what pressing it again will do
     document.body.style.overflow = open ? 'hidden' : ''; // stop the page behind from scrolling while the menu is open
     menuBtn.querySelector('path').setAttribute('d', open ? 'M6 6l12 12M18 6L6 18' : 'M4 7h16M4 12h16M4 17h16'); // three lines become an ✕ while open, as in the phone design
   });

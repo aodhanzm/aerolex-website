@@ -1,0 +1,8 @@
+.laguna-design { max-width:1100px; padding:24px 0 64px; } /* Use the same parchment as the project page. */
+.laguna-design h1,.laguna-design h2 { font:700 clamp(35px,5vw,68px)/1.08 var(--head); color:var(--ink-head); margin:28px 0 12px; } /* Give the question room to breathe. */
+.laguna-design h2 { font-size:clamp(28px,3vw,40px);margin-top:0; } /* Mark each step without overwhelming screenshots. */
+.laguna-design p { line-height:1.6; max-width:62ch; font-size:18px; } /* Keep paragraphs narrow on wide displays. */
+.laguna-design .intro { font:600 clamp(21px,2.4vw,27px)/1.35 var(--head); } /* Let the story lead. */
+.laguna-design section { display:grid; grid-template-columns:1fr 1.25fr; align-items:center; gap:clamp(20px,4vw,60px); margin-block:36px; border-top:1px solid var(--rule); padding-top:36px; } /* Keep each explanation beside its evidence. */
+.laguna-design img { width:100%; border-radius:6px; border:1px solid var(--rule); } /* Show the actual screenshot at its original proportions. */
+@media(max-width:740px){.laguna-design section { grid-template-columns:1fr; gap:12px; }} /* Place the image directly after its explanation on phones. */

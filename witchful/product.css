@@ -96,3 +96,8 @@ footer .wrap,footer nav{font:450 14px/1.55 var(--text);flex-wrap:wrap;gap:8px 20
   .mast nav{gap:10px;font-size:13px} /* Maintain readable labels without horizontal scrolling. */
   .actions .button{flex-basis:100%} /* Let each action use its own line. */
 } /* End compact layout. */
+
+.hero .intro h1 + .label{margin:8px 0 23px;color:#ffd675;font-size:clamp(14px,1.14vw,18px);font-weight:650;letter-spacing:.14em} /* Keep the subject directly below the name in both languages. */
+.hero .intro h1 + .label::before{display:none} /* Start both lines on the same margin. */
+@media(min-width:861px){.hero .intro{padding-block:26px 90px}} /* Raise the title into the open space above the waterline. */
+@media(max-width:860px){.hero .intro h1 + .label{margin:5px 0 14px}} /* Keep the opening controls within phone reach. */

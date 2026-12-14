@@ -1,87 +1,93 @@
 <!DOCTYPE html>
 
-<!--
-  The privacy notice.
-
-  ⚠ KEPT DELIBERATELY. NZ chose (2026-08-17) to carry the tracking, the consent banner and this
-  page over to the game site rather than strip them out.
-
-  The tracking script itself is UNCHANGED - not one line - which is the decision as he made it.
-  What changed here is only the descriptions that had stopped being true: the old page said the
-  site links to Calendly and tracks "Book a call" clicks, and the site it now describes has no
-  Calendly link and no consulting pages. A privacy notice that describes a different website is
-  worse than no privacy notice, so the facts were corrected and nothing else.
--->
+<!-- Keep the public website notice separate from the account service notice. -->
 <html lang="es-MX">
 <head>
-<script data-portfolio-language="" src="/assets/portfolio-language.js?v=1"></script><!-- Only public destinations follow the reader’s browser language. -->
+<script data-portfolio-language="" src="/assets/portfolio-language.js?v=20261214-switch"></script><!-- Only public destinations follow the reader’s browser language. -->
 <link href="https://aerolex.dev/es/privacy/" hreflang="es-MX" rel="alternate"/><!-- Direct access to the Mexican edition. -->
 <link href="https://aerolex.dev/privacy/" hreflang="en" rel="alternate"/><!-- Preserve the English original. -->
-<script async="" src="/assets/analytics.js?v=consent-mx-1"></script>
-<meta charset="utf-8"/>
-<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<meta charset="utf-8"/><!-- lets accented letters show correctly -->
+<meta content="width=device-width,initial-scale=1" name="viewport"/><!-- fits the page to phone screens -->
 <title>Privacidad · AeroLex</title>
 <meta content="Cómo trata aerolex.dev los datos de sus visitantes." name="description"/>
-<!-- 2026-11-12 (portfolio launch): link-preview tags and browser-tab icons, matching the rest of the site. The legal text below is unchanged. -->
-<link href="https://aerolex.dev/es/privacy/" rel="canonical">
-<meta content="website" property="og:type"/>
+<!-- Link-preview tags and browser-tab icons, matching the rest of the site (unchanged). -->
+<link href="https://aerolex.dev/es/privacy/" rel="canonical"/>
+
+<link href="/assets/atlas.css?v=20261201" rel="stylesheet"/><!-- the shared launch look -->
+<link href="/assets/mvp.css?v=portfolio-feedback-1" rel="stylesheet"/><!-- the launch top bar, footer and paper, the same as the other launch pages -->
+<script defer="" src="/assets/mvp.js?v=20261214-menu"></script><!-- the phone menu -->
+<script defer="" src="/assets/atlas.js?v=launch-stories-20261204"></script><!-- "back to top" --><!-- Fetch the current launch story list. -->
+<style> /* Match the three topic links across both notices. */
+    .privacy-review-nav {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;margin:1.75rem 0 2.5rem} /* Three equal cards make each notice easy to find on a wide screen. */
+    body.mvp .privacy-review-nav a {display:flex;align-items:center;justify-content:center;min-height:8rem;padding:1.25rem;border:2px solid #ae8545;border-radius:1rem;background:#153e35;color:#fff4d9;text-align:center;font-size:1.2rem;font-weight:700;text-decoration:none;box-shadow:0 3px 8px #33201533} /* Strong contrast and large targets override the shared link color. */
+    .privacy-review-nav a:focus-visible {outline:4px solid #9a5c14;outline-offset:4px} /* Make keyboard focus obvious against the paper. */
+    .privacy-review-section {scroll-margin-top:6rem;margin:2.5rem 0;padding-top:.5rem;border-top:1px solid #ad9474} /* Anchors stay visible under the site header. */
+    .privacy-review-note {padding:1rem 1.25rem;border-left:4px solid #946b35;background:#f7ecd9;color:#33251c} /* Distinguish unfinished notices without asserting unverified practices. */
+    @media (max-width:700px) {.privacy-review-nav {grid-template-columns:1fr;gap:.65rem}body.mvp .privacy-review-nav a {min-height:3.75rem}} /* Stack the cards for phones while preserving readable targets. */
+  </style><style> /* Keep the same green links and paper as the 12 December review. */
+  #main.review-privacy {width:min(68rem,calc(100% - 2rem));margin-inline:auto;padding-inline:clamp(.85rem,3vw,2.4rem);box-sizing:border-box;overflow-wrap:anywhere} /* Leave room for three keyboard targets at desktop width. */
+  #main.review-privacy .prose,#main.review-privacy .privacy-summary {max-width:68ch;margin-inline:auto;line-height:1.6} /* Keep lines short enough to follow on a wide screen. */
+  #main.review-privacy .privacy-summary {text-align:center;margin-block:0 1.3rem} /* Put the contact within reach before the notices. */
+  #main.review-privacy .privacy-review-nav {gap:.8rem;margin-block:1.5rem 2rem} /* Keep the earlier three-area navigation. */
+  #main.review-privacy .privacy-review-nav a {box-sizing:border-box;line-height:1.25;padding:1rem;text-wrap:balance} /* Avoid a short last word on narrow cards. */
+  #main.review-privacy .privacy-review-nav a:hover {background:#235749;color:#fff4d9} /* Keep hovered links readable. */
+  #main.review-privacy .privacy-review-section {margin-block:2rem;padding-top:1.25rem} /* Separate each notice on the same page. */
+  #main.review-privacy :is([id],summary) {scroll-margin-top:6rem} /* Direct links clear the fixed header. */
+  #main.review-privacy :is(a,summary):focus-visible {outline:3px solid #975310;outline-offset:4px} /* Give keyboard users a visible focus ring. */
+  #main.review-privacy h2 {margin:0 0 .85rem;color:#153e35;font:500 clamp(1.7rem,3.8vw,2.4rem)/1.16 Georgia,serif;text-transform:none;letter-spacing:normal} /* Match the draft heading treatment. */
+  #main.review-privacy h3 {margin:1.5rem 0 .45rem;font:700 1.16rem/1.3 Georgia,serif;color:#153e35} /* Keep the two book options easy to compare. */
+  #main.review-privacy :is(details,summary) {margin-block:1rem} /* Set the dated notice apart. */
+  #main.review-privacy summary {cursor:pointer;color:#153e35;font-weight:700;padding-block:.55rem} /* The archive expands with Enter or a tap. */
+  @media(max-width:700px){#main.review-privacy .privacy-review-nav a{min-height:3.75rem;padding:.75rem;font-size:1.08rem}#main.review-privacy .privacy-review-nav{gap:.65rem;margin-block:1rem 1.5rem}} /* Stack full-width links with generous phone targets. */
+  @media(prefers-reduced-motion:reduce){html:has(.review-privacy){scroll-behavior:auto}} /* Respect readers who prefer an immediate jump. */
+</style><link as="font" crossorigin="" href="/assets/fonts/cinzel-400-700-latin.woff2" rel="preload" type="font/woff2"/>
+<link as="font" crossorigin="" href="/assets/fonts/cormorant-garamond-400-700-latin.woff2" rel="preload" type="font/woff2"/>
+<link as="font" crossorigin="" href="/assets/fonts/dm-sans-latin.woff2" rel="preload" type="font/woff2"/>
+<link href="/assets/portfolio/mark.svg?v=20261214-full" rel="icon" type="image/svg+xml"/><!-- Use the same full airship on the tab. -->
+<link href="/assets/favicon/favicon-32.png?v=20261214-full" rel="icon" sizes="32x32" type="image/png"/><!-- Supply a raster fallback. -->
+<link href="/assets/favicon/apple-touch-icon.png?v=20261214-full" rel="apple-touch-icon"/><!-- Match the phone shortcut. -->
+<link href="/assets/brand/airship-navigation.css?v=20261214-switch" rel="stylesheet"/><!-- Scope the short menu and sea-level footer to the portfolio. -->
+<script defer="" src="/assets/analytics.js?v=20261214-consent"></script><!-- Only the production site can enable analytics. -->
+<link href="/assets/brand/es-mx.css?v=1" rel="stylesheet"/><meta content="website" property="og:type"/>
 <meta content="AeroLex · Noah Zepter-Martínez" property="og:site_name"/>
 <meta content="Privacidad · AeroLex" property="og:title"/>
 <meta content="Cómo trata aerolex.dev los datos de sus visitantes." property="og:description"/>
 <meta content="https://aerolex.dev/es/privacy/" property="og:url"/>
-<meta content="https://aerolex.dev/assets/og/home.jpg" property="og:image"/>
+<meta content="https://aerolex.dev/assets/og/archipelago-es-mx.jpg?v=full-ship" property="og:image"/>
 <meta content="1200" property="og:image:width"/>
 <meta content="630" property="og:image:height"/>
 <meta content="summary" name="twitter:card"/>
-<link href="/assets/scene.css" rel="stylesheet">
-<style>
-  .privacy-links { display: flex; flex-wrap: wrap; gap: 10px 24px; margin: 22px 0 0; }
-  .privacy-app { border-top: 1px solid var(--line); padding-top: 32px; margin: 36px 0; scroll-margin-top: 24px; }
-  .privacy-app h3 { color: var(--ink); font-size: 17px; margin: 25px 0 8px; }
-</style>
-<link href="/assets/portfolio/mark.svg?v=airship-1" rel="icon" type="image/svg+xml"/><!-- Use the same full airship on the tab. -->
-<link href="/assets/favicon/favicon-32.png?v=airship-1" rel="icon" sizes="32x32" type="image/png"/><!-- Supply a raster fallback. -->
-<link href="/assets/favicon/apple-touch-icon.png?v=airship-1" rel="apple-touch-icon"/><!-- Match the phone shortcut. -->
-<link href="/assets/brand/airship-navigation.css?v=1" rel="stylesheet"/><!-- Scope the short menu and sea-level footer to the portfolio. -->
-</link></link><link href="/assets/brand/es-mx.css?v=1" rel="stylesheet"/></head>
-<body>
-<header class="top">
-<div class="wrap">
-<a class="mark" href="/"><img alt="" height="49" src="/assets/brand/aerolex-airship-b.webp" width="150"/>AEROLEX</a><!-- The privacy notice links back to the same map. -->
-<span class="mark-sub">Aviso de privacidad</span><!-- 2026-11-12: was "The Scene & The Sanctum" -->
-</div>
-</header>
-<main>
-<section class="band" style="border-top: none;">
-<div class="wrap">
-<div class="crumb"><a href="/">Inicio</a>  / Privacidad</div>
-<h1 style="font-size: 34px; margin-bottom: 6px;">Privacidad</h1><!-- 2026-11-12: now the page's main heading, so screen readers and search engines find it -->
-<p style="color: var(--ink-quiet); font-size: 14px;">Última actualización del 14 de diciembre de 2026.</p>
-<nav aria-label="Temas de privacidad" class="privacy-links">
-<a href="#witchful">Witchful</a> <a href="#la-laguna">La Laguna</a> <a href="#website">Estadísticas del sitio</a>
-<a href="#scene">The Scene</a>
-<a href="#sanctum">The Sanctum</a>
+<link rel="icon" type="image/png" sizes="512x512" href="/assets/favicon/icon-512.png?v=20261214-full"><!-- Use the same complete ship on bookmarked pages. -->
+</head>
+<body class="mvp atlas" id="top">
+<a class="skip" href="#main">Saltar al contenido</a><!-- lets keyboard users jump past the menu -->
+<!-- The shared header (no menu item is current: Privacy lives in the footer). -->
+<!-- The top bar (written by _tools/mvp-chrome.py; change the menu there): the airship and AEROLEX on the left lead home,
+     the menu is on the right. On phones the menu folds into a full page behind the three-line button (mvp.js). -->
+<header class="mvp-head">
+<div class="mvp-wrap">
+<a aria-label="AeroLex, volver al mapa" class="mvp-brand" href="/es/"><img alt="" height="49" src="/assets/brand/aerolex-airship-b.webp" width="150"/><!-- Restore the complete winged airship. --><b>AEROLEX</b></a>
+<button aria-controls="mvp-nav" aria-expanded="false" aria-label="Abrir menú" class="mvp-menu-btn" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.8" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></button>
+<nav aria-label="Menú principal" class="mvp-nav" id="mvp-nav">
+<a href="/es/"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="1.6" viewBox="0 0 24 24"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z"></path><path d="M9 4v14M15 6v14"></path></svg>Mapa<svg aria-hidden="true" class="mvp-nav-chev" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"></path></svg></a>
+<a href="/es/projects/"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="1.6" viewBox="0 0 24 24"><rect height="7" rx="1" width="8" x="3" y="4"></rect><rect height="7" rx="1" width="8" x="13" y="4"></rect><rect height="7" rx="1" width="8" x="3" y="13"></rect><rect height="7" rx="1" width="8" x="13" y="13"></rect></svg>Proyectos<svg aria-hidden="true" class="mvp-nav-chev" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"></path></svg></a>
+<a href="/es/about/"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="1.6" viewBox="0 0 24 24"><path d="M12 6c-2-1.5-5-2-8-1.5v13c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5v-13c-3-.5-6 0-8 1.5zM12 6v13"></path></svg>Mi historia<svg aria-hidden="true" class="mvp-nav-chev" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"></path></svg></a>
+<a href="/es/contact/"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="1.6" viewBox="0 0 24 24"><rect height="12" rx="1.5" width="18" x="3" y="6"></rect><path d="M3.5 7l8.5 6.5L20.5 7"></path></svg>Contacto<svg aria-hidden="true" class="mvp-nav-chev" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"></path></svg></a>
+<a href="/es/resume/"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="1.6" viewBox="0 0 24 24"><rect height="18" rx="1.5" width="14" x="5" y="3"></rect><circle cx="12" cy="9.5" r="2.5"></circle><path d="M8 17c.8-2.2 2.3-3.2 4-3.2s3.2 1 4 3.2"></path></svg>Currículum<svg aria-hidden="true" class="mvp-nav-chev" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"></path></svg></a>
 </nav>
 </div>
-</section>
-<section class="band">
-<div class="wrap prose">
-<h2 id="witchful">Witchful</h2><!-- Explain the temporary guest session. -->
-<p>Para abrir Witchful usas tu <a href="https://aerolex-review.pages.dev/privacy/#account">cuenta de AeroLex</a>. Cuando vinculas The Sanctum, ambas aplicaciones usan las mismas cartas natales y lecturas guardadas. El <a href="https://aerolex-review.pages.dev/privacy/#witchful">aviso de Witchful</a> explica cómo funciona el servicio de cuentas y dónde se guardan tus entradas. El grimorio de ejemplo se borra al recargar la página o salir. Las imágenes y los PDF que descargues se quedan en tu dispositivo.</p><!-- Explain which entrance saves readings. -->
-<h2 id="la-laguna">La Laguna</h2><!-- Explain the handoff before the playtest. -->
-<p>La invitación se abre en el sitio de revisión de AeroLex. Consulta <a href="https://aerolex-review.pages.dev/privacy/#la-laguna">qué datos guarda la prueba del juego</a> antes de entrar.</p><!-- Follow the existing notice at the service. -->
-<h2>Responsable de los datos</h2>
-<p>
-<!-- 2026-11-13: public name used instead of the full legal name, as NZ decided. -->
-      AeroLex, negocio individual a cargo de Noah Zepter-Martínez en Estados Unidos, es responsable del tratamiento de los datos en aerolex.dev. Puedes escribir a <a href="mailto:noah@aerolex.dev">noah@aerolex.dev</a>.
-    </p>
-<h2 id="website">Qué datos recopila el sitio</h2>
-<p>
-      Las páginas públicas de difusión y este aviso de privacidad usan Google Analytics 4 para medir el tráfico de forma agregada. Estas páginas no tienen formularios, pagos ni inicio de sesión. Las cuentas de The Scene y The Sanctum funcionan por separado y se describen a continuación.
-    </p>
-<p id="scene">
-<strong>El juego funciona por separado.</strong> Jugar es opcional, al igual que abrir una cuenta. Si creas una, el juego guarda tu correo electrónico, tu nombre de usuario y tu avance para que puedas continuar después de cerrar la pestaña. Puedes borrar la cuenta desde el juego. Antes de eliminarla, recibirás una copia del vocabulario que conseguiste. Si juegas sin cuenta, tus datos se quedan en tu navegador.
-    </p>
+</header>
+<main id="main" class="wrap read-page legal-page review-privacy"><!-- Present the current public notice in three topics. -->
+<h1>Privacidad</h1><!-- Keep the public notice title. -->
+<p class="legal-updated">Última actualización del 14 de diciembre de 2026.</p><!-- Keep the publication date unchanged. -->
+<nav aria-label="Avisos de privacidad" class="privacy-review-nav"><!-- Each area opens without a script or swipe. -->
+<a href="#witchful">Witchful y The Sanctum</a><!-- The two views use a single book. -->
+<a href="#website">AeroLex y el sitio web</a><!-- Keep the existing website link. -->
+<a href="#la-laguna">Prueba privada de La Laguna</a><!-- Keep the existing playtest link. -->
+</nav>
+<section class="privacy-review-section prose legal" id="witchful" aria-labelledby="witchful-title" tabindex="-1"><!-- Keep the public section link available. -->
+<h2 id="witchful-title">Witchful</h2>
+<p>Para abrir Witchful usas tu <a href="https://aerolex-review.pages.dev/es/privacy/#account">cuenta de AeroLex</a>. Cuando vinculas The Sanctum, ambas aplicaciones usan las mismas cartas natales y lecturas guardadas. El <a href="https://aerolex-review.pages.dev/es/privacy/#witchful">aviso de Witchful</a> explica cómo funciona el servicio de cuentas y dónde se guardan tus entradas. El grimorio de ejemplo se borra al recargar la página o salir. Las imágenes y los PDF que descargues se quedan en tu dispositivo.</p>
 <section aria-labelledby="sanctum-title" class="privacy-app" id="sanctum">
 <h2 id="sanctum-title">The Sanctum</h2>
 <p>
@@ -112,12 +118,27 @@
       </p>
 <p>Para consultas sobre tu cuenta o tu privacidad, escribe a <a href="mailto:noah@aerolex.dev">noah@aerolex.dev</a>.</p>
 <h3>Lecturas privadas entre amistades</h3><!-- Explica los permisos antes de enviar una lectura. -->
-    <p>Las personas mayores de edad que se unan a la beta de Witchful pueden intercambiar lecturas con sus amistades aceptadas. En la solicitud aparece el nombre que elijas. Puedes mostrar tu Sol, ascendente y Luna a tus amistades aceptadas. Tu fecha, hora y lugar de nacimiento quedan fuera de la conversación. La solicitud vence en siete días.</p>
-    <p>Cuando confirmas tu correo, eliges un nombre de usuario permanente de AeroLex para Witchful y La Laguna. El navegador puede guardar tu propuesta en esta pestaña hasta 20 minutos. Si usas un código, registramos la campaña, tu cuenta y la hora en que te uniste. Contamos los intentos para evitar abusos. El panel de invitaciones muestra cifras totales. Tus lecturas privadas y datos de nacimiento quedan fuera de esas cifras. Para aparecer en la búsqueda de amistades, crea tu relicario. Las demás personas de la prueba pueden encontrarte si escriben tu nombre exacto o tu usuario. Verán el nombre que elegiste, tu usuario y tu familiar. Contamos las búsquedas para limitar las consultas repetidas. Solo tú y la persona con quien compartiste la lectura pueden abrir el enlace privado. Al bloquear a alguien, se termina la amistad y se borran las lecturas, respuestas y audios que compartieron. Mientras dure el bloqueo, no podrán encontrarse ni enviarse solicitudes. Desbloquear a alguien no restablece la amistad. Si descargas una imagen para Instagram, quien la reciba podrá conservarla.</p>
-    <p>Todo lo que publiques en tu tablero estará a la vista de tus amistades aceptadas. Al conectar, cada persona elige si también muestra lo que publicó antes. Si quitas una publicación, desaparece del historial. Guardamos las imágenes y los audios que decidas publicar. Witchful ajusta el tamaño y vuelve a codificar cada foto antes de subirla. Solo tú y la persona que te escribió pueden leer los mensajes privados de tu tablero. Al eliminar una amistad se borran los mensajes y las visitas entre ustedes. Puedes silenciar los avisos sin borrar los mensajes. Tus visitas son privadas de inicio. Si activas las visitas visibles, te preguntamos cada vez si quieres mostrar tu nombre. Tu última visita compartida se muestra hasta siete días. Los registros vencidos se eliminan por lotes al usar el servicio. Si desactivas la opción, tus visitas se borran al momento.</p>
-    <p>Envías cada lectura a una sola persona. Se incluyen las cartas boca arriba. Tú decides si incluyes la pregunta y los círculos, y si permites respuestas. La copia no incluye tus apuntes privados, fotos ni grabaciones.</p>
-    <p>Si envías un papelito o una nota de voz, AeroLex guarda tu respuesta, tu nombre, la hora y su posición para ambos participantes. Puedes borrar tus respuestas. Al dejar de compartir se elimina esa conversación para ambos. Al eliminar una amistad se borran las conversaciones entre ustedes. Tu libro original se conserva. Si borras una lectura en otra aplicación, el cambio se aplica cuando se sincroniza tu libro. La otra persona podría conservar copias independientes.</p>
+<p>Las personas mayores de edad que se unan a la beta de Witchful pueden intercambiar lecturas con sus amistades aceptadas. En la solicitud aparece el nombre que elijas. Puedes mostrar tu Sol, ascendente y Luna a tus amistades aceptadas. Tu fecha, hora y lugar de nacimiento quedan fuera de la conversación. La solicitud vence en siete días.</p>
+<p>Cuando confirmas tu correo, eliges un nombre de usuario permanente de AeroLex para Witchful y La Laguna. El navegador puede guardar tu propuesta en esta pestaña hasta 20 minutos. Si usas un código, registramos la campaña, tu cuenta y la hora en que te uniste. Contamos los intentos para evitar abusos. El panel de invitaciones muestra cifras totales. Tus lecturas privadas y datos de nacimiento quedan fuera de esas cifras. Para aparecer en la búsqueda de amistades, crea tu relicario. Las demás personas de la prueba pueden encontrarte si escriben tu nombre exacto o tu usuario. Verán el nombre que elegiste, tu usuario y tu familiar. Contamos las búsquedas para limitar las consultas repetidas. Solo tú y la persona con quien compartiste la lectura pueden abrir el enlace privado. Al bloquear a alguien, se termina la amistad y se borran las lecturas, respuestas y audios que compartieron. Mientras dure el bloqueo, no podrán encontrarse ni enviarse solicitudes. Desbloquear a alguien no restablece la amistad. Si descargas una imagen para Instagram, quien la reciba podrá conservarla.</p>
+<p>Todo lo que publiques en tu tablero estará a la vista de tus amistades aceptadas. Al conectar, cada persona elige si también muestra lo que publicó antes. Si quitas una publicación, desaparece del historial. Guardamos las imágenes y los audios que decidas publicar. Witchful ajusta el tamaño y vuelve a codificar cada foto antes de subirla. Solo tú y la persona que te escribió pueden leer los mensajes privados de tu tablero. Al eliminar una amistad se borran los mensajes y las visitas entre ustedes. Puedes silenciar los avisos sin borrar los mensajes. Tus visitas son privadas de inicio. Si activas las visitas visibles, te preguntamos cada vez si quieres mostrar tu nombre. Tu última visita compartida se muestra hasta siete días. Los registros vencidos se eliminan por lotes al usar el servicio. Si desactivas la opción, tus visitas se borran al momento.</p>
+<p>Envías cada lectura a una sola persona. Se incluyen las cartas boca arriba. Tú decides si incluyes la pregunta y los círculos, y si permites respuestas. La copia no incluye tus apuntes privados, fotos ni grabaciones.</p>
+<p>Si envías un papelito o una nota de voz, AeroLex guarda tu respuesta, tu nombre, la hora y su posición para ambos participantes. Puedes borrar tus respuestas. Al dejar de compartir se elimina esa conversación para ambos. Al eliminar una amistad se borran las conversaciones entre ustedes. Tu libro original se conserva. Si borras una lectura en otra aplicación, el cambio se aplica cuando se sincroniza tu libro. La otra persona podría conservar copias independientes.</p>
 </section>
+</section><!-- End this public notice. -->
+<section class="privacy-review-section prose legal" id="website" aria-labelledby="website-title" tabindex="-1"><!-- Keep the public section link available. -->
+<h2>Responsable de los datos</h2>
+<p>
+<!-- 2026-11-13: public name used instead of the full legal name, as NZ decided. -->
+      AeroLex, negocio individual a cargo de Noah Zepter-Martínez en Estados Unidos, es responsable del tratamiento de los datos en aerolex.dev. Puedes escribir a <a href="mailto:noah@aerolex.dev">noah@aerolex.dev</a>.
+    </p>
+<h2 id="website-title">Qué datos recopila el sitio</h2>
+<p>
+      Las páginas públicas de difusión y este aviso de privacidad usan Google Analytics 4 para medir el tráfico de forma agregada. Estas páginas no tienen formularios, pagos ni inicio de sesión. Las cuentas de The Scene y The Sanctum funcionan por separado y se describen a continuación.
+    </p>
+<h3>The Scene</h3><!-- Keep the game disclosure with the website notice. -->
+<p id="scene">
+<strong>El juego funciona por separado.</strong> Jugar es opcional, al igual que abrir una cuenta. Si creas una, el juego guarda tu correo electrónico, tu nombre de usuario y tu avance para que puedas continuar después de cerrar la pestaña. Puedes borrar la cuenta desde el juego. Antes de eliminarla, recibirás una copia del vocabulario que conseguiste. Si juegas sin cuenta, tus datos se quedan en tu navegador.
+    </p>
 <h2>Qué registran las estadísticas</h2>
 <ul>
 <li>La página visitada y el sitio de procedencia, cuando se identifica</li>
@@ -138,7 +159,7 @@
       <code>_ga_KKEJ0GQJ9Z</code>) para distinguir entre quienes visitan el sitio por primera vez y quienes regresan. Si rechazas las cookies, el sitio no carga Google Analytics. El sitio funciona igual en ambos casos.
     </p>
 <p>
-      Para cambiar de decisión, selecciona <a data-action="cookie-settings" href="#">Configurar cookies</a> al pie del mapa o de una página del portafolio, o borra los datos de aerolex.dev en tu navegador.<!-- The map now has a footer. -->
+      Para cambiar de decisión, selecciona <a data-action="cookie-settings" href="/es/privacy/#website">Configurar cookies</a> al pie del mapa o de una página del portafolio, o borra los datos de aerolex.dev en tu navegador.<!-- The map now has a footer. -->
 </p>
 <h2>Adónde van los datos</h2>
 <p>
@@ -164,18 +185,14 @@
     </p>
 <h2>Contacto</h2>
 <p><a href="mailto:noah@aerolex.dev">noah@aerolex.dev</a></p>
-</div>
-</section>
+</section><!-- End this public notice. -->
+<section class="privacy-review-section prose legal" id="la-laguna" aria-labelledby="la-laguna-title" tabindex="-1"><!-- Keep the public section link available. -->
+<h2 id="la-laguna-title">La Laguna</h2>
+<p>La invitación se abre en el sitio de revisión de AeroLex. Consulta <a href="https://aerolex-review.pages.dev/es/privacy/#la-laguna">qué datos guarda la prueba del juego</a> antes de entrar.</p>
+</section><!-- End this public notice. -->
 </main>
-<footer class="foot">
-<div class="wrap">
-<span>© 2026 · AeroLex · Creado por <a href="mailto:noah@aerolex.dev">Noah Zepter-Martínez</a></span>
-<nav>
-<a href="/es/privacy/">Privacidad</a>
-<a data-action="cookie-settings" href="#">Configurar cookies</a>
-<a href="mailto:noah@aerolex.dev">noah@aerolex.dev</a>
-</nav>
-</div>
-</footer>
+<!-- The shared footer (Privacy marked as the page you're on). -->
+<!-- The footer (written by _tools/mvp-chrome.py): name on the left, quiet links on the right. "Cookie settings" reopens the cookie banner. -->
+<footer class="mvp-foot"><div class="mvp-wrap"><p>© 2026 Noah Zepter-Martínez</p><nav aria-label="Enlaces al pie de página"><a href="/es/privacy/">Privacidad</a><a data-action="cookie-settings" href="#website">Configurar cookies</a><!-- Reopen the cookie choice on the public website. --><a href="#top">Volver arriba</a></nav></div></footer>
 </body>
 </html>

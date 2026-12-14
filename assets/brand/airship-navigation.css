@@ -27,3 +27,95 @@ body.atlas-review { position:relative; min-height:316px; } /* Preserve enough ro
 .mast nav[aria-label="AeroLex"] svg { width:19px; height:19px; flex:none; color:var(--gold,#efc997); } /* Carry the map symbols into the product pages. */
 @media(max-width:580px){.mast nav[aria-label="AeroLex"] a { flex-direction:column; justify-content:center; gap:1px; line-height:1.2; }} /* Stack each symbol just above its text to keep the header short. */
 .top .mark img { vertical-align:middle; width:clamp(58px,9vw,100px); height:auto; margin-right:10px; } /* Keep the privacy notice on the same full-airship identity. */
+
+/* Match the detailed ship and type used on the Witchful landing page. */
+.mvp-head .mvp-brand b {font:600 clamp(19px,2vw,24px)/1 var(--wordmark);letter-spacing:.13em;text-transform:uppercase} /* Use the same Cinzel lettering in ink. */
+.mvp-head .mvp-brand img {width:clamp(78px,8vw,116px);height:auto} /* Never force the original artwork into a square. */
+.mvp-head .mvp-wrap {gap:clamp(10px,1.8vw,26px)} /* Allow room for the visible language link. */
+.mvp-head .mvp-nav,.mast .wrap nav[aria-label="AeroLex"] {margin-left:auto} /* Let the airship anchor the left edge. */
+.mvp-head .mvp-nav > a:nth-child(1) {--engraving:#295d60} /* Preserve the map tint on explicit English links. */
+.mvp-head .mvp-nav > a:nth-child(3) {--engraving:#6b435a} /* Preserve the storybook tint in both languages. */
+.mvp-head .mvp-nav > a:nth-child(4) {--engraving:#914721} /* Keep the envelope in terracotta. */
+.mvp-head .mvp-nav > a:nth-child(5) {--engraving:#35516b} /* Give both career documents the same blue. */
+header a.air-language {display:inline-flex;align-items:center;justify-content:center;flex:none;gap:.45em;min-height:44px;padding:0 12px;border:1px solid #9c714c88;border-radius:22px;text-decoration:none;color:#40270e;background:#fff2d6a8;font:600 14px/1 var(--text)} /* Keep the destination visible above the fold at all widths. */
+.mast a.air-language {color:#ffeacb;border-color:#efcf9977;background:#f3dec40a} /* Carry the existing brass and plum into Witchful. */
+header a.air-language::before {content:"";width:17px;height:17px;box-sizing:border-box;border:1.5px solid;border-radius:50%;background:linear-gradient(currentColor,currentColor) center / 100% 1px no-repeat,radial-gradient(ellipse 4px 8px at center,transparent 71%,currentColor 80% 92%,transparent 100%)} /* Draw a small globe in the same ink as each header. */
+header a.air-language:is(:hover,:focus-visible) {outline:2px solid currentColor;outline-offset:2px} /* Give pointer and keyboard visitors the same clear target. */
+@media(min-width:861px) and (max-width:1099px) { /* Fit the Spanish text on a compact desktop. */
+  .mvp-head .mvp-wrap {width:calc(100% - 24px);gap:8px} /* Leave a margin on either side. */
+  .mvp-head .mvp-brand {gap:7px} /* Preserve space for the five navigation links. */
+  .mvp-head .mvp-nav > a {font-size:16px;gap:4px;padding-inline:6px} /* Keep every icon next to its label. */
+  .mvp-head .mvp-nav > a > svg:first-child {width:19px;height:19px} /* Match the type size. */
+} /* End the compact desktop. */
+@media(max-width:860px) { /* Keep the menu button at the right on phones. */
+  .mvp-head .mvp-wrap {justify-content:space-between;width:calc(100% - 28px);padding-right:52px;gap:6px} /* Reserve the menu's entire tap area. */
+  .mvp-head .mvp-brand img {width:clamp(52px,15vw,80px)} /* Keep the airship complete on the smallest phones. */
+  .mvp-head .mvp-brand b {font-size:clamp(17px,4.7vw,22px);letter-spacing:.1em} /* Keep the wordmark beside the ship. */
+  .mvp-head .mvp-nav {overflow-y:auto} /* Reach the last menu option on a short landscape phone. */
+} /* End the compact map header. */
+@media(max-width:380px),(min-width:861px) and (max-width:940px) { /* Abbreviate the language only where space is tight. */
+  .mvp-head a.air-language {font-size:0;padding:0;width:44px} /* Retain a large enough touch target. */
+  .mvp-head a.air-language::before {content:attr(data-short);width:auto;height:auto;background:none;border:0;font:700 14px/1 var(--text)} /* Keep the destination language readable. */
+} /* End compact abbreviations. */
+@media(max-width:760px) { /* Keep product headers on one line. */
+  .mast .wrap:has(.air-language) {gap:10px;width:calc(100% - 28px)} /* Use the full available header width. */
+  .mast .wrap:has(.air-language) .brand {font-size:17px;gap:6px;letter-spacing:.1em} /* Match the compact product lettering. */
+  .mast .wrap:has(.air-language) .brand img {width:55px} /* Let the full ship stay visible beside the title. */
+  .mast .wrap:has(.air-language) nav {gap:10px;font-size:14px} /* Group the map links tightly at tablet width. */
+  .mast a.air-language {font-size:0;padding:0;width:44px} /* Reserve one tap target for language. */
+  .mast a.air-language::before {content:attr(data-short);width:auto;height:auto;background:none;border:0;font:700 14px/1 var(--text)} /* Keep the name available to screen readers. */
+} /* End the small product header. */
+@media(max-width:410px) { /* Make room for the longest Spanish header. */
+  .mast .wrap:has(.air-language) {width:calc(100% - 16px);gap:6px} /* Keep a side margin without pushing out the language choice. */
+  .mast .wrap:has(.air-language) .brand {font-size:15px;letter-spacing:.08em;gap:4px} /* Preserve the whole brand in a narrow row. */
+  .mast .wrap:has(.air-language) .brand img {width:43px} /* Match the phone sizing used in the original Witchful header. */
+  .mast .wrap:has(.air-language) nav {font-size:12px;gap:9px} /* Retain both direct links. */
+} /* End narrow product headers. */
+@media print {header a.air-language {display:none}} /* Do not print browser controls on a CV. */
+
+/* Keep the original three islands and give their labels and the title a clear silhouette. */
+.atlas-review h1 {top:2.5%;width:min(35%,48vh,540px);pointer-events:none;filter:drop-shadow(0 1px 0 #20343c) drop-shadow(0 3px 4px #153345aa)} /* Keep the English title above the central tower. */
+html[lang="es-MX"] .atlas-review h1 {font-size:clamp(28px,min(5vw,7.2vh),82px);text-transform:uppercase;line-height:1.02;letter-spacing:.06em} /* Give the Spanish lettering the same breathing room. */
+.atlas-review .atlas-tag {font-size:clamp(21px,2.2vw,34px);line-height:1.1;padding:8px clamp(14px,2vw,29px);box-shadow:0 3px 10px #0f384680,0 0 0 2px #233541bb,inset 0 0 0 3px #ffffff13} /* Make island names legible against rocks and waves. */
+.atlas-review .atlas-postcard {width:min(104%,328px);padding:9px;bottom:clamp(60px,5vw,76px);border:1px solid #735438;box-shadow:0 8px 24px #0e2d38aa} /* Give the preview a paper margin and avoid covering its island label. */
+.atlas-review .atlas-postcard img {max-height:37vh;display:block} /* Fit the preview within a short window. */
+.atlas-review .atlas-postcard figcaption {padding:8px 3px 2px;font:700 clamp(18px,1.65vw,24px)/1.1 var(--head);color:#322116} /* Set the caption in dark ink on paper. */
+.atlas-review .atlas-privacy {margin:0;padding:0 6px;bottom:max(9px,env(safe-area-inset-bottom))} /* Keep both privacy controls near the bottom of the map. */
+@media(max-aspect-ratio:1/1){ /* Portrait map uses the original phone painting. */
+  .atlas-review h1 {width:min(72%,43vh,440px);top:2%} /* Fit the title in the painted sky. */
+  html[lang="es-MX"] .atlas-review h1 {font-size:clamp(30px,min(10vw,6.6vh),65px)} /* Keep the Mexican title clear of Witchful. */
+  .atlas-review .atlas-tag {font-size:clamp(20px,4.7vw,27px);min-height:40px;padding:5px 15px} /* Retain room for all three labels. */
+} /* End the tall map. */
+@media(max-height:500px) { /* Handle compact landscape phones. */
+  .atlas-review .atlas-tag {font-size:19px;min-height:34px;padding:4px 11px} /* Keep labels off the footer. */
+  .atlas-review .atlas-privacy {bottom:3px} /* Leave the anchorage visible. */
+  .atlas-review .atlas-postcard {display:none} /* In a short window use the direct links. */
+} /* End short landscape. */
+.reviewer-projects .project-grid {grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(18px,2.7vw,42px);max-width:1380px;margin-inline:auto} /* Let the two available projects fill the gallery. */
+.reviewer-projects .project-grid article {grid-row:auto;gap:12px;padding-bottom:24px} /* Keep both visits level and easy to reach. */
+.reviewer-projects .project-grid article img {flex:none;aspect-ratio:1.72;min-height:0;object-fit:cover} /* Use landscape crops so the story and action fit below the image. */
+.reviewer-projects .project-grid article :is(h2,p,a) {margin-inline:clamp(16px,2vw,30px)} /* Keep the type away from the border. */
+.reviewer-projects .project-grid h2 {font:700 clamp(34px,3vw,49px)/1.05 var(--head)} /* Use large titles in the two active projects. */
+.reviewer-projects .project-grid p {font-size:clamp(17px,1.45vw,21px);line-height:1.4} /* Help visitors compare the two descriptions. */
+@media(max-width:640px){.reviewer-projects .project-grid {grid-template-columns:1fr}} /* Give each painting the complete phone width. */
+main.story-review.story-review-update {margin:26px auto 42px} /* Give the personal heading a margin below the navigation. */
+main.story-review .mvp-title {text-align:center} /* Keep My Story over Noah's portrait. */
+main.story-review .story-top {display:block;max-width:820px;margin:18px auto 38px} /* Replace the old two-column introduction with a single story. */
+main.story-review .story-top .profile {display:flex;flex-direction:column;align-items:center;text-align:center;gap:14px;padding:0} /* Center the portrait and name in reading order. */
+main.story-review .profile .mvp-plate {width:clamp(138px,17vw,184px);max-width:none;align-self:center;rotate:-2deg;margin:5px auto 11px} /* Keep the same taped photograph. */
+main.story-review .profile .mvp-plate img {width:100%;height:auto;display:block} /* Keep the original portrait intact. */
+main.story-review .profile :is(h2,.profile-role) {text-align:center} /* Let long titles wrap symmetrically. */
+main.story-review .profile h2 {font-size:clamp(30px,3.8vw,48px);text-wrap:balance} /* Keep Noah's name legible. */
+main.story-review .profile p:not(.profile-role) {max-width:53ch;font:600 clamp(21px,2vw,27px)/1.32 var(--head);margin:14px auto;text-wrap:pretty} /* Introduce Noah in his own voice. */
+main.story-review .profile .facts {display:flex;justify-content:center;flex-wrap:wrap;gap:7px 22px;margin-top:1rem} /* Put the short details in a centered row. */
+main.story-review .profile .facts div {display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px} /* Keep each icon next to its detail. */
+main.story-review .profile .facts dd {display:flex;flex-wrap:wrap;justify-content:center;gap:0 4px;margin:0} /* Keep the three language names together. */
+main.story-review .profile .profile-actions {width:min(100%,650px);margin:4px auto;align-self:center} /* Make the four contact actions easy to find. */
+main.story-review .story-support {width:min(100%,750px);margin:32px auto 0;min-height:0} /* Give work enquiries their own place after the personal chapters. */
+main.story-review .story-chapters :is(h2,p) {text-align:left} /* Keep the longer chapters comfortable to read. */
+@media(max-width:660px){main.story-review .profile .profile-actions {grid-template-columns:1fr 1fr}main.story-review .profile .facts div:first-child {flex-basis:100%}} /* Allow the four actions and details to wrap on small screens. */
+body.mvp .privacy-review-nav a:hover {background:#0d3029;text-decoration:underline;text-underline-offset:.2em} /* Keep all three topics dark green on hover. */
+.review-privacy :is(.privacy-app,#scene,#account) {scroll-margin-top:38px} /* Preserve deep links inside the relevant notice. */
+.review-privacy .prose h3 {margin-top:1.25em} /* Make the notice scannable below the three choices. */
+.episode .words .notice.read-story {display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:0 17px;border:1px solid currentColor;border-radius:22px;font:700 18px/1.1 var(--head);text-decoration:none} /* Give the free story its own visible public entrance. */
+.episode .words .notice.read-story:is(:hover,:focus-visible) {text-decoration:underline;text-underline-offset:.2em} /* Distinguish this link from the invitation button. */

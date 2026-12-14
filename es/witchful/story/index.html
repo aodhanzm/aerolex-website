@@ -2,7 +2,7 @@
 
 <html lang="es-MX">
 <head>
-<script data-portfolio-language="" src="/assets/portfolio-language.js?v=1"></script><!-- Only public destinations follow the reader’s browser language. -->
+<script data-portfolio-language="" src="/assets/portfolio-language.js?v=20261214-switch"></script><!-- Only public destinations follow the reader’s browser language. -->
 <link href="https://aerolex.dev/es/witchful/story/" hreflang="es-MX" rel="alternate"/><!-- Direct access to the Mexican edition. -->
 <link href="https://aerolex.dev/witchful/story/" hreflang="en" rel="alternate"/><!-- Preserve the English original. -->
 <meta charset="utf-8"/>
@@ -11,20 +11,22 @@
 <meta content="#19131f" name="theme-color"/>
 <title>Cómo diseñé Witchful · AeroLex</title>
 <link href="/assets/mvp.css?v=portfolio-feedback-1" rel="stylesheet"/>
-<link href="/witchful/product.css" rel="stylesheet"/>
+<link href="/witchful/product.css?v=20261214-stable" rel="stylesheet"/>
 <link as="font" crossorigin="" href="/assets/fonts/cinzel-400-700-latin.woff2" rel="preload" type="font/woff2"/>
 <link as="font" crossorigin="" href="/assets/fonts/cormorant-garamond-400-700-latin.woff2" rel="preload" type="font/woff2"/>
 <link as="font" crossorigin="" href="/assets/fonts/dm-sans-latin.woff2" rel="preload" type="font/woff2"/>
-<link href="/assets/portfolio/mark.svg?v=airship-1" rel="icon" type="image/svg+xml"/><!-- Use the same full airship on the tab. -->
-<link href="/assets/favicon/favicon-32.png?v=airship-1" rel="icon" sizes="32x32" type="image/png"/><!-- Supply a raster fallback. -->
-<link href="/assets/favicon/apple-touch-icon.png?v=airship-1" rel="apple-touch-icon"/><!-- Match the phone shortcut. -->
-<link href="/assets/brand/airship-navigation.css?v=1" rel="stylesheet"/><!-- Scope the short menu and sea-level footer to the portfolio. -->
-<link href="/assets/brand/es-mx.css?v=1" rel="stylesheet"/></head>
+<link href="/assets/portfolio/mark.svg?v=20261214-full" rel="icon" type="image/svg+xml"/><!-- Use the same full airship on the tab. -->
+<link href="/assets/favicon/favicon-32.png?v=20261214-full" rel="icon" sizes="32x32" type="image/png"/><!-- Supply a raster fallback. -->
+<link href="/assets/favicon/apple-touch-icon.png?v=20261214-full" rel="apple-touch-icon"/><!-- Match the phone shortcut. -->
+<link href="/assets/brand/airship-navigation.css?v=20261214-switch" rel="stylesheet"/><!-- Scope the short menu and sea-level footer to the portfolio. -->
+<link href="/assets/brand/es-mx.css?v=20261214-switch" rel="stylesheet"/>
+<link rel="icon" type="image/png" sizes="512x512" href="/assets/favicon/icon-512.png?v=20261214-full"><!-- Reuse the complete airship on saved shortcuts. -->
+</head>
 <body id="top">
 <a class="skip" href="#main">Saltar al contenido</a>
 <header class="mast"><div class="wrap">
-<a aria-label="Mapa de AeroLex" class="brand" href="/"><img alt="" height="49" src="/assets/brand/aerolex-airship-b.webp" width="150"/>AeroLex</a><!-- Use the same brand across the story and its public entrance. -->
-<nav aria-label="AeroLex"><a href="/"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="1.6" viewBox="0 0 24 24"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z"></path><path d="M9 4v14M15 6v14"></path></svg>Mapa</a><a href="/projects/"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="1.6" viewBox="0 0 24 24"><rect height="7" rx="1" width="8" x="3" y="4"></rect><rect height="7" rx="1" width="8" x="13" y="4"></rect><rect height="7" rx="1" width="8" x="3" y="13"></rect><rect height="7" rx="1" width="8" x="13" y="13"></rect></svg>Proyectos</a><a href="/hq/"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewBox="0 0 24 24"><path d="m2 10 10-7 10 7H2ZM5 13v6m5-6v6m4-6v6m5-6v6M2 21h20"></path></svg>AeroLex HQ</a></nav><!-- Identify each destination independently of colour. -->
+<a aria-label="Mapa de AeroLex" class="brand" href="/es/"><img alt="" height="49" src="/assets/brand/aerolex-airship-b.webp" width="150"/>AeroLex</a><!-- Use the same brand across the story and its public entrance. -->
+<nav aria-label="AeroLex"><a href="/es/"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="1.6" viewBox="0 0 24 24"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z"></path><path d="M9 4v14M15 6v14"></path></svg>Mapa</a><a href="/es/projects/"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="1.6" viewBox="0 0 24 24"><rect height="7" rx="1" width="8" x="3" y="4"></rect><rect height="7" rx="1" width="8" x="13" y="4"></rect><rect height="7" rx="1" width="8" x="3" y="13"></rect><rect height="7" rx="1" width="8" x="13" y="13"></rect></svg>Proyectos</a><a href="/es/hq/"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewBox="0 0 24 24"><path d="m2 10 10-7 10 7H2ZM5 13v6m5-6v6m4-6v6m5-6v6M2 21h20"></path></svg>AeroLex HQ</a></nav><!-- Identify each destination independently of colour. -->
 </div></header>
 <main id="main">
 <article class="story wrap">
@@ -43,8 +45,8 @@
 <p>Quien me encargó el proyecto quería saber qué significaba tener a Saturno en Aries. También quería <em>verlo</em>. Puse un modelo del sistema solar junto a una carta natal y les di un mismo reloj.</p>
 <p>Cambia la fecha. En la carta natal, el círculo interior conserva las posiciones del momento en que naciste. El exterior se mueve al ritmo de los planetas del modelo.</p>
 </div>
-<a class="capture" href="/witchful/story/celestial.webp">
-<img alt="Un modelo del sistema solar junto a una carta natal ficticia. A la izquierda se ven las posiciones de los planetas." fetchpriority="high" height="900" src="/witchful/story/celestial.webp" width="1440"/>
+<a class="capture" href="/witchful/story/celestial-dec14.webp">
+<img alt="Un modelo del sistema solar junto a una carta natal ficticia. El anillo exterior muestra el cielo en el momento elegido." fetchpriority="high" height="900" src="/witchful/story/celestial-dec14.webp" width="1440"/>
 <span>Ampliar el Reino Celeste <b aria-hidden="true">↗</b></span>
 </a>
 </section>
@@ -55,8 +57,8 @@
 <p>El modelo te da una perspectiva que sospecho que muy pocos llegaremos a tener. ¿Qué verías si volvieras a poner los pies en la Tierra?</p>
 <p>En el domo puedes elegir un lugar y una hora. Busca a Orión y traza la silueta del cazador. Ahora busca las tres estrellas de su cinturón. ¿Qué reconociste primero?</p>
 </div>
-<a class="capture" href="/witchful/story/dome.webp">
-<img alt="Orión y sus estrellas en el cielo de Londres, vistos desde el Domo de las Constelaciones." height="900" loading="lazy" src="/witchful/story/dome.webp" width="1440"/>
+<a class="capture" href="/witchful/story/dome-dec14.webp">
+<img alt="Orión y sus estrellas en el cielo de Tesalónica, vistos desde el Domo de las Constelaciones." height="900" loading="lazy" src="/witchful/story/dome-dec14.webp" width="1440"/>
 <span>Ampliar el Domo de las Constelaciones <b aria-hidden="true">↗</b></span>
 </a>
 </section>
@@ -65,10 +67,10 @@
 <p aria-hidden="true" class="label">03</p>
 <h2 id="cloth-title">El paño de lectura</h2>
 <p>En esta tirada hay seis cartas. ¿Cuántos grupos ves? El espacio en medio te da una pista de cómo las acomodó quien hizo la lectura. La orientación del Ermitaño también.</p>
-<p>Quería conservar esa distribución. Cuando vuelves a abrir la lectura, cada carta regresa a su lugar en el paño. Tu pregunta sigue ahí, en la esquina.</p>
+<p>Quería conservar esa distribución. Cuando vuelves a abrir la lectura, cada carta regresa a su lugar en el paño. Tu pregunta aparece justo debajo del arco de los planetas.</p>
 </div>
-<a class="capture" href="/witchful/story/cloth.webp">
-<img alt="Lectura de ejemplo guardada con dos grupos de tres cartas. El Ermitaño aparece invertido debajo de la Estrella." height="900" loading="lazy" src="/witchful/story/cloth.webp" width="1440"/>
+<a class="capture" href="/witchful/story/cloth-dec14.webp">
+<img alt="Tirada de seis cartas con dos pares marcados. El Ermitaño aparece invertido debajo de la Estrella." height="900" loading="lazy" src="/witchful/story/cloth-dec14.webp" width="1440"/>
 <span>Ampliar el paño de lectura <b aria-hidden="true">↗</b></span>
 </a>
 </section>
@@ -77,10 +79,10 @@
 <p aria-hidden="true" class="label">04</p>
 <h2 id="archive-title">El Archivo</h2>
 <p>Cuando una carta me sale dos veces, a veces quiero consultar su significado. Otras veces quiero recordar quién me enseñó a interpretarla así. ¿Dónde buscaría cada cosa?</p>
-<p>Les di lugares distintos en el librero. La guía de tarot está en uno de los estantes superiores. Más abajo hay libros para tus notas y para las personas de quienes aprendiste.</p>
+<p>Les di lugares distintos en el librero. En la sección de astrología, si tenía una duda sobre Mercurio, quería encontrar una imagen del planeta y unas cuantas palabras que me ayudaran a recordarlo.</p>
 </div>
-<a class="capture" href="/witchful/story/archive.webp">
-<img alt="El librero ilustrado de Witchful. Debajo del catálogo de tarot están los tomos de notas, maestros y fuentes." height="900" loading="lazy" src="/witchful/story/archive.webp" width="1440"/>
+<a class="capture" href="/witchful/story/archive-dec14.webp">
+<img alt="El Archivo abierto en las diez fichas ilustradas del Sol, la Luna y los planetas." height="900" loading="lazy" src="/witchful/story/archive-dec14.webp" width="1440"/>
 <span>Ampliar el Archivo <b aria-hidden="true">↗</b></span>
 </a>
 </section>
@@ -89,12 +91,12 @@
 <a class="button" href="https://aerolex-review.pages.dev/witchful/enter/">Abrir Witchful</a>
 <a class="button quiet" href="/es/witchful/">Acerca de Witchful</a>
 </div>
-<div class="secondary"><a href="/witchful/guest/">Explorar un grimorio de ejemplo</a><a href="https://aerolex-review.pages.dev/witchful/choose/">Cambiar de aplicación</a></div><!-- Both apps use the same verified book. -->
+<div class="secondary"><a href="/witchful/guest/">Explorar un grimorio de ejemplo</a></div><!-- Both apps use the same verified book. -->
 </div>
 </article>
 </main>
 <footer><div class="wrap">
-<span>Diseño y desarrollo de <a href="/about/">Noah Zepter-Martínez</a></span>
+<span>Diseño y desarrollo de <a href="/es/about/">Noah Zepter-Martínez</a></span>
 <nav aria-label="Pie de página"><a href="/es/privacy/#witchful">Privacidad en Witchful</a><a href="#top">Volver arriba ↑</a></nav>
 </div></footer>
 </body>
