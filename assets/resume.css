@@ -1,0 +1,116 @@
+/* The Résumé and CV pages (aerolex.dev/resume/ and /cv/), rebuilt 2026-12-01 from NZ's notes. Sits on top of atlas.css
+   (paper, fonts, header, footer) and replaces the older portfolio.css and forest.css on these two pages.
+   On screen each document is a sheet of paper on the parchment; printed, the résumé fits one Letter page and the CV runs to two. */
+
+/* ---------- The bar above the sheet: the Résumé / CV switch, print, contact ---------- */
+.doc-main{padding-top:26px}                                            /* room under the site header */
+.doc-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 20px;max-width:900px;margin:0 auto 18px} /* lined up with the sheet below */
+.doc-switch{display:inline-flex;padding:4px;border:1px solid var(--rule);border-radius:999px;background:rgba(255,246,228,.6)} /* the two-way switch */
+.doc-switch a{font:600 15px/1 var(--head);letter-spacing:.04em;padding:10px 20px;border-radius:999px;text-decoration:none;color:var(--ink)} /* each side of the switch */
+.doc-switch a[aria-current="page"]{background:var(--amber);color:var(--cream)}   /* the document you're looking at is filled in amber */
+.doc-switch a:not([aria-current]):hover{color:var(--amber-deep)}
+.doc-actions{display:flex;flex-wrap:wrap;gap:10px}
+.doc-btn{font:500 17px/1 var(--head);padding:11px 18px;border-radius:999px;border:1px solid var(--rule);background:#FFF6E4;color:var(--ink);text-decoration:none;cursor:pointer} /* print and contact buttons */
+.doc-btn.primary,.doc-btn:hover{background:var(--amber);border-color:var(--amber);color:var(--cream)}
+
+/* ---------- The sheet ---------- */
+/* Several rules below start with ".sheet" so they win over the shared site rules for paragraphs and headings. */
+.sheet{max-width:900px;margin:0 auto;background:#FFFBF2;color:var(--ink);padding:52px 58px 48px;border:1px solid #E6D3AF;box-shadow:0 1px 0 var(--rule),0 24px 44px -30px rgba(46,31,20,.55)} /* a clean page on the parchment */
+.sheet a{color:var(--amber-deep);text-underline-offset:2px}
+.sheet h1{font:600 46px/1.02 var(--head);color:var(--ink-head);margin:0}   /* the name */
+.sheet .sheet-role{font:italic 500 22px/1.2 var(--head);color:var(--amber-deep);margin:6px 0 0}   /* "Learning Experience & Game Designer" */
+.sheet-contact{display:flex;flex-wrap:wrap;gap:4px 18px;margin:12px 0 0;padding:0;list-style:none;font-size:14px} /* location, email, site, LinkedIn */
+.sheet .sheet-summary{margin:16px 0 0;font-size:15px;line-height:1.55}       /* the short intro */
+
+/* Section headings: bigger, with an amber line under them (NZ, 1 Dec). */
+.sheet .sheet-h{font:600 23px/1.1 var(--head);color:var(--ink-head);margin:26px 0 10px;padding-bottom:6px;border-bottom:2px solid var(--amber-line)}
+/* Each job, with a thin line under it to divide one from the next (NZ, 1 Dec). */
+.job{padding:10px 0 11px;border-bottom:1px solid #E4D2AE}
+.job:last-child{border-bottom:0}
+.job-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:2px 14px}   /* company left, dates right */
+.job h3{font:600 19px/1.2 var(--head);color:var(--ink-head);margin:0}
+.job-dates{font-size:13px;color:var(--ink-quiet);white-space:nowrap}
+.sheet .job-role{margin:2px 0 0;font-size:13.5px;font-style:italic;color:var(--ink-quiet)}   /* title · place */
+.job ul{margin:6px 0 0;padding-left:18px}
+.job li{font-size:14px;line-height:1.45;margin:0 0 3px}
+.job p.job-text{margin:6px 0 0;font-size:14px;line-height:1.45}
+
+/* ---------- Résumé: work on the left, details on the right ---------- */
+.resume-cols{display:grid;grid-template-columns:minmax(0,1fr) 230px;gap:34px;margin-top:4px}
+.side .sheet-h{font-size:21px}                                       /* side headings: same look, a touch smaller */
+.side-item{margin:0 0 10px}
+.side-item h3{font:600 17px/1.2 var(--head);color:var(--ink-head);margin:0}
+.side-item p{margin:2px 0 0;font-size:13px;color:var(--ink-quiet)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;list-style:none}   /* the small pill tags */
+.tags li{font-size:12.5px;line-height:1.2;padding:5px 9px;border:1px solid var(--rule);border-radius:999px;background:rgba(242,220,186,.35)}
+.langs{margin:0}
+.langs div{display:flex;justify-content:space-between;gap:10px;font-size:14px;padding:3px 0}
+.langs dt{font-weight:600} .langs dd{margin:0;color:var(--ink-quiet)}
+
+/* ---------- CV: the Europass-style top with a round photo ---------- */
+.cv-top{display:grid;grid-template-columns:150px minmax(0,1fr);gap:30px;align-items:center}
+.sheet .cv-photo{width:150px;height:150px;border-radius:50%;object-fit:cover;object-position:50% 22%;border:4px solid var(--amber-line);display:block}   /* the photo from My story, in a round amber frame */
+.sheet .cv-details{margin:10px 0 0;font-size:14px}
+.cv-details b{font-weight:600;color:var(--ink-head)}
+.cv-langs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 30px;margin-top:4px}   /* Spanish and Japanese side by side, as in Europass */
+.cv-langs h3{font:600 18px/1.2 var(--head);margin:0 0 4px;color:var(--ink-head);font-variant-numeric:lining-nums}   /* "C1" with a full-height 1 (this font's old-style 1 looks like a small capital I) */
+.cv-langs p{margin:0;font-size:13.5px}
+.sheet .cv-note{font-size:13px;font-style:italic;color:var(--ink-quiet);margin:8px 0 0}
+
+/* ---------- Phones ---------- */
+@media (max-width:760px){
+  .sheet{padding:28px 20px}
+  .sheet h1{font-size:36px}
+  .resume-cols{grid-template-columns:1fr;gap:0}                       /* the details go under the work history */
+  .cv-top{grid-template-columns:1fr;justify-items:start;gap:16px}
+  .sheet .cv-photo{width:120px;height:120px}                       /* ".sheet" so it beats the site-wide rule that lets pictures keep their own height */
+  .cv-langs{grid-template-columns:1fr}
+}
+
+/* ---------- Paper editions of the résumé and CV ---------- */
+@media print{ /* These rules never apply to the on-screen document. */
+  @page{size:auto;margin:.44in .5in} /* Honor the chosen paper size, with comfortable margins on Letter and A4. */
+  html:has(.doc-main),body.atlas.mvp{background:white!important;color:#17191b;color-scheme:light;min-height:0} /* Keep the browser's paper white even with background graphics enabled. */
+  body.atlas.mvp{display:block;font:400 9.5pt/1.26 var(--text);--ink:#17191b;--ink-head:#191a1c;--ink-quiet:#34383a;--amber-deep:#322e2b;--amber-line:#8c8173} /* Use an ink-friendly palette with readable small text. */
+  body.mvp::before,body.mvp::after,.mvp-head,.mvp-foot,.atlas-header,.atlas-footer,.doc-bar,.skip,.mvp-skip,#aerolex-consent,iframe{display:none!important;content:none!important} /* Suppress the launch chrome, window border and browser-only controls. */
+  body.atlas .wrap.doc-main,.sheet{width:auto;max-width:none;min-height:0;margin:0;padding:0;border:0;border-radius:0;box-shadow:none;background:none} /* The document's white space comes from the paper margins. */
+  .sheet a{color:inherit;text-decoration:none} /* Preserve clickable PDF links without underlining printed text. */
+  .sheet h1{font-size:26pt;line-height:1.04;font-weight:700} /* Keep the name easy to find at the top. */
+  .sheet .sheet-role{font-size:13pt;line-height:1.14;margin:2pt 0 0} /* Keep a clear distinction between the name and role. */
+  .sheet .sheet-contact{font-size:9pt;line-height:1.22;margin:4pt 0 0;gap:2pt 11pt} /* Contact details stay readable on one or two lines. */
+  .sheet .sheet-summary{font-size:9.6pt;line-height:1.3;margin:7pt 0 0} /* Give the profile a comfortable reading size. */
+  .sheet .sheet-h{font-size:14pt;line-height:1.1;margin:10pt 0 3pt;padding-bottom:2pt;border-bottom:1pt solid #918576;break-after:avoid} /* Keep each section heading with its content. */
+  .sheet .job{padding:4pt 0;border-bottom:.45pt solid #c9c4bd;break-inside:avoid} /* Separate jobs with a quiet rule and keep each short entry together. */
+  .sheet .job:last-child{border-bottom:0} /* Leave the bottom edge of a list open. */
+  .sheet .job-head{gap:1pt 7pt;line-height:1.1} /* Dates and employer names share a baseline whenever they fit. */
+  .sheet .job h3{margin:0;font-size:12pt;font-weight:700;line-height:1.1} /* Employer names are distinct from the supporting text. */
+  .sheet .job-dates,.sheet .job-role{font-size:8.8pt;line-height:1.24} /* Secondary text stays near the body size. */
+  .sheet .job-role{margin:1pt 0 0} /* Keep the role attached to its employer. */
+  .sheet .job ul{margin:3pt 0 0;padding-left:12pt} /* Use a modest hanging indent for experience bullets. */
+  .sheet .job li,.sheet .job p.job-text{font-size:9.4pt;line-height:1.27;margin:0 0 1.4pt} /* Body text stays readable without leaving wide holes between bullets. */
+  .sheet .job p.job-text{margin-top:3pt} /* A prose entry gets the same separation as a bullet list. */
+  .sheet .tags{display:block;list-style:none;padding:0;margin:0;line-height:1.28} /* Replace decorative web badges with ordinary print text. */
+  .sheet .tags li{display:inline;padding:0;margin:0;border:0;border-radius:0;background:none;color:inherit;font-size:9.1pt;line-height:1.28} /* Keep every skill while saving the ink used by badge outlines. */
+  .sheet .tags li:not(:last-child)::after{content:" · ";color:#555} /* Use a small separator between adjacent skills, never after the final skill. */
+  .doc-resume .resume-cols{display:grid;grid-template-columns:minmax(0,1fr) 1.68in;gap:.24in;margin-top:1pt} /* Preserve the original two-column résumé on both paper sizes. */
+  .doc-resume .side .sheet-h{font-size:13pt} /* Side headings stay subordinate to Experience. */
+  .doc-resume .side-item{break-inside:avoid;margin:0 0 5pt} /* Keep each degree with its institution. */
+  .doc-resume .side-item h3{font-size:11pt;line-height:1.12} /* Give the degree name enough weight at print size. */
+  .doc-resume .side-item p,.doc-resume .langs div{font-size:9pt;line-height:1.26} /* Keep institutions and language levels readable. */
+  .doc-resume .langs div{padding:1pt 0} /* Compact the simple language list. */
+  .doc-cv .cv-top{display:grid;grid-template-columns:.94in minmax(0,1fr);column-gap:.22in;align-items:center} /* Keep the CV portrait, name and contact details together. */
+  .doc-cv .sheet .cv-photo{height:.94in;width:.94in;border:0} /* Print only the portrait, without its decorative frame. */
+  .doc-cv .cv-details,.doc-cv .cv-note,.doc-cv .cv-langs p{font-size:9pt;line-height:1.24} /* Use the same readable size for supporting material. */
+  .doc-cv .cv-details{margin:4pt 0 0} /* Keep the administrative details attached to the name. */
+  .doc-cv .sheet-summary{margin:0} /* The CV's Profile heading supplies the space above this paragraph. */
+  .doc-cv .cv-langs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7pt 16pt;margin:3pt 0;break-inside:avoid} /* Compare the two language descriptions without splitting them between pages. */
+  .doc-cv .cv-langs h3{font-size:11pt;line-height:1.12;margin:0 0 2pt} /* Language names lead their proficiency descriptions. */
+  .doc-cv .cv-note{margin:3pt 0} /* Give the proficiency key a little separation. */
+  .doc-cv .tags+.job-role{margin:4pt 0 1.5pt!important} /* Set the web page's loose inline spacing to a print rhythm. */
+  .doc-cv .sheet{column-count:2;column-gap:.27in;column-fill:balance} /* Flow the longer CV down each readable column before continuing on the next page. */
+  .doc-cv .cv-top,.doc-cv .sheet>.sheet-h:first-of-type,.doc-cv .sheet>.sheet-summary,.doc-cv .sheet>.sheet-h:nth-of-type(2){column-span:all} /* Keep the introduction, portrait and start of work experience the full width of the sheet. */
+  .doc-cv .job-head{display:block} /* Narrow entries use a date line beneath the employer instead of a cramped right-hand label. */
+  .doc-cv .job-dates{display:block;margin-top:1pt} /* Give dates a consistent position under the employer. */
+  .doc-cv .cv-langs{display:block} /* Each language description uses its whole newspaper column. */
+  .doc-cv .cv-langs>div+div{margin-top:4pt} /* Separate language levels without a decorative box. */
+} /* End the paper editions. */

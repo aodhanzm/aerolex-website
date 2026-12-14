@@ -1,0 +1,77 @@
+/* These rules apply only to My Story and Contact, so other pages keep their existing layouts. */
+.story-review .story-mobile-intro,.story-review .story-index,.story-review .story-shortcuts{display:none} /* The desktop layout already shows the person and ways to get in touch. */
+.story-review,.contact-review{margin-block:clamp(22px,3vw,54px) 28px} /* Give both pages space below the shared menu. */
+.story-review .mvp-title,.contact-review .mvp-title{font-style:normal;font-size:clamp(46px,4.7vw,72px);line-height:1} /* Use the upright book title seen on the My Story board. */
+.story-review .mvp-swash{width:181px;margin-top:3px} /* Keep the underline with the title. */
+.story-review .story-top{grid-template-columns:1.04fr 1fr;gap:clamp(20px,2.4vw,36px);margin-top:22px} /* Give the portrait and the career story equal visual weight. */
+.story-review .mvp-card{min-width:0;padding:clamp(20px,2vw,30px);box-shadow:0 2px 6px #79552617;background-color:rgba(255,244,215,.64)} /* Make the panels read like cream journal pages. */
+.story-review .profile{grid-template-columns:minmax(138px,.66fr) minmax(0,1.34fr);gap:14px 24px;padding:12px 0 0;background:none;box-shadow:none;border:0} /* Mount the real portrait directly on the parchment, as in the board. */
+.story-review .profile .mvp-plate{align-self:start;margin:5px 8px;max-width:210px;padding:6px;box-shadow:0 3px 8px #55382438} /* Frame the portrait without shrinking the name. */
+.story-review .profile .mvp-plate::before,.story-review .profile .mvp-plate::after{width:49px;height:13px;inset:auto} /* Small pieces of tape leave Noah's face exposed. */
+.story-review .profile .mvp-plate::before{top:-1px;left:-9px} /* Pin the first corner. */
+.story-review .profile .mvp-plate::after{right:-9px;bottom:-1px} /* Pin the opposite corner. */
+.story-review .profile h2{font-size:clamp(29px,2.4vw,40px)} /* Make Noah's name immediately legible. */
+.story-review .profile-role{letter-spacing:.11em;font-size:13px;margin:6px 0 10px} /* Keep the occupation on one or two short lines. */
+.story-review .profile p:not(.profile-role){margin:0 0 12px;line-height:1.42} /* Leave room for the contact shortcuts below. */
+.story-review .facts{gap:6px;margin-top:11px} /* Keep location and languages close to the short biography. */
+.story-review .facts div{font-size:14px;line-height:1.35;grid-template-columns:18px max-content 1fr;gap:6px} /* Preserve the three separate lines NZ requested for languages. */
+.story-review .facts svg{width:17px;height:19px} /* Align the icons with each fact. */
+.story-review .profile-actions{grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;align-self:end} /* Keep email, booking, LinkedIn and the résumé together. */
+.story-review .profile-actions a{padding:9px 5px;min-height:44px;font-size:16px;line-height:1.05;gap:5px;text-align:center} /* Keep each action tappable without needing a second row. */
+.story-review .profile-actions svg{flex:none;width:15px;height:15px} /* Keep the small symbols distinct from the words. */
+.story-review .story-path{display:grid;grid-template-columns:1.03fr 1fr;grid-template-rows:auto 1fr;gap:12px;align-items:center} /* Place the full career heading over the drawing and its text. */
+.story-review .story-path>div{display:contents} /* Let the existing heading and paragraph occupy their own places in the panel. */
+.story-review .story-path h2{grid-column:1/-1;margin-bottom:0} /* The long heading can use the whole width. */
+.story-review .story-path p{line-height:1.52;margin:0} /* Keep the entire career paragraph visible. */
+.story-review .story-path img{width:100%;align-self:center} /* Show the whole windowsill illustration. */
+.story-review .story-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:24px;align-items:start} /* The three lower chapters match the row on the desktop board. */
+.story-review .story-grid .mvp-card{font-size:16px;line-height:1.5} /* Preserve a comfortable reading size when details are opened. */
+.story-review .story-grid h2{font-size:clamp(24px,2.1vw,32px)} /* Let long titles fit beside their icons. */
+.story-review .story-art{height:clamp(100px,9vw,152px);width:100%;object-fit:contain;margin:12px auto 0} /* Keep the existing journal and tutors illustrations in view. */
+.story-review .story-more summary{cursor:pointer;min-height:44px;align-content:center;color:#663912;font-weight:650;text-decoration:underline;text-underline-offset:3px;margin-top:2px} /* Explain what each expandable passage contains and make it keyboard accessible. */
+.story-review .stat{margin:8px 0}.story-review .stat span{font-size:17px} /* Keep the study result and its exact qualifier side by side. */
+.story-review .story-link{display:inline-flex;align-items:center;min-height:44px;color:#663912;font-weight:650;text-underline-offset:3px} /* Give hiring visitors a direct way to reach Noah. */
+.contact-review{display:grid;grid-template-columns:1.08fr 1fr;gap:clamp(30px,5vw,86px);align-items:center;max-width:1250px;margin-block:clamp(32px,5vw,74px) 48px} /* Pair the existing harbor office painting with the contact options. */
+.contact-review .office-image{width:100%;aspect-ratio:1.16;object-fit:cover;object-position:58% center;border-radius:4px;box-shadow:0 2px 11px #432d1930} /* Crop the harbor room to retain both the writing desk and its view. */
+.contact-review .contact-byline{margin:0 0 8px;color:#68451e;font:650 .83rem/1.4 var(--text);letter-spacing:.12em;text-transform:uppercase} /* Name the person visitors will reach before the contact options. */
+.contact-review .mvp-swash{width:145px;margin-top:5px} /* Keep the underline quiet beside the photograph. */
+.contact-review .contact-card{margin:17px 0 0;padding:0;max-width:35rem;background:none;border:0;box-shadow:none;text-align:left} /* Keep the contact title and its methods in one column. */
+.contact-review .contact-card p{max-width:24em;font-size:clamp(17px,1.6vw,23px);line-height:1.45;margin:0 0 22px} /* The existing invitation stays close to the methods. */
+.contact-review .contact-list{border-top:1px solid #aa8759;gap:0} /* One fine rule begins the list as on the contact concept. */
+.contact-review .contact-list .mvp-btn{justify-content:flex-start;gap:17px;min-height:60px;padding:14px 3px;width:100%;border:0;border-bottom:1px solid #bea17b;border-radius:0;color:#472e1c;background:none;box-shadow:none;translate:none;font-size:clamp(22px,2vw,30px);text-decoration:underline;text-decoration-color:#af884e;text-underline-offset:5px} /* Links look like the board's contact list and remain easy to recognize. */
+.contact-review .contact-list .mvp-btn:hover{color:#783e12;background:#ffedc866} /* Show which contact method is under the pointer. */
+.contact-review .contact-list svg{width:27px;height:27px;flex:none;color:#84521c} /* Line up the three contact symbols. */
+@media(max-width:1100px) and (min-width:761px){.story-review .story-top{grid-template-columns:1fr 1fr}.story-review .profile{grid-template-columns:100px 1fr;gap:12px}.story-review .facts div{grid-template-columns:17px 1fr}.story-review .facts dd{grid-column:2}.story-review .profile-actions{grid-template-columns:repeat(2,1fr)}.story-review .story-path{grid-template-columns:1fr}.story-review .story-path img{max-height:180px;object-fit:contain}.story-review .story-grid{grid-template-columns:1fr 1fr}.story-review .story-grid>section:last-child{grid-column:1/-1}} /* Tablets keep the portrait beside Noah's name and give the lower chapters more room. */
+@media(max-width:760px){ /* Phones get the four illustrated shortcuts from the approved phone board. */
+.story-review,.contact-review{width:calc(100% - 32px);margin-block:16px 30px} /* Preserve small parchment margins on narrow devices. */
+.story-review .mvp-title,.contact-review .mvp-title{font-size:clamp(43px,11vw,57px)} /* Keep the title prominent without losing the first row of pictures. */
+.story-review .mvp-swash{width:122px} /* The title's underline scales to a single phone column. */
+.story-review .story-mobile-intro{display:block;font:600 19px/1.35 var(--head);margin:7px 0 14px;max-width:31ch} /* Identify Noah and his work immediately above the illustrated choices. */
+.story-review .story-index{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px} /* Show all four destinations as a balanced two-by-two grid. */
+.story-index a{position:relative;display:grid;grid-template-rows:auto auto 1fr;gap:2px;border:1px solid #bf9c6e;border-radius:8px;background:rgba(255,246,223,.68);color:var(--ink);padding:7px 9px 10px;text-decoration:none;min-width:0} /* Each illustrated card is one large link. */
+.story-index img{width:100%;height:clamp(69px,19vw,108px);object-fit:contain} /* Each miniature stays inside its card without distortion. */
+.story-index .person-mini{width:auto;justify-self:center;aspect-ratio:1/1;object-fit:cover;object-position:50% 23%;border-radius:4px} /* Keep Noah's real face clearly visible. */
+.story-index .valley-mini{border-radius:4px;object-fit:cover;object-position:50% 40%} /* Keep the telescope and landscape of the direction card in frame. */
+.story-index strong{font:700 clamp(19px,5.25vw,25px)/1.1 var(--head)} /* Keep the names legible at 320 pixels. */
+.story-index small{font:500 13px/1.3 var(--text);color:var(--ink-quiet);padding-right:7px} /* Short descriptions distinguish the destinations. */
+.story-index a:after{content:"›";position:absolute;right:6px;bottom:8px;font-size:20px;line-height:1} /* Point toward each complete story section. */
+.story-review .story-shortcuts{display:flex;flex-wrap:wrap;gap:4px 18px;margin-block:5px 12px} /* Contact and the résumé remain in the opening view. */
+.story-review .story-top,.story-review .story-grid{grid-template-columns:1fr;gap:14px;margin-top:16px} /* Keep the complete story below the illustrated index. */
+.story-review section,.story-review [id]{scroll-margin-top:16px} /* Leave a margin above a chapter reached from a tile. */
+.story-review .profile{grid-template-columns:minmax(75px,.48fr) minmax(0,1fr);gap:14px;padding-top:18px;border-top:1px solid var(--rule)} /* Keep the profile details compact below the index. */
+.story-review .profile .mvp-plate{width:auto;max-width:170px;margin:4px 4px 0} /* The profile photograph fits at every phone width. */
+.story-review .profile h2,.story-review .profile-role{text-align:left} /* Place the name with the biography. */
+.story-review .facts div{grid-template-columns:17px 1fr}.story-review .facts dd{grid-column:2} /* Each fact retains its icon and its text on small screens. */
+.story-review .profile-actions{grid-template-columns:1fr 1fr} /* Give each contact method a full-sized phone target. */
+.story-review .story-path{grid-template-columns:1fr}.story-review .story-path img{max-height:190px;object-fit:contain} /* Place the illustration below the career text when narrow. */
+.contact-review{grid-template-columns:1fr;gap:20px} /* Put the contact actions before the illustration on phones. */
+.contact-review .office-image{order:2;aspect-ratio:2.55;object-position:center 55%} /* Use a short harbor panorama under the links. */
+.contact-review .contact-card{margin:11px 0 0}.contact-review .contact-card p{margin-bottom:13px}.contact-review .contact-list .mvp-btn{min-height:53px;padding:11px 2px} /* All three routes remain visible immediately on a phone. */
+} /* End of the phone layout. */
+@media print{.story-review .story-index,.story-review .story-shortcuts{display:none}.story-review details::details-content{content-visibility:visible!important}.story-review details summary{display:none}} /* Printed chapters should retain their complete text. */
+
+@media (min-width:1200px){.story-review,.contact-review{width:calc(100% - 96px);max-width:1540px}.story-review{margin-top:24px}.story-review .story-grid{margin-top:20px}} /* Use the larger desktop canvas for the illustrated spread, as the board does. */
+body.mvp .story-review .story-art{height:clamp(90px,8vw,133px)} /* Keep the complete drawings inside the opening desktop spread. */
+body.mvp .story-index img{height:clamp(74px,20vw,108px);width:100%} /* Override the site's automatic image height so phone tiles line up. */
+body.mvp .story-index .person-mini{width:auto;max-width:100%} /* Keep the portrait square without stretching it across the whole card. */
+.story-review .profile-actions .mvp-btn:not(.quiet){background:#884a1c;color:white} /* Keep the main email action legible on its amber fill. */

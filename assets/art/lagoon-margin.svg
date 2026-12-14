@@ -1,0 +1,39 @@
+<!-- La Rutina story margins (30 Nov 2026): light line art of the lagoon, drawn in the manner of Caribbean rock carvings
+     (spirals, sun rays, waves, a palm frond, a shell, circles). It repeats down the page, so its top and bottom edges line up. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="1200" viewBox="0 0 240 1200" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <!-- Amber lines (the warm marks) -->
+  <g stroke="#C9964F" stroke-width="2" opacity=".55">
+    <!-- a sun: a spiral with twelve short rays -->
+    <path d="M120 120c0-6 8-8 12-3s1 15-9 16-18-9-15-19 16-17 27-12 17 22 8 31"/>
+    <g transform="translate(120 120)">
+      <path d="M0-44v-14M0 44v14M-44 0h-14M44 0h14M31-31l10-10M-31 31l-10 10M31 31l10 10M-31-31l-10-10M16-41l5-13M-16 41l-5 13M41 16l13 5M-41-16l-13-5"/>
+    </g>
+    <!-- a palm frond curving down -->
+    <path d="M60 330c40 30 80 80 100 150"/>
+    <path d="M78 345l-26 10M96 362l-28 16M113 382l-27 21M128 404l-25 25M141 428l-21 27M151 452l-17 28"/>
+    <path d="M78 345l12-24M96 362l18-22M113 382l22-18M128 404l25-14M141 428l26-9M151 452l26-4"/>
+    <!-- a shell: a fan of ribs -->
+    <path d="M90 760c20-40 60-40 80 0l-40 34z"/>
+    <path d="M130 794l-30-38M130 794l-12-44M130 794l6-46M130 794l22-42"/>
+    <!-- a small figure-free spiral pair -->
+    <path d="M70 1010c0-12 18-14 22-3s-6 20-17 16-14-22 0-30 32 2 30 20"/>
+    <path d="M170 1060c0 10-15 12-18 3s5-17 14-13 12 18 0 25-26-2-25-17"/>
+  </g>
+  <!-- Sea-glass lines (the water) -->
+  <g stroke="#65AFA6" stroke-width="2" opacity=".5">
+    <!-- waves -->
+    <path d="M20 230c20-14 40 14 60 0s40 14 60 0 40 14 60 0"/>
+    <path d="M40 252c20-14 40 14 60 0s40 14 60 0 40 14 60 0"/>
+    <!-- concentric circles, like ripples -->
+    <circle cx="70" cy="600" r="8"/><circle cx="70" cy="600" r="20"/><circle cx="70" cy="600" r="34"/>
+    <circle cx="180" cy="660" r="6"/><circle cx="180" cy="660" r="16"/>
+    <!-- a long wave line -->
+    <path d="M10 900c25-18 50 18 75 0s50 18 75 0 50 18 75 0"/>
+    <path d="M30 924c25-18 50 18 75 0s50 18 75 0 50 18 75 0"/>
+  </g>
+  <!-- Tiny dots, like stars or sand -->
+  <g fill="#C9964F" opacity=".45">
+    <circle cx="200" cy="40" r="2"/><circle cx="36" cy="160" r="2"/><circle cx="210" cy="520" r="2"/>
+    <circle cx="30" cy="700" r="2"/><circle cx="205" cy="840" r="2"/><circle cx="50" cy="1140" r="2"/><circle cx="190" cy="1170" r="2"/>
+  </g>
+</svg>

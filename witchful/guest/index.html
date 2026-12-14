@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- Private friends' tool: keep it out of search engines -->
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Witchful</title>
+    <link rel="manifest" href="/witchful/guest/manifest.webmanifest" />
+    <meta name="application-name" content="Witchful" />
+    <meta name="apple-mobile-web-app-title" content="Witchful" />
+    <meta name="theme-color" content="#120D1F" />
+    <link rel="icon" type="image/png" href="/witchful/guest/witchful-icon-192.png" />
+    <link rel="apple-touch-icon" href="/witchful/guest/witchful-icon-192.png" />
+    <script>
+      // Apply this browser's Text & display choices before anything is drawn, so the page never
+      // flashes the wrong theme or text size. Mirrors applyDisplay in src/state/display.ts.
+      try {
+        var d = JSON.parse(localStorage.getItem("astro-map:display") || "{}");
+        var r = document.documentElement;
+        r.dataset.readFont = d.readFont === "plex" ? "plex" : "cormorant";
+        r.dataset.lineSpacing = d.lineSpacing === "roomy" ? "roomy" : "normal";
+        r.dataset.appearance = d.appearance === "day" || d.appearance === "auto" ? d.appearance : "night"; // Night unless Day or "follow the device" was chosen (NZ, 12 Dec 2026).
+        r.dataset.motion = d.motion === "reduce" ? "reduce" : "auto";
+        if (typeof d.textScale === "number") r.style.setProperty("--text-scale", String(Math.min(1.4, Math.max(0.85, d.textScale))));
+      } catch (e) {
+        /* storage blocked: the stylesheet's defaults apply */
+      }
+    </script>
+    <script type="module" crossorigin src="/witchful/guest/assets/index-DVZ3lidR.js"></script>
+    <link rel="modulepreload" crossorigin href="/witchful/guest/assets/rolldown-runtime-WkwZ5CU-.js">
+    <link rel="stylesheet" crossorigin href="/witchful/guest/assets/index-DIGIYr4w.css">
+  </head>
+  <body>
+    <div id="root"></div><!-- This layer paints before the app loads and vanishes once the room is ready. -->
+<style>
+  #wf-opening { position:fixed; inset:0; z-index:99999; display:grid; place-content:center; justify-items:center; gap:clamp(8px,4vh,30px); background:radial-gradient(ellipse at 50% 40%,#2c1940,#170d24 62%,#0e0717); color:#f3e3bd; transition:opacity .26s; overflow:hidden; } /* Use the original plum stage across the window. */
+  #wf-opening::before { content:""; position:absolute; inset:0; pointer-events:none; background:radial-gradient(1px 1px at 12% 18%,#fff8,transparent),radial-gradient(1px 1px at 78% 12%,#fff6,transparent),radial-gradient(2px 2px at 66% 80%,#fff5,transparent),radial-gradient(1px 1px at 22% 72%,#fff7,transparent),radial-gradient(1px 1px at 88% 58%,#fff6,transparent),radial-gradient(1px 1px at 40% 8%,#fff5,transparent); background-size:360px 490px; } /* The same faint stars, repeated on wide screens. */
+  #wf-opening .wl-stage { display:grid; place-items:center; width:300px; height:275px; } /* Keep each design centred over the name. */
+  #wf-opening .wl-mark { display:grid; justify-items:center; gap:9px; font:12px Georgia,serif; letter-spacing:.25em; text-transform:uppercase; } /* Leave the W and painted name easy to read. */
+  #wf-opening .wl-mark img { width:auto; filter:drop-shadow(0 2px 5px #000b); } /* Let the two pictures keep their real shape. */
+  #wf-opening .wl-stage > div { display:none; } /* Paint one of the three choices per visit. */
+  #wf-opening[data-scene="planets"] .orbits,#wf-opening[data-scene="deck"] .deck,#wf-opening[data-scene="moon"] .moon { display:block; } /* The opening picks the visible scene. */
+  #wf-opening .orbits { position: relative; width: 260px; height: 260px; } /* The whole little solar system. */
+  #wf-opening .core { position: absolute; left: 50%; top: 50%; width: 34px; height: 34px; margin: -17px; border-radius: 50%; background: radial-gradient(circle, #fff6d6, #f0c766 45%, #b9792a 75%, transparent 76%); box-shadow: 0 0 30px #f3c56a99; animation: wl-glow 3s ease-in-out infinite; } /* A small golden Sun in the middle. */
+  @keyframes wl-glow { 50% { box-shadow: 0 0 46px #f3c56acc; } } /* It pulses softly. */
+  #wf-opening .ring { position: absolute; left: 50%; top: 50%; border: 1px solid #d9b46a33; border-radius: 50%; transform: translate(-50%, -50%); } /* A faint orbit line. */
+  #wf-opening .orbit { position: absolute; left: 50%; top: 50%; width: var(--d); height: var(--d); margin: calc(var(--d) / -2); animation: wl-arrive 4.4s cubic-bezier(.15,.7,.25,1) infinite, wl-spin var(--t) linear infinite; animation-delay: var(--late), 0s; animation-fill-mode: backwards; } /* Each planet rides its own turning ring; it arrives, stays, then the loop begins again. */
+  #wf-opening .orbit i { position: absolute; left: 50%; top: 0; width: var(--s); height: var(--s); margin-left: calc(var(--s) / -2); margin-top: calc(var(--s) / -2); border-radius: 50%; background: var(--c); box-shadow: inset -3px -2px 5px #0008, 0 0 8px #0006; } /* The planet itself, shaded on one side. */
+  @keyframes wl-spin { to { rotate: 360deg; } } /* Round and round. */
+  @keyframes wl-arrive { 0% { scale: 3.2; opacity: 0; } 8% { opacity: 1; } 32%, 88% { scale: 1; opacity: 1; } 100% { scale: 1; opacity: 0; } } /* Comes in from far out, settles, and fades before the next loop. */
+
+  /* ---------- B · Deck fanning: a face-down deck spreads into a fan, holds, and gathers again. ---------- */
+  #wf-opening .deck { position: relative; width: 90px; height: 146px; margin-top: 60px; } /* Where the deck sits. */
+  #wf-opening .deck b { position: absolute; inset: 0; border-radius: 7px; transform-origin: 50% 118%; animation: wl-fan 3.4s cubic-bezier(.45,.05,.3,1) infinite; animation-delay: calc(var(--k) * 45ms); /* The fan opens one card at a time. */
+    background: linear-gradient(#0000, #0000), radial-gradient(circle at 50% 50%, #3e2458, #241338 70%); border: 1px solid #c9a35a; box-shadow: inset 0 0 0 4px #241338, inset 0 0 0 5px #c9a35a88, -2px 3px 8px #0009; } /* One card back: deep plum with a gold edge. */
+  #wf-opening .deck b::before { content: ""; position: absolute; left: 50%; top: 50%; width: 30px; height: 30px; margin: -15px; border-radius: 50%; box-shadow: inset -8px 3px 0 0 #e2bf72; rotate: -20deg; } /* A gold crescent in the middle of each back. */
+  @keyframes wl-fan { 0%, 8% { rotate: 0deg; translate: 0 0; } 38%, 70% { rotate: var(--a); translate: 0 -6px; } 92%, 100% { rotate: 0deg; translate: 0 0; } } /* Gather, spread, hold, gather. */
+
+  /* ---------- C · Moon turning: the Moon goes from new to full and back to new. ---------- */
+  #wf-opening .moon { position: relative; width: 190px; height: 190px; border-radius: 50%; overflow: hidden; background: #0d0a14 url("/witchful/guest/art/observatory/moon-nearside.webp") center / cover; box-shadow: 0 0 40px #e7dcc044; animation: wl-shine 3.8s ease-in-out infinite; } /* The painted Moon, cut to a circle. */
+  #wf-opening .moon::after { content: ""; position: absolute; inset: -4%; border-radius: 50%; background: radial-gradient(circle, #0c0812 60%, #0c0812e6 68%, #0c081200 74%); animation: wl-phase 3.8s ease-in-out infinite; } /* The Earth's shadow, a soft-edged dark disc that slides across. */
+  @keyframes wl-phase { 0% { translate: 0 0; } 45% { translate: -112% 0; } 45.01% { translate: 112% 0; } 100% { translate: 0 0; } } /* New → waxing (lit from the right) → full → waning (dark from the right) → new. */
+  @keyframes wl-shine { 40%, 50% { box-shadow: 0 0 70px #f1e6c877; } } /* Brightest at full. */
+
+
+  @media(max-height:475px) { #wf-opening { grid-template-columns:auto auto; align-items:center; gap:0; } #wf-opening .wl-stage { scale:.78; } } /* Put the mark beside the moving picture in landscape. */
+  :root[data-motion="reduce"] #wf-opening,:root[data-motion="reduce"] #wf-opening *,:root[data-motion="reduce"] #wf-opening *::after { animation:none!important; transition:none; } /* The saved setting also keeps the opening still. */
+  @media(prefers-reduced-motion:reduce) { #wf-opening,#wf-opening *,#wf-opening *::after { animation:none!important; transition:none; } #wf-opening .deck b { rotate:var(--a); } #wf-opening .moon::after { translate:-112% 0; } } /* Show the finished picture for reduced motion. */
+</style>
+<div id="wf-opening" role="status"> <!-- Start before React and the sky calculator. -->
+  <div class="wl-stage" aria-hidden="true"> <!-- Choose one scene, all decorative. -->
+    <div class="orbits"> <!-- The miniature orrery. -->
+            <div class="ring" style="width:110px;height:110px"></div><div class="ring" style="width:170px;height:170px"></div><div class="ring" style="width:236px;height:236px"></div> <!-- Three gold tracks. -->
+            <div class="core"></div> <!-- The sun at their centre. -->
+            <div class="orbit" style="--d:110px;--t:7s;--late:0s;--s:12px;--c:radial-gradient(circle at 35% 35%,#d9d4cc,#8c8479)"><i></i></div> <!-- Mercury follows the shortest orbit. -->
+            <div class="orbit" style="--d:170px;--t:11s;--late:.25s;--s:16px;--c:radial-gradient(circle at 35% 35%,#9fd0f0,#2d5f8c)"><i></i></div> <!-- The blue middle planet. -->
+            <div class="orbit" style="--d:236px;--t:16s;--late:.5s;--s:22px;--c:radial-gradient(circle at 35% 35%,#f4dcae,#b98544)"><i></i></div> <!-- The slow outer planet. -->
+          </div> <!-- End the three tracks. -->
+    <div class="deck"></div> <!-- Eleven cards made below. -->
+    <div class="moon"></div> <!-- The near side of the painted Moon. -->
+  </div> <!-- End the moving picture. -->
+  <div class="wl-mark"><img src="/witchful/guest/art/witchful/icon-192.png" alt="" height="54"><img src="/witchful/guest/art/witchful/wordmark.png" alt="Witchful" height="38"><span>Opening…</span></div> <!-- Use both parts of the chosen mark. -->
+</div> <!-- End the loading screen. -->
+<script>
+  (() => { // Keep the startup details separate from the room itself.
+    const screen = document.getElementById("wf-opening"); // Show this layer only until the first room is ready.
+    const root = document.getElementById("root"); // React fills this once the guest profile is ready.
+    const choices = ["planets","deck","moon"]; // NZ chose all three.
+    const requested = new URLSearchParams(location.search).get("loading"); // A review link can demonstrate a specific design.
+    const previous = history.state?.witchfulOpening; // An optional number in this tab's current history entry.
+    const index = choices.includes(requested) ? choices.indexOf(requested) : Number.isInteger(previous) ? (previous + 1) % 3 : Math.floor(Math.random()*3); // Start anywhere and rotate on reload.
+    try { history.replaceState({...history.state, witchfulOpening:index}, ""); } catch { /* A browser that blocks it can still choose at random. */ }
+    screen.dataset.scene = choices[index]; // The stylesheet reveals this picture.
+    if (index === 1) { // Fan the cards from the same centre as the sample.
+      for (let k=0;k<11;k++) { // Spread eleven cards one at a time.
+        const card = document.createElement("b"); // A gold-edged card back.
+        card.style.setProperty("--k",k); // Stagger the start.
+        card.style.setProperty("--a",(-50+k*10)+"deg"); // The outer edges finish fifty degrees apart from the middle.
+        screen.querySelector(".deck").append(card); // Add each one above the last.
+      } // All eleven backs are in place.
+    } // The other scenes need no cards.
+    const still = matchMedia("(prefers-reduced-motion: reduce)").matches || document.documentElement.dataset.motion === "reduce"; // Respect both motion choices.
+    const start = performance.now(); // Count real loading time towards the animation.
+    const finish = () => { // Release the controls as soon as the screen fades.
+      if (!screen.isConnected) return; // A tap may already have removed the layer.
+      observer.disconnect(); // Watch only the first render.
+      root.inert = false; // Keyboard navigation can now reach the room.
+      screen.style.pointerEvents = "none"; // Pass taps through while fading.
+      screen.style.opacity = "0"; // Show the painting underneath.
+      setTimeout(() => screen.remove(),still ? 0 : 280); // Stop all animation after the fade.
+    }; // End the handoff.
+    root.inert = true; // Keep focus out of the covered app.
+    const observer = new MutationObserver(() => { // React paints when the first guest data is available.
+      if (!root.firstElementChild || root.querySelector("[data-opening-book]")) return; // Keep the animation in place during the verified account restore.
+      observer.disconnect(); // Later room changes never replay the opening.
+      const image = root.querySelector(".wf-scene"); // On arrival, allow the full painting to decode.
+      const wait = ms => new Promise(resolve => setTimeout(resolve,ms)); // Bound the time spent waiting for pictures.
+      const art = image ? Promise.race([image.decode().catch(() => {}),wait(4500)]) : Promise.resolve(); // Slow or missing art never prevents navigation.
+      const duration = still ? 0 : choices.includes(requested) ? 3900 : location.hash && location.hash !== "#/entrance" ? 0 : 1900; // A direct room link opens promptly and a sample link plays a full cycle.
+      Promise.all([art,wait(Math.max(0,duration-(performance.now()-start)))]).then(finish); // Reveal the prepared room.
+      screen.addEventListener("click",finish,{once:true}); // A tap skips the rest once the room is usable.
+    }); // End the first-render observer.
+    observer.observe(root,{childList:true,subtree:true,attributes:true,attributeFilter:["data-opening-book"]}); // A failed restore must reveal the retry controls.
+    setTimeout(() => { if (screen.isConnected && (!root.firstElementChild || root.querySelector("[data-opening-book]"))) { screen.querySelector(".wl-mark span").textContent="Still waiting. Tap to reload."; screen.onclick=()=>location.reload(); } },20000); // Offer a retry on a failed script download.
+  })(); // End this opening.
+</script>
+
+  </body>
+</html>

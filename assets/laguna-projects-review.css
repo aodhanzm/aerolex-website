@@ -1,0 +1,56 @@
+/* These two spreads use the candidate’s existing paper, paintings and fonts. */
+.laguna-review .laguna-top { grid-template-columns: minmax(0,.98fr) minmax(0,1fr); grid-template-areas: "pic banner" "pic kind" "pic words"; column-gap: clamp(32px,4.5vw,76px); row-gap: 0; } /* Keep the plate and story on facing halves of the spread. */
+.laguna-review .laguna-banner { align-self: end; } /* Set the title next to the description below. */
+.laguna-review .mvp-plate { margin: 10px 0; padding: 8px; rotate: -1.2deg; } /* Give the painting a thin paper mount and room for tape. */
+.laguna-review .mvp-plate img { aspect-ratio: 1.48; object-position: 54% center; } /* Keep the village and water in the desktop crop. */
+.laguna-review .mvp-plate::before,.laguna-review .mvp-plate::after { width: 68px; height: 19px; } /* Narrow tape keeps the village visible. */
+.laguna-review .mvp-kicker { grid-area: kind; align-self: center; margin: 12px 0 0; color: #60442f; font-size: clamp(12px,1.1vw,15px); letter-spacing: .18em; } /* Keep the description beside the picture on desktop. */
+.laguna-review .laguna-words p.lede { max-width: 39ch; font: 500 clamp(20px,1.6vw,25px)/1.34 var(--head); margin: 12px 0 0; } /* Give the story the serif type and reading size of the approved board. */
+.laguna-review .invite-hint { margin: 18px 0 6px; font: 650 12px/1.4 var(--text); color: #61472f; letter-spacing: .05em; } /* Let visitors see the invitation requirement before selecting Play. */
+.laguna-review .laguna-play { margin-top: 0; } /* Attach Play to the invitation note. */
+.laguna-review .laguna-play a.btn { color: #fffaf0; background: linear-gradient(#ac5d1d,#8b4815); border: 1px solid #773c14; border-radius: 6px; box-shadow: inset 0 0 0 2px #dca35d,0 3px 0 #754012; } /* Use the deep amber and inset edge of the approved button. */
+.laguna-review .tools { border-top: 1px solid var(--rule); padding: 20px 0 0; margin-top: clamp(28px,4.5vh,50px); } /* Separate the tools from Play with a fine rule. */
+.laguna-review .tools-row { grid-template-columns: minmax(280px,1.65fr) repeat(3,minmax(0,1fr)); gap: 12px; } /* Give the illustrated tool the widest place. */
+.laguna-review .tool { min-height: 145px; padding: clamp(12px,1.2vw,20px); gap: 10px; } /* Fit the full row beneath the painting. */
+.laguna-review .tool > img { width: clamp(72px,7.5vw,112px); height: auto; } /* Keep the crystal large enough to see next to its caption. */
+.laguna-review .tool-soon { box-shadow: none; background-color: rgba(253,240,216,.32); } /* Quiet the unreleased instruments beside the illustrated stone. */
+.laguna-review .tool-soon svg { width: 76px; height: 76px; } /* Keep the unnamed silhouettes secondary. */
+.projects-review .projects-heading { display: flex; align-items: center; gap: clamp(14px,2.4vw,42px); } /* Place a fine rule beside the Projects title like the older board. */
+.projects-review .projects-heading .mvp-title { font-style: normal; font-weight: 600; } /* Use the board’s upright heading. */
+.projects-review .projects-heading::after { content: ""; height: 1px; flex: 1; background: linear-gradient(90deg,#ae8b5f,transparent); } /* Carry the heading across the sheet. */
+.projects-review .project-grid { grid-template-columns: minmax(0,2fr) repeat(2,minmax(0,.9fr)); gap: clamp(12px,1.5vw,24px); margin-top: clamp(18px,3vh,36px); } /* Give the open project about half the row, with two quiet future places. */
+.projects-review .project-card { gap: 7px; padding: clamp(12px,1.6vw,26px); } /* Bring the illustration and caption together. */
+.projects-review .project-card img { width: 100%; aspect-ratio: 1.95; object-position: 50% 57%; } /* Show the painted harbour as a wide postcard. */
+.projects-review .project-card h2 { font-size: clamp(34px,3vw,48px); line-height: 1.05; margin: 10px 0 0; } /* Make the real project easy to identify. */
+.projects-review .project-card p { margin: 0 0 8px; } /* Leave space between the description and link. */
+.projects-review .project-card .mvp-btn { color: #fff9ee; background: #924c19; border-radius: 5px; box-shadow: inset 0 0 0 1px #bc7c3f; } /* Keep the primary link legible against amber. */
+.projects-review .project-soon { display: flex; flex-direction: column; gap: 6px; min-height: 0; box-shadow: none; background: rgba(255,246,222,.27); } /* Centre each future project and keep it unnamed. */
+.projects-review .project-soon svg { width: 28px; height: 28px; opacity: .63; } /* Distinguish the unavailable projects with a small lock. */
+.projects-review .project-soon p { margin: 0; font: 600 12px/1.45 var(--text); text-transform: uppercase; letter-spacing: .13em; } /* Keep the status quiet beside the painted card. */
+@media (max-width: 860px) { /* Follow the approved third phone panel. */
+  .laguna-review,.projects-review { width: min(660px,calc(100% - 32px)); } /* Give smaller phones a readable margin. */
+  .laguna-review .laguna-top { grid-template-columns: minmax(0,1fr); grid-template-areas: "banner" "pic" "kind" "words"; gap: 0; margin-top: 0; } /* Put the title, painting, introduction and invitation in phone reading order. */
+  .laguna-review .laguna-banner { margin: 0; position: relative; isolation: isolate; text-align: center; padding: 9px 14px; } /* Centre the title inside the painted strip. */
+  .laguna-review .laguna-banner::before { content: ""; position: absolute; inset: 0; z-index: -1; background: #684369 url("/assets/atlas-art/paper-tile.webp") center / 260px; background-blend-mode: multiply; clip-path: polygon(1% 8%,9% 4%,23% 6%,38% 2%,55% 5%,72% 2%,85% 4%,99% 1%,98.3% 20%,100% 34%,98.7% 50%,100% 70%,98% 90%,99% 97%,81% 94%,67% 99%,50% 97%,36% 100%,19% 96%,0 99%,1.4% 78%,0 64%,1.7% 49%,0 35%,2% 20%); } /* Tint the existing paper purple with an uneven edge like the reference strip. */
+  .laguna-review .laguna-banner h1 { font: 600 clamp(32px,8.5vw,44px)/1.05 var(--head); color: #fff3df; } /* Use cream lettering on purple as in the phone design. */
+  .laguna-review .mvp-swash { display: none; } /* The title band replaces the desktop underline. */
+  .laguna-review .mvp-plate { margin: 7px 0 0; padding: 3px; rotate: 0deg; box-shadow: 0 3px 8px #55371536; } /* Keep the harbour level and close to its title. */
+  .laguna-review .mvp-plate::before,.laguna-review .mvp-plate::after { display: none; } /* The phone design leaves the painting free of tape. */
+  .laguna-review .mvp-plate img { aspect-ratio: 2; width: 100%; object-position: center 54%; } /* Retain the village and water in a wide phone picture. */
+  .laguna-review .mvp-kicker { margin: 11px 2px 0; font: 700 clamp(23px,5.7vw,30px)/1.1 var(--head); letter-spacing: 0; text-transform: none; color: var(--ink-head); } /* Tell visitors what La Laguna is directly under its painting. */
+  .laguna-review .laguna-words { padding: 0 2px; } /* Align the reading text and subtitle. */
+  .laguna-review .laguna-words p.lede { font: 500 18px/1.3 var(--head); margin: 6px 0 0; max-width: 52ch; } /* Make the introduction easy to finish before scrolling. */
+  .laguna-review .invite-hint { margin: 12px 0 5px; font-size: 12px; } /* Keep the invitation requirement next to Play. */
+  .laguna-review .laguna-play a.btn { min-height: 48px; font-size: 26px; padding: 9px 18px; border-radius: 22px; } /* Make Play a wide thumb target like the phone board. */
+  .laguna-review .tools { margin: 20px 0 0; padding-top: 10px; } /* Bring the instruments into the same short reading sequence. */
+  .laguna-review .tools-head { display: block; text-align: center; margin: 0 0 9px; } /* Centre the heading over the tools. */
+  .laguna-review .tools-head h2 { font: 650 20px/1.1 var(--head); } /* Keep the tools heading below the project title in the hierarchy. */
+  .laguna-review .tools-head p { display: none; } /* Use the instrument captions for this compact row. */
+  .laguna-review .tools-row { grid-template-columns: repeat(4,minmax(0,1fr)); gap: 4px; } /* Retain all four phone slots. */
+  .laguna-review .tool { min-height: 0; padding: 8px 2px; gap: 3px; } /* Let status captions wrap comfortably. */
+  .laguna-review .tool img,.laguna-review .tool svg { width: 44px; height: 44px; } /* Keep the crystal and silhouettes at the same scale. */
+  .laguna-review .badge { padding: 3px; font-size: 10px; letter-spacing: 0; text-transform: none; } /* Keep the status readable in each narrow slot. */
+  .projects-review .project-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; } /* Put the two future projects beneath the open one. */
+  .projects-review .project-card { grid-column: 1 / -1; padding: 12px; } /* Let the named project use the full phone width. */
+  .projects-review .project-soon { min-height: 80px; padding: 10px 4px; } /* Leave a small space for each future project. */
+} /* End of the phone layouts. */

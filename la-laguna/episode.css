@@ -1,0 +1,26 @@
+@font-face{font-family:Laguna;src:url('/la-laguna/LuckiestGuy-Regular.ttf') format('truetype');font-display:swap} /* Use La Gruta's local title face from the first episode. */
+body.mvp{background-color:#fbf0d9;background-image:linear-gradient(#fff9eb99,#fff9eb99),url('/assets/atlas-art/paper-tile.webp')} /* Lighten the existing paper to match the private mural review. */
+.mvp-brand img{width:clamp(68px,7vw,100px)} /* Use the larger airship across the two reviewed pages. */
+.episode{width:min(1240px,100% - 48px);border-top:1px solid #ad8c6066} /* Keep the same generous paper margins on laptops. */
+.spread{display:grid;grid-template-columns:1.15fr 1fr;gap:0 clamp(28px,5vw,76px);grid-template-areas:'art intro' 'art words';padding:clamp(36px,6vh,80px) 0 42px} /* Let the mural sit against the full story column. */
+.episode .intro{grid-area:intro;align-self:end} /* Keep the heading directly above the opening. */
+.episode .trail{margin:0 0 12px;font-size:14px;font-weight:600} /* Keep the map link available in narrow layouts. */
+.episode h1{margin:0;font:600 clamp(54px,6vw,88px)/1 var(--head);letter-spacing:-.05em} /* Lead with the same serif as the rest of the journal. */
+.episode figure{grid-area:art;align-self:center;margin:0;background:#112128;box-shadow:0 5px 20px #39341250;border:1px solid #567768} /* Put the illustration on its dark enamel mount. */
+.episode figure img{width:100%;height:auto} /* Preserve the native 2:1 frame, including the four friends. */
+.episode figcaption{padding:10px 16px 5px;color:#f6ffe7;font:400 clamp(20px,2vw,28px)/1.2 Laguna,var(--head);background:linear-gradient(165deg,#17232e 40%,#214d45);text-shadow:0 0 6px #75ffd4} /* Set the episode’s original lettering just below the mural. */
+.episode .words{grid-area:words;align-self:start} /* The invitation appears directly below the story. */
+.episode .lead{margin:17px 0 20px;font:500 clamp(22px,2vw,28px)/1.28 var(--head)} /* Match NZ's spoken introduction to the reference spread. */
+.episode small{display:block;color:#36594e;font:700 13px/1.5 var(--text)} /* Make the invitation requirement legible above the entrance. */
+body .episode .open{display:inline-flex;gap:25px;align-items:center;justify-content:space-between;margin:5px 0;padding:12px 19px;background:#41675a;color:#fff9eb;font:700 20px/1.2 var(--head);text-decoration:none;border:1px solid #2f3c32;border-radius:4px;box-shadow:0 3px 7px #3a2a162b} /* Make one prominent entrance work for both invited and returning visitors. */
+body .episode .open:hover{background:#294f45} /* Confirm a pointer is over the link. */
+.episode .notice{font-size:14px;margin-inline-start:18px;white-space:nowrap} /* Let players check what is saved before entering. */
+.artifacts{border-top:1px solid #ae9167;padding:26px 0 32px} /* Keep the original artifacts section below the introduction. */
+.artifacts h2{margin:0;font:600 clamp(28px,2.4vw,36px)/1.1 var(--head)} /* Use the heading size from the review. */
+.artifacts p{margin:6px 0;font-size:16px;max-width:65ch} /* Give the tool description a comfortable reading length. */
+@media(max-width:850px){ /* Stack the mural between heading and story on phones. */
+  .episode{width:calc(100% - 32px)}.spread{grid-template-columns:1fr;grid-template-areas:'intro' 'art' 'words';gap:14px;padding:24px 0 20px} /* The full illustration shrinks with the screen. */
+  .episode h1{font-size:42px}.episode .lead{margin-top:0}.episode .open{width:100%}.episode .notice{display:block;margin:10px 0 0}.episode figcaption{padding:9px 12px 5px} /* Keep compact screens usable and the button easy to tap. */
+} /* Larger windows retain the two-column spread. */
+@media(max-width:365px){.mvp-brand{gap:7px}.mvp-brand b{font-size:20px}.mvp-brand img{width:63px}} /* Leave enough room to open the existing phone menu. */
+

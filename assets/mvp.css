@@ -1,0 +1,338 @@
+/* ==========================================================================================================
+   mvp.css: the launch look (built 7 Dec 2026) for the three launch pages: the home map, La Laguna and My Story.
+   Copied from ChatGPT's page designs (concepts 01, 02 and 04, and its five phone screens): warm parchment,
+   dark-brown ink, amber buttons, painted pictures in soft frames. One file, so the three pages always match.
+   Fonts are the site's own (Cinzel for AEROLEX, Cormorant Garamond for headings, DM Sans for reading).
+   ========================================================================================================== */
+
+/* ---------- Fonts, loaded from the site's own folder ---------- */
+@font-face{font-family:"Cinzel";src:url("/assets/fonts/cinzel-400-700-latin.woff2") format("woff2");font-weight:400 700;font-display:optional} /* AEROLEX's Roman capitals */
+@font-face{font-family:"Cormorant Garamond";src:url("/assets/fonts/cormorant-garamond-400-700-latin.woff2") format("woff2");font-weight:400 700;font-display:optional} /* headings */
+@font-face{font-family:"Cormorant Garamond";src:url("/assets/fonts/cormorant-garamond-400-700-italic-latin.woff2") format("woff2");font-weight:400 700;font-style:italic;font-display:optional} /* italic lines */
+@font-face{font-family:"DM Sans";src:url("/assets/fonts/dm-sans-latin.woff2") format("woff2");font-weight:400 700;font-display:optional} /* reading text */
+
+/* ---------- Colours and type, named once and used everywhere below ---------- */
+:root{
+  --paper:#F2DCBA;        /* parchment */
+  --paper-light:rgba(255,248,232,.62); /* the lighter paper inside boxes */
+  --ink:#3B2A1E;          /* all text: soft wood brown */
+  --ink-head:#2E1F14;     /* headings, a touch darker */
+  --ink-quiet:#6E5846;    /* small print and captions */
+  --rule:#CFAE7E;         /* thin lines and box edges */
+  --amber:#C0702C;        /* the main button colour (ChatGPT's orange) */
+  --amber-deep:#9A5A1E;   /* darker amber, readable as small text */
+  --leaf:#6F7F45;         /* the green of the "Available" badge */
+  --cream:#FFF8EA;        /* text on amber buttons */
+  --wordmark:"Cinzel",Georgia,serif;
+  --head:"Cormorant Garamond",Georgia,"Times New Roman",serif;
+  --text:"DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --head-h:74px;          /* the height of the top bar on computers */
+}
+
+/* ---------- The page ---------- */
+body.mvp *,body.mvp *::before,body.mvp *::after{box-sizing:border-box} /* sizes include padding, so boxes line up */
+body.mvp{
+  margin:0;color:var(--ink);font:400 17px/1.6 var(--text);  /* reading text */
+  background-color:var(--paper);                              /* plain parchment underneath */
+  background-image:url("/assets/atlas-art/paper-tile.webp"),  /* the earlier painted parchment (NZ preferred it to the new one, 7 Dec); it repeats */
+    radial-gradient(ellipse at 40% 10%,rgba(250,234,206,.75),transparent 60%),  /* a soft lighter patch, like light on paper */
+    radial-gradient(ellipse at 100% 100%,rgba(176,118,60,.16),transparent 55%); /* a warmer, darker corner */
+  -webkit-font-smoothing:antialiased;                        /* crisper text on Macs */
+}
+body.mvp::before{                                          /* a darker, worn edge round the whole window, like an old book page */
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:50;
+  box-shadow:inset 0 0 0 1px rgba(90,60,30,.35),inset 0 0 70px rgba(120,72,30,.32); /* a fine line plus a soft brown glow inward */
+}
+body.mvp img{max-width:100%;height:auto;display:block}      /* pictures never spill out of their box */
+body.mvp a{color:inherit}                                  /* links keep the text colour; each part styles its own */
+body.mvp :focus-visible{outline:2px solid var(--amber-deep);outline-offset:3px} /* a clear ring for keyboard users */
+.mvp-skip{position:absolute;left:-9999px}                  /* "Skip to content" waits off screen... */
+.mvp-skip:focus{left:16px;top:12px;z-index:60;background:var(--cream);padding:8px 12px} /* ...and appears for keyboard users */
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap} /* words only screen readers hear */
+.mvp-wrap{width:min(1320px,100% - 48px);margin:0 auto}     /* centres the content with side margins */
+
+/* ---------- Top bar: logo on the left, the five menu links on the right ---------- */
+.mvp-head{position:relative;z-index:40;height:var(--head-h)} /* keeps the bar above the map */
+.mvp-head .mvp-wrap{height:100%;display:flex;align-items:center;justify-content:space-between;gap:20px} /* logo left, menu right */
+.mvp-brand{display:flex;align-items:center;gap:12px;text-decoration:none} /* the airship, the name and the byline in a row */
+.mvp-brand img{width:64px}                                  /* the AeroLex airship */
+.mvp-brand b{font:600 26px/1 var(--wordmark);letter-spacing:.16em;color:var(--ink-head)} /* "AEROLEX" in spaced Roman capitals */
+.mvp-nav{display:flex;align-items:center;gap:4px;padding:6px 10px;border:1px solid var(--rule);border-radius:10px;background:var(--paper-light);box-shadow:0 2px 8px rgba(80,50,20,.12)} /* the menu strip, a pale paper tab */
+.mvp-nav a{display:flex;align-items:center;gap:8px;padding:7px 12px;border-radius:7px;text-decoration:none;font:600 18px/1 var(--head);white-space:nowrap} /* each link: icon and word */
+.mvp-nav a svg{width:20px;height:20px;flex:none}            /* the small engraved icons */
+.mvp-nav a:hover{background:rgba(192,112,44,.12)}           /* a warm wash on hover */
+.mvp-nav a[aria-current="page"]{color:var(--amber-deep);box-shadow:inset 0 -2px 0 var(--amber)} /* the page you are on gets an amber underline */
+.mvp-nav-chev{display:none}                                 /* the arrows at the end of each link show only in the phone menu */
+.mvp-menu-btn{display:none}                                 /* the phone menu button is hidden on computers */
+
+/* Phones: the logo in the middle, a menu button on the right, and the menu opens as a full page (ChatGPT's 2nd phone screen). */
+@media (max-width:860px){
+  :root{--head-h:66px}                                      /* a shorter bar */
+  .mvp-head .mvp-wrap{justify-content:center}               /* centre the logo */
+  .mvp-brand img{width:46px}                                /* smaller airship */
+  .mvp-brand b{font-size:24px}                              /* a little smaller AEROLEX */
+  .mvp-menu-btn{display:grid;place-items:center;position:absolute;right:14px;top:50%;translate:0 -50%;width:46px;height:46px;border:0;background:none;color:var(--ink-head);cursor:pointer} /* the three-line button */
+  .mvp-menu-btn svg{width:30px;height:30px}
+  .mvp-nav{display:none;position:fixed;inset:var(--head-h) 0 0 0;flex-direction:column;align-items:stretch;gap:0;padding:24px 28px;border:0;border-radius:0;background:var(--paper) url("/assets/atlas-art/paper-tile.webp") center/cover;box-shadow:none;overflow:auto} /* the full-page menu, hidden until opened */
+  .mvp-head.is-open .mvp-nav{display:flex}                  /* shown when the button is pressed */
+  .mvp-nav a{padding:20px 6px;border-bottom:1px solid var(--rule);border-radius:0;font-size:26px;gap:18px} /* big rows with lines between */
+  .mvp-nav a svg{width:30px;height:30px}                    /* bigger icons */
+  .mvp-nav a[aria-current="page"]{box-shadow:none}          /* no underline in the list */
+  .mvp-nav-chev{display:block;margin-left:auto;width:18px!important;height:18px!important} /* the arrow at the end of each row */
+}
+
+/* ---------- Buttons ---------- */
+.mvp-btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:13px 26px;border-radius:10px;border:1px solid #8E4A16;background:linear-gradient(#D27E35,#B4621F);color:var(--cream);font:700 20px/1 var(--head);text-decoration:none;box-shadow:0 3px 0 #7E4213,0 6px 14px rgba(110,60,20,.25);transition:translate .15s,box-shadow .15s} /* the raised amber button */
+.mvp-btn:hover{translate:0 -1px;box-shadow:0 4px 0 #7E4213,0 9px 18px rgba(110,60,20,.3)} /* lifts a little on hover */
+.mvp-btn:active{translate:0 2px;box-shadow:0 1px 0 #7E4213}  /* presses down on click */
+.mvp-btn.quiet{background:var(--paper-light);color:var(--ink-head);border-color:var(--rule);box-shadow:0 2px 6px rgba(80,50,20,.12)} /* the pale paper button */
+.mvp-btn svg{width:20px;height:20px}                       /* icons inside buttons */
+
+/* ---------- Boxes: pale paper cards with a fine edge, as in the designs ---------- */
+.mvp-card{background:var(--paper-light);border:1px solid var(--rule);border-radius:8px;box-shadow:0 1px 0 rgba(255,255,255,.6) inset,0 6px 18px rgba(90,55,20,.12);padding:26px 28px} /* a box */
+.mvp-card h2{margin:0 0 10px;font:700 30px/1.15 var(--head);color:var(--ink-head)} /* its heading */
+
+/* Headings shared by La Laguna and My Story. */
+.mvp-title{margin:0;font:italic 700 clamp(48px,6vw,84px)/1 var(--head);color:var(--ink-head)} /* the big page title */
+.mvp-swash{display:block;width:min(260px,60%);height:10px;margin:8px 0 0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 260 10'%3E%3Cpath d='M2 7 C60 1 150 1 258 5' stroke='%23C0702C' stroke-width='3.2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E") left/100% 100% no-repeat} /* the amber brush stroke under titles */
+.mvp-kicker{margin:14px 0 0;font:600 15px/1.3 var(--text);letter-spacing:.28em;text-transform:uppercase;color:var(--ink-quiet)} /* small spaced capitals, e.g. A SPANISH STORY FOR LEARNERS */
+main.mvp-wrap{padding-top:clamp(14px,3vh,30px)}           /* a small gap under the top bar (the breadcrumbs were removed, NZ 7 Dec) */
+
+/* A painted picture "taped into the journal": a cream border, a slight tilt, two strips of tape. */
+.mvp-plate{position:relative;margin:0;padding:10px;background:#FBF1DD;box-shadow:0 10px 24px rgba(70,40,15,.25);rotate:-1deg} /* the cream border and tilt */
+.mvp-plate::before,.mvp-plate::after{content:"";position:absolute;width:96px;height:28px;background:rgba(236,220,186,.82);box-shadow:0 1px 3px rgba(0,0,0,.12)} /* two strips of tape */
+.mvp-plate::before{top:-12px;left:-18px;rotate:-38deg}    /* top-left tape */
+.mvp-plate::after{bottom:-12px;right:-18px;rotate:-38deg} /* bottom-right tape */
+
+/* ---------- The cookie notice (made by analytics.js): a parchment strip along the bottom, as on the older pages ---------- */
+#aerolex-consent{position:fixed;inset:auto 0 0;z-index:90;background:rgba(242,220,186,.97);border-top:1px solid var(--rule);box-shadow:0 -8px 24px -16px rgba(46,31,20,.5);padding:12px max(20px,env(safe-area-inset-right,0px)) calc(12px + env(safe-area-inset-bottom,0px)) max(20px,env(safe-area-inset-left,0px));font-family:var(--text)} /* the strip */
+#aerolex-consent .cb-inner{max-width:1320px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px 24px;flex-wrap:wrap} /* message left, buttons right */
+#aerolex-consent .cb-msg{font-size:14px;line-height:1.5;margin:0;max-width:75ch} /* the message */
+#aerolex-consent .cb-link{color:var(--amber-deep);text-decoration:underline;text-underline-offset:3px} /* the Privacy link */
+#aerolex-consent .cb-actions{display:flex;gap:10px} /* the two buttons */
+#aerolex-consent .cb-actions .cb-btn{min-height:44px;min-width:6em;padding:8px 16px;border:1px solid var(--ink);border-radius:6px;background:var(--cream);color:var(--ink);font:600 17px/1 var(--head);cursor:pointer} /* Accept and Reject have the same size, contrast and emphasis. */
+#aerolex-consent .cb-actions .cb-btn:focus-visible{outline:3px solid var(--ink);outline-offset:3px} /* Give keyboard users a visible focus ring on either choice. */
+
+/* ---------- Projects page: one card per project, the open one with its picture ---------- */
+.project-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:24px;margin:22px 0 40px} /* La Laguna wider, two coming-soon cards beside it */
+.project-card{display:flex;flex-direction:column;gap:10px}    /* picture, name, line, button stacked */
+.project-card img{aspect-ratio:3/2;object-fit:cover;border-radius:4px} /* the project's painting */
+.project-card h2{margin:6px 0 0}
+.project-card p{margin:0 0 6px}
+.project-card .mvp-btn{align-self:flex-start}
+.project-soon{align-items:center;justify-content:center;text-align:center;min-height:260px;color:var(--ink-quiet)} /* a plain card that only says coming soon */
+.project-soon svg{width:70px;height:70px;opacity:.4}
+@media (max-width:860px){.project-grid{grid-template-columns:1fr}.project-soon{min-height:120px}} /* phones: one card per row */
+
+/* ---------- Contact page: a title and three big buttons ---------- */
+.contact-card{max-width:620px;margin:26px auto 40px;text-align:center} /* one centred box */
+.contact-card p{margin:0 0 22px;font-size:18px}
+.contact-list{display:grid;gap:14px}                       /* the three buttons, stacked */
+.contact-list .mvp-btn{width:100%;font-size:22px;padding:16px}
+
+/* ---------- Pages that keep their own older layout (résumé, CV, privacy) wear the new top bar and footer ---------- */
+body.atlas.mvp .atlas-header,body.atlas.mvp .atlas-footer{display:none} /* in case an old bar is left over */
+
+/* ---------- Footer ---------- */
+.mvp-foot{margin-top:auto;padding:22px 0 26px;font-size:14px;color:var(--ink-quiet)} /* small print at the bottom */
+.mvp-foot .mvp-wrap{display:flex;flex-wrap:wrap;gap:8px 22px;justify-content:space-between} /* name left, links right */
+.mvp-foot nav{display:flex;gap:18px}                       /* the footer links */
+
+/* ==========================================================================================================
+   HOME: the map of two islands (ChatGPT's concept 01, with only AeroLex HQ and La Laguna)
+   ========================================================================================================== */
+body.mvp-home{height:100svh;overflow:hidden}               /* the map fills exactly one screen on computers */
+.home-stage{position:relative;height:calc(100svh - var(--head-h));overflow:hidden} /* the space under the top bar; anything of the map beyond it is cut off */
+.home-map{position:relative;aspect-ratio:3/2}               /* the painting's own shape, so the island links stay on their islands */
+.home-wide{position:absolute;left:50%;top:30%;translate:-50% -30%;width:max(100%,(100svh - var(--head-h)) * 1.5)} /* fills the whole width (NZ, 7 Dec); on very wide screens the empty sea and sky are trimmed, more from the bottom than the top */
+.home-map-art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover; /* the painted map fills the box */
+  -webkit-mask-image:linear-gradient(to right,transparent,#000 4%,#000 96%,transparent),linear-gradient(to bottom,transparent,#000 4%,#000 95%,transparent); /* fade all four edges... */
+  -webkit-mask-composite:source-in;mask-image:linear-gradient(to right,transparent,#000 4%,#000 96%,transparent),linear-gradient(to bottom,transparent,#000 4%,#000 95%,transparent);mask-composite:intersect} /* ...into the parchment, as in the design */
+.home-tall{display:none}                                   /* the tall phone map is hidden on computers */
+
+/* The title on the sky: a painted lettering picture (a stand-in until NZ's new one), with the role on a ribbon under it.
+   It belongs to the screen, not the map, so it stays in view however much of the map is trimmed. */
+.home-title{position:absolute;left:50%;top:1.5%;translate:-50% 0;width:min(46vw,640px);text-align:center;z-index:3;margin:0} /* centred at the top */
+.home-title h1{margin:0}                                    /* no gap round the lettering */
+.home-title h1 img{width:100%;filter:drop-shadow(0 2px 6px rgba(30,20,10,.35))} /* the lettering picture, with a soft shadow so it reads on the sky */
+.home-role{display:inline-block;margin-top:2px;padding:6px 28px;font:italic 600 clamp(14px,1.25vw,20px)/1.2 var(--head);color:var(--ink);background:var(--paper) url("/assets/atlas-art/paper-tile.webp") center/cover;border:1px solid var(--rule);clip-path:polygon(0 0,100% 0,97% 50%,100% 100%,0 100%,3% 50%);box-shadow:0 3px 8px rgba(0,0,0,.15)} /* the role on a small paper ribbon with notched ends */
+
+/* Each island is a link laid exactly over its place on the painting (--x --y --w --h, in % of the painting). */
+.isle{position:absolute;left:var(--x);top:var(--y);width:var(--w);height:var(--h);z-index:2;border-radius:40%;text-decoration:none} /* the clickable area */
+.isle::after{content:"";position:absolute;inset:8%;border-radius:50%;background:radial-gradient(closest-side,rgba(255,236,180,.35),transparent);opacity:0;transition:opacity .25s} /* a warm glow behind the island... */
+.isle:is(:hover,:focus-visible)::after{opacity:1}           /* ...that lights up when you point at it */
+.isle-label{position:absolute;left:50%;top:var(--label-y,80%);translate:-50% 0;width:max-content;max-width:150%;padding:10px 26px 12px;text-align:center;background:var(--paper) url("/assets/atlas-art/paper-tile.webp") center/cover;border:1px solid #B88F5A;border-radius:10px;box-shadow:0 6px 16px rgba(40,25,10,.3);transition:translate .2s} /* the paper name card on the island */
+.isle:is(:hover,:focus-visible) .isle-label{translate:-50% -4px} /* it lifts a little when you point at the island */
+.isle-label b{display:block;font:700 clamp(22px,2.2vw,36px)/1.05 var(--head);color:var(--ink-head)} /* the island's name */
+.isle-label i{display:block;margin-top:2px;font:italic 500 clamp(14px,1.05vw,18px)/1.25 var(--head);color:var(--ink)} /* one line about it */
+.isle-label span{display:inline-block;margin-top:8px;padding:6px 16px;border-radius:999px;background:linear-gradient(#D27E35,#B4621F);color:var(--cream);font:700 clamp(14px,1.05vw,17px)/1 var(--head)} /* "Visit ... →" */
+
+/* The postcard: a close-up painting that pops out beside the island only while you point at it. No button: clicking the island goes there. */
+.postcard{position:absolute;left:var(--px);top:var(--py);width:27%;z-index:4;margin:0;padding:9px 9px 6px;background:#FBF1DD;box-shadow:0 14px 30px rgba(30,18,8,.4);pointer-events:none;opacity:0;scale:.9;rotate:var(--tilt,-2deg);transform-origin:var(--origin,left center);transition:opacity .22s,scale .22s} /* hidden and a little small until needed */
+.postcard figcaption{padding:6px 2px 2px;font:italic 600 clamp(14px,1.1vw,19px)/1.2 var(--head);color:var(--ink-head);text-align:center} /* the caption under the painting */
+.home-map:has(.isle-hq:is(:hover,:focus-visible)) .postcard-hq,
+.home-map:has(.isle-laguna:is(:hover,:focus-visible)) .postcard-laguna{opacity:1;scale:1} /* pointing at an island shows its own postcard */
+.home-stage:has(.isle:is(:hover,:focus-visible)) .home-hint{opacity:0} /* the hint steps aside while a postcard shows */
+
+.home-hint{position:absolute;left:50%;bottom:16px;translate:-50% 0;z-index:3;margin:0;padding:8px 26px;font:italic 600 clamp(15px,1.25vw,21px)/1.2 var(--head);color:var(--ink-head);background:var(--paper) url("/assets/atlas-art/paper-tile.webp") center/cover;border:1px solid var(--rule);border-radius:999px;box-shadow:0 4px 10px rgba(0,0,0,.18);white-space:nowrap;transition:opacity .2s} /* "Point at a place to see it. Click to go there." */
+.home-hint .touch{display:none}                            /* the touch wording shows only on touch screens */
+@media (hover:none){.home-hint .mouse{display:none}.home-hint .touch{display:inline}}
+.home-tall-hint{display:none}                               /* the phone hint is hidden on computers */
+
+/* The opening clouds: the first time a visitor arrives, clouds cover the map and then drift off to the sides. */
+.home-intro{display:none;position:absolute;inset:-4%;z-index:6;pointer-events:none;background:radial-gradient(ellipse at center,rgba(255,246,228,.96),rgba(255,240,215,.9) 60%,rgba(242,220,186,0) 100%);transition:opacity 1.6s ease .5s} /* a pale haze behind the clouds */
+.home-intro img{position:absolute;max-width:none;transition:translate 2.2s cubic-bezier(.5,0,.3,1),opacity 1.8s ease;transition-delay:calc(var(--i) * 120ms)} /* each cloud; they leave one after another */
+.home-intro.is-open{opacity:0}                              /* the haze fades... */
+.home-intro.is-open img{translate:var(--dx) 0;opacity:0}    /* ...and each cloud slides off to its side */
+.mvp-intro .home-intro{display:block}                       /* shown only when the early check in the page's head says this is a first visit */
+.mvp-intro .home-intro.is-gone{display:none}                /* removed once it has finished */
+
+/* Phones and upright tablets: the tall map with the islands stacked (ChatGPT's 1st phone screen). No postcards: a tap goes straight there. */
+@media (max-width:860px),(orientation:portrait) and (max-width:1100px){
+  body.mvp-home{height:auto;overflow:auto}                  /* the page can scroll if the phone is short */
+  .home-stage{height:auto;overflow:visible;padding:0 0 18px}
+  .home-wide,.home-stage>.home-title,.home-stage>.home-hint{display:none} /* hide the wide map and its title and hint */
+  .home-tall{display:block;position:relative;aspect-ratio:2/3;width:min(100%,560px);margin:0 auto} /* the tall painting at its own shape, full width */
+  .home-tall .home-map-art{-webkit-mask-image:linear-gradient(to bottom,transparent,#000 3%,#000 96%,transparent);mask-image:linear-gradient(to bottom,transparent,#000 3%,#000 96%,transparent)} /* fade only top and bottom */
+  .home-tall .home-title{top:1%;width:72%}                   /* the lettering across the phone's sky, kept clear of the HQ island */
+  .home-tall .isle-label{padding:6px 18px 8px}
+  .home-tall .isle-label b{font-size:clamp(22px,6.4vw,32px)}
+  .home-tall .isle-label i,.home-tall .isle-label span{display:none} /* just the names on phones, as in the design */
+  .home-tall .isle-label i.isle-sub{display:block;font-size:14px} /* except HQ's "About me · My Story" line */
+  .home-tall-hint{display:table!important;position:static;translate:none;margin:10px auto 0;font-size:16px} /* the hint sits under the map */
+}
+
+.mvp-home .mvp-foot{display:none}                          /* the map fills the screen on computers, so the small print is left off there */
+@media (max-width:860px),(orientation:portrait) and (max-width:1100px){.mvp-home .mvp-foot{display:block}} /* phones scroll, so it comes back */
+
+/* Visitors who asked for less motion get no cloud opening and no lifting. */
+@media (prefers-reduced-motion:reduce){.home-intro{display:none}.isle-label,.postcard{transition:none}}
+
+/* ==========================================================================================================
+   LA LAGUNA: picture on the left, words and Play on the right, the tools row below (ChatGPT's concept 02)
+   ========================================================================================================== */
+.laguna-top{display:grid;grid-template-columns:1.05fr 1fr;grid-template-areas:"pic banner" "pic words";column-gap:clamp(28px,4vw,64px);row-gap:4px;margin-top:6px} /* picture on the left; title and words on the right */
+.laguna-banner{grid-area:banner;align-self:end}             /* the title sits above the words */
+.laguna-top .mvp-plate{grid-area:pic;align-self:center}     /* the picture fills the left column */
+.laguna-words{grid-area:words;align-self:start}            /* the words and Play under the title */
+.laguna-top .mvp-plate img{aspect-ratio:3/2;object-fit:cover;width:100%} /* the dusk village, cropped to the frame */
+.laguna-words p.lede{margin:16px 0 0;font-size:18px;line-height:1.65;max-width:58ch} /* the two paragraphs that set up the story */
+.laguna-play{margin-top:26px;display:flex;flex-wrap:wrap;gap:14px} /* where Play Day 1 sits */
+.laguna-play p{margin:0}                                    /* no gap round the button's wrapper */
+.laguna-play a.btn{display:inline-flex;align-items:center;gap:14px;padding:16px 38px;border-radius:12px;border:1px solid #8E4A16;background:linear-gradient(#D9843A,#B4621F);color:var(--cream);font:700 30px/1 var(--head);text-decoration:none;box-shadow:0 4px 0 #7E4213,0 10px 22px rgba(110,60,20,.3)} /* the big Play Day 1 button (the reviewer site fills it in) */
+.laguna-play a.btn::before{content:"";width:0;height:0;border-style:solid;border-width:11px 0 11px 18px;border-color:transparent transparent transparent var(--cream)} /* the ▶ play triangle */
+.laguna-play a.btn:hover{translate:0 -1px}
+
+.tools{margin:clamp(30px,5vh,56px) 0 10px}                  /* the tools section */
+.tools-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 20px;margin-bottom:16px} /* heading and its line */
+.tools-head h2{margin:0;font:italic 700 clamp(28px,3vw,40px)/1 var(--head);color:var(--ink-head)} /* "The tools in La Laguna" */
+.tools-head p{margin:0;font:italic 500 19px/1.3 var(--head);color:var(--ink-quiet)} /* "A growing set of learner tools..." */
+.tools-row{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:18px} /* the available tool is wider than the coming-soon ones */
+.tool{display:flex;align-items:center;gap:18px;min-height:180px}  /* one tool card: picture and words */
+.tool img,.tool svg{width:118px;height:118px;flex:none;object-fit:contain} /* the tool's picture */
+.tool h3{margin:0;font:700 28px/1.1 var(--head);color:var(--ink-head)} /* its name */
+.tool .tool-kind{margin:2px 0 6px;font:600 13px/1 var(--text);letter-spacing:.24em;text-transform:uppercase;color:var(--ink-quiet)} /* WORDS */
+.tool p{margin:0;font-size:15.5px;line-height:1.5}
+.badge{display:inline-flex;align-items:center;gap:6px;margin-top:12px;padding:5px 12px;border-radius:6px;font:700 13px/1 var(--text);letter-spacing:.16em;text-transform:uppercase} /* the small status label */
+.badge-on{background:rgba(111,127,69,.18);color:#4E5C2B}   /* "Available", in leaf green */
+.badge-soon{background:rgba(110,88,70,.14);color:var(--ink-quiet)} /* "Coming soon", in quiet brown */
+.tool-soon{flex-direction:column;justify-content:center;text-align:center;opacity:.9} /* the coming-soon cards: a silhouette and the label */
+.tool-soon svg{width:96px;height:96px;color:#8C7358;opacity:.45} /* the silhouette, flat soft brown with no detail */
+
+@media (max-width:860px){
+  .laguna-top{grid-template-columns:1fr;grid-template-areas:"banner" "pic" "words";row-gap:18px} /* phones: title, then picture, then words */
+  .laguna-play a.btn{width:100%;justify-content:center;font-size:28px} /* Play fills the width, easy to tap */
+  .tools-row{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px} /* four small tools in one row, as in the phone design, never wider than the screen */
+  .laguna-play p{flex:1}                                    /* the button's wrapper takes the full width, so Play can too */
+  .tool{flex-direction:column;justify-content:flex-start;text-align:center;gap:6px;min-height:0;padding:10px 4px} /* picture above the name */
+  .tool img,.tool svg,.tool-soon svg{width:54px;height:54px}
+  .tool h3{font-size:17px}
+  .tool .tool-kind,.tool p{display:none}                     /* just name and status on phones */
+  .badge{font-size:9px;letter-spacing:.04em;padding:4px 5px;margin-top:4px}
+}
+
+/* ==========================================================================================================
+   MY STORY: the profile box and the bioinformatics box on top, three boxes below (ChatGPT's concept 04)
+   ========================================================================================================== */
+.story-top{display:grid;grid-template-columns:1.25fr 1fr;gap:24px;margin-top:22px} /* the two top boxes */
+.story-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin:24px 0 10px} /* the three lower boxes */
+.profile{display:grid;grid-template-columns:minmax(140px,200px) 1fr;gap:26px;align-items:start} /* photo beside the words */
+.profile .mvp-plate{rotate:-2.5deg}                          /* the photo, taped in at a tilt */
+.profile .mvp-plate img{aspect-ratio:4/5;object-fit:cover}
+.profile h2{margin:0;font:700 clamp(28px,2.3vw,36px)/1.05 var(--head);color:var(--ink-head)} /* NZ's name */
+.profile-role{margin:6px 0 12px;font:600 14px/1.3 var(--text);letter-spacing:.2em;text-transform:uppercase;color:var(--amber-deep)} /* GAME-BASED LEARNING DESIGNER */
+.facts{margin:14px 0 0;display:grid;gap:8px}                /* What I do / Where I am / Languages */
+.facts div{display:grid;grid-template-columns:24px auto 1fr;gap:8px;align-items:start;font-size:15.5px} /* icon, label, answer */
+.facts svg{width:22px;height:22px;color:var(--amber-deep)}
+.facts dt{font-weight:700}
+.facts dd{margin:0}
+.facts dd span{display:block}                              /* each language on its own line */
+.profile-actions{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:6px} /* Email, Book a call, LinkedIn, Résumé: two rows of two, all the same size */
+.profile-actions .mvp-btn{font-size:18px;padding:12px 14px;width:100%}
+.story-path{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:center} /* words beside the drawing */
+.story-path p,.story-grid p{margin:0 0 12px}
+.story-card-head{display:flex;align-items:center;gap:12px;margin-bottom:6px} /* icon and heading on one line */
+.story-card-head svg{width:30px;height:30px;color:var(--amber-deep);flex:none}
+.story-card-head h2{margin:0}
+.story-sub{margin:0 0 10px;font:italic 600 19px/1.3 var(--head);color:var(--ink-quiet)} /* the line under a heading */
+.story-art{margin:10px auto 0;width:min(100%,320px)}        /* a drawing at the foot of a box */
+.stat{display:flex;align-items:center;gap:14px;margin:4px 0 14px;padding:10px 16px;border-radius:8px;background:rgba(232,176,92,.22)} /* the 87% highlight */
+.stat b{font:italic 700 46px/1 var(--head);color:var(--amber-deep)}
+.stat span{font:italic 500 18px/1.25 var(--head)}
+
+@media (max-width:1100px){.story-top{grid-template-columns:1fr}.story-grid{grid-template-columns:1fr 1fr}} /* tablets: boxes stack in pairs */
+@media (max-width:760px){
+  .story-grid{grid-template-columns:1fr}                    /* phones: one box per row */
+  .profile{grid-template-columns:1fr;gap:14px}              /* the photo above the words */
+  .profile .mvp-plate{width:170px;margin:4px auto 4px}      /* a smaller photo, centred */
+  .profile h2,.profile-role{text-align:center}              /* name and role centred under it */
+  .facts div{grid-template-columns:24px 1fr;row-gap:0}       /* icon on the left, label and answer stacked on the right */
+  .facts dd{grid-column:2}
+  .mvp-kicker{font-size:13px;letter-spacing:.18em}           /* the small capitals fit on one line */
+  .story-path{grid-template-columns:1fr}
+  .mvp-card{padding:20px}
+}
+
+/* The isolated visual pass reuses earlier painted pieces from the same website. */
+.mvp-home .home-stage{isolation:isolate} /* Keep the map's frame behind its interactive labels. */
+.mvp-home .home-stage::before,.mvp-home .home-stage::after{content:"";position:absolute;top:2px;width:clamp(42px,5vw,86px);aspect-ratio:1;z-index:5;pointer-events:none;background:url("/assets/visual-review/painted-corner.webp") left top/contain no-repeat} /* Pin the two upper corners with the existing rope-and-feather painting. */
+.mvp-home .home-stage::before{left:2px} /* Pin the left-hand corner. */
+.mvp-home .home-stage::after{right:2px;transform:scaleX(-1)} /* Mirror the other corner to frame the map. */
+.home-stage>.home-title{top:clamp(6px,1.8vh,22px);width:clamp(290px,32vw,510px)} /* Keep the title in the sky and give the islands most of the opening screen. */
+.home-title h1 img{filter:drop-shadow(0 3px 4px #40230f46)} /* The dark letters are already painted on the light sail. */
+.home-role{margin-top:0;font-size:clamp(15px,1vw,19px);padding:5px 26px;color:#422c19} /* Keep the existing occupational description legible under the byline. */
+.home-stage .isle-label{isolation:isolate;background:transparent;border:0;box-shadow:none;padding:17px 36px 13px;color:#35200d} /* Paint parchment behind live, selectable destination names. */
+.home-stage .isle-label::before{position:absolute;content:"";inset:-1px -13px 15px;z-index:-1;background:url("/assets/visual-review/canvas-label.webp") center/100% 100% no-repeat;filter:drop-shadow(0 3px 3px #33231255);pointer-events:none} /* Frame each name with the original blank canvas label. */
+.home-stage .isle-label b{font-size:clamp(26px,2.1vw,39px);line-height:1.04} /* The island name is the first line visitors see. */
+.home-stage .isle-label i{color:#402410;font-size:clamp(16px,1.05vw,20px);line-height:1.18} /* Identify Noah or the Spanish project before the action. */
+.home-stage .isle-label span{background:linear-gradient(#ad5a21,#894018);border:1px solid #713718;box-shadow:0 2px 6px #48280e30;margin-top:8px;color:#fff7e7} /* Give the visit action readable light lettering. */
+.home-wide .isle:is(:hover,:focus-visible){z-index:4} /* Keep the active island and its close-up above the other island. */
+.home-wide .isle .postcard{display:block;width:clamp(195px,19vw,365px);max-width:65%;left:auto;top:auto;rotate:-2deg;z-index:5;pointer-events:none;visibility:hidden} /* The invisible postcard cannot steal clicks anywhere on the map. */
+.home-wide .isle-hq .postcard{left:80%;top:63%} /* Float the office beside HQ with a small overlap so the pointer can reach it. */
+.home-wide .isle-laguna .postcard{right:77%;top:58%;rotate:2deg} /* Float the dock beside La Laguna, toward the center of the map. */
+.home-wide .isle:is(:hover,:focus-visible) .postcard{opacity:1;scale:1;visibility:visible;pointer-events:auto} /* Moving onto the postcard keeps the island link active. */
+.home-wide .postcard-caption{display:block;padding:5px 2px 1px;text-align:center;color:#42270e;font:italic 600 clamp(14px,1.1vw,19px)/1.2 var(--head)} /* Keep captions beneath their own paintings. */
+.home-stage .home-hint{border-radius:3px;padding:8px 26px;color:#48301a} /* Make the brief map instruction read like a paper caption. */
+.map-phone-links{display:none} /* The desktop menu already provides Contact. */
+@media(max-width:860px){ /* The open phone menu mirrors the rows and an illustrated margin on the saved board. */
+.mvp-head.is-open .mvp-nav{padding:10px clamp(20px,7vw,42px) 20px;background-size:auto;gap:0} /* Keep the preferred old parchment at its natural scale. */
+.mvp-head.is-open .mvp-nav a{min-height:57px;padding:15px 4px;font-size:24px} /* Five touch targets leave room below the list. */
+.mvp-head.is-open .mvp-nav::after{content:"";display:block;flex:0 1 165px;min-height:0;margin:20px auto 0;width:min(87%,300px);background:url("/assets/mvp/story-books.webp") center/contain no-repeat;mix-blend-mode:multiply;opacity:.72;pointer-events:none} /* Use an existing watercolor for the illustrated space below the phone menu. */
+} /* End of the phone menu layout. */
+@media(max-width:860px),(orientation:portrait) and (max-width:1100px){ /* Lay the two direct destinations over the upright map. */
+.home-tall .home-title{top:2%;width:52%;max-width:260px;pointer-events:none} /* The painted name sits in clear sky, away from the little airship. */
+.home-tall .isle-label{padding:7px 24px 12px;max-width:none;min-width:175px} /* Keep two short lines together on the smaller canvas. */
+.home-tall .isle-label::before{inset:-4px -11px -2px} /* The mobile cards need no extra space for a separate button. */
+.home-tall .isle-label b{font-size:clamp(23px,6.1vw,31px)} /* Keep the island name easy to find. */
+.home-tall .isle-label i.isle-sub{font-size:clamp(14px,3.8vw,17px);font-weight:600;line-height:1.25} /* Explain where a single tap goes. */
+.home-tall .isle-hq{--label-y:79%!important}.home-tall .isle-laguna{--label-y:83%!important} /* Place each label along its own island shore. */
+.mvp-home .home-stage{padding-bottom:0} /* Bring the utility row up to the lower edge of the painting. */
+.map-phone-links{display:flex;align-items:center;justify-content:space-between;margin:0 auto;width:min(100%,560px);gap:10px;padding:7px clamp(15px,5vw,32px);border-bottom:1px solid var(--rule);font:italic 600 17px/1.2 var(--head)} /* Give visitors a direct contact route even with the menu closed. */
+.map-phone-links a{display:inline-flex;align-items:center;min-height:44px;font-style:normal;text-underline-offset:3px;color:#663c17} /* Provide a comfortable, clearly marked touch target. */
+} /* End of the upright map layout. */
+@media(hover:none){.home-wide .isle .postcard{display:none}} /* Touch visitors always go straight to the destination. */
+
+.home-stage .isle-label::before{inset:-14px -13px 10px} /* Give both text lines a pale canvas backing, clear of the ropes. */
+.home-wide .isle-hq{--label-y:61%!important}.home-wide .isle-laguna{--label-y:70%!important} /* Anchor the placards across the islands themselves, like the desktop board. */
+@media(max-width:860px),(orientation:portrait) and (max-width:1100px){.home-tall .isle-label::before{inset:-13px -11px -15px}} /* On a phone the ropes sit outside the name and destination text. */
+@media(min-width:1500px){.mvp-wrap{width:min(1520px,88%)}main.story-review{margin-top:24px}main.contact-review{max-width:1440px}} /* At NZ's desktop size, use the generous spread of the saved boards. */

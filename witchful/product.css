@@ -1,0 +1,98 @@
+:root{color-scheme:dark;--plum:#19131f;--cream:#fff2dc;--muted:#e3d6e5;--gold:#e7bf8b;--line:#cba27855;--edge:clamp(20px,5.1vw,96px)} /* Use the window light, brass sign and slate roof for the page colours. */
+*{box-sizing:border-box} /* Include thin borders in all measurements. */
+body{margin:0;color:var(--cream);background:var(--plum);font:400 17px/1.65 var(--text);-webkit-font-smoothing:antialiased} /* Give the page a soft ink ground behind the photographs. */
+img{display:block;width:100%;height:auto} /* Keep each picture’s proportions as the page narrows. */
+a{color:inherit;text-underline-offset:.28em;text-decoration-color:var(--line)} /* Set the line below descenders. */
+a:hover{color:var(--gold);text-decoration-color:currentColor} /* Give text links a clear hover change. */
+:focus-visible{outline:3px solid #ffd391;outline-offset:5px} /* Give all keyboard stops a visible border. */
+.skip{position:absolute;z-index:5;left:1rem;top:-10rem;background:var(--plum);padding:10px} /* Keep the keyboard shortcut out of the picture. */
+.skip:focus{top:6px} /* Show it as soon as someone tabs onto it. */
+.wrap{width:min(100% - var(--edge)*2,1360px);margin-inline:auto} /* Align the title, masthead and second picture. */
+.mast{border-bottom:1px solid var(--line);background:#201825} /* The masthead sits above the scene like the original product page. */
+.mast .wrap,footer .wrap,nav,.brand,.actions,.secondary{display:flex;align-items:center;gap:clamp(16px,2.4vw,36px)} /* Keep related links in a consistent rhythm. */
+.mast .wrap,footer .wrap{justify-content:space-between;min-height:74px} /* Leave space between the site identity and navigation. */
+.brand{font:600 clamp(19px,2vw,24px)/1 var(--wordmark);letter-spacing:.13em;text-transform:uppercase;gap:12px} /* Keep AeroLex lettering consistent with the map. */
+.brand img{width:clamp(78px,8vw,116px);height:auto} /* Keep the airship legible on a dark background. */
+nav a,.brand,.secondary a,.back{display:inline-flex;align-items:center;min-height:44px;text-decoration:none} /* Give touch users a full-height target even for quiet links. */
+nav{font:550 15px/1.35 var(--text);color:var(--muted)} /* Keep the page title visually above the site links. */
+.hero{position:relative;isolation:isolate;min-height:clamp(590px,47vw,850px);display:grid;align-items:center;border-bottom:1px solid var(--line);background:#241c31} /* Let the scene reach the edges with the invitation over the water. */
+.cottage,.hero:after{position:absolute;inset:0;height:100%;z-index:-2;object-fit:cover;object-position:65% 48%} /* Keep the lit door in the crop on a tall screen. */
+.hero:after{content:"";z-index:-1;background:linear-gradient(90deg,#1c1524 15%,rgba(29,20,37,.88) 27%,rgba(31,22,40,.66) 35%,rgba(31,22,40,.05) 52%,transparent 66%),linear-gradient(0deg,#1d13271c,transparent 35%)} /* Quiet the left of the photo so the words stay easy to read. */
+.intro{max-width:min(41%,480px);padding-block:58px} /* Keep the doorway visible beside the description. */
+h1,h2,p{margin:0} /* Set spacing deliberately for each part of the spread. */
+h1,h2,.deck{font:550 clamp(48px,4.2vw,72px)/1 var(--head);letter-spacing:-.02em;text-wrap:balance} /* Use the same serif as the portfolio. */
+h1{font-size:clamp(86px,8.6vw,148px);letter-spacing:-.035em;font-weight:500;line-height:1.04} /* Let Witchful carry the page without an extra logo. */
+.label{display:flex;align-items:center;gap:12px;font:650 12px/1.5 var(--text);letter-spacing:.2em;color:var(--gold);text-transform:uppercase;margin-bottom:12px} /* Set a slender brass rule beside the section label. */
+.label:before{content:"";display:inline-block;width:42px;height:1px;background:currentColor} /* A short rule echoes the line below the masthead. */
+.deck{font-size:clamp(26px,2.02vw,36px);line-height:1.16;font-style:italic;letter-spacing:-.012em;margin:10px 0 20px} /* Pair the title with one shorter line in italic. */
+.description,.inside div>p:not(.label),.explanation p:not(.label){color:var(--muted);max-width:46ch;text-wrap:pretty} /* Keep reading lines short enough to follow. */
+.description{color:#f7ecf6;max-width:36ch} /* Give the introduction extra contrast over the sea. */
+.actions,.secondary{align-items:stretch;flex-wrap:wrap;gap:12px;margin-top:30px} /* Keep the two buttons together until the available space runs out. */
+.button{display:inline-flex;align-items:center;justify-content:center;text-align:center;min-height:52px;padding:12px 21px;border-radius:6px;font:650 16px/1.35 var(--text);color:#281b27;background:#f0ca95;border:1px solid #f7daa9;text-decoration:none;box-shadow:inset 0 0 0 3px #4e282522} /* Use the glow at the door for the primary invitation. */
+.button:hover{color:#251721;background:#ffe4b9} /* Brighten the button on hover. */
+.button.quiet{color:var(--cream);background:#231a30cf;border-color:#efd3b89c;box-shadow:none} /* Offer the story as a second distinct action. */
+.button.quiet:hover{background:#47324c} /* Keep enough contrast on a pointer hover. */
+.secondary{margin-top:5px;gap:0 20px;font-size:15px} /* Keep guest access and app choice legible. */
+.secondary a,.text-link,.back{color:var(--cream);text-decoration:underline;text-decoration-color:#c49b81;text-decoration-thickness:1px} /* Identify quieter actions with an underline. */
+.secondary a[hidden]{display:none} /* Keep the member choice out of sight until access is confirmed. */
+.inside,.chapter{display:grid;grid-template-columns:1.2fr 1fr;align-items:center;gap:clamp(36px,6.6vw,110px);padding-block:clamp(56px,6vw,102px)} /* Give the tabletop and its description room to breathe. */
+.inside img,.capture img{outline:1px solid #edd1a75c;outline-offset:5px;box-shadow:0 18px 50px #100a1799} /* Set the image off from the dark paper with a fine brass mount. */
+.inside p:not(.label),.explanation p:not(.label){margin:20px 0 0} /* Keep related paragraphs together. */
+.text-link{display:inline-block;padding-block:12px;margin-top:12px;color:var(--gold);font-weight:550} /* Lead straight to the matching screenshot. */
+footer{border-top:1px solid var(--line);color:#d8c8d8} /* Separate site links from the final action. */
+footer .wrap,footer nav{font:450 14px/1.55 var(--text);flex-wrap:wrap;gap:8px 20px;padding-block:8px} /* Keep credit and privacy visible at narrow widths. */
+.opening{padding-block:clamp(32px,4vw,72px);max-width:980px;margin:auto;text-align:center} /* Introduce the designer’s account before showing the app. */
+.back{color:var(--gold);font-size:15px} /* Give direct visitors a link to the cottage. */
+.opening h1{font-size:clamp(56px,6.5vw,110px);margin:10px auto 28px} /* Distinguish the story from the product title. */
+.opening h1 em{color:var(--gold)} /* Bind the product name to the brass colour of the instrument. */
+.opening p{max-width:60ch;margin:12px auto;font:500 clamp(22px,1.9vw,29px)/1.32 var(--head);text-wrap:pretty} /* Give the opening question a comfortable reading measure. */
+.opening nav{flex-wrap:wrap;justify-content:center;gap:4px 26px;margin:26px auto 10px} /* Keep the four destinations near the opening question. */
+.opening nav a{text-decoration:underline} /* Make the direct chapter links obvious. */
+.opening small{color:#c6b5c9} /* Distinguish sample data from the story. */
+.chapter{grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:clamp(36px,4.5vw,84px);border-top:1px solid var(--line);padding-block:clamp(38px,5vw,84px)} /* Reserve most of the width for the actual app. */
+.chapter h2{font-size:clamp(42px,4vw,68px)} /* Let long room names break naturally. */
+.capture{display:block;text-align:right;font-size:14px;color:var(--gold)} /* Offer an unmodified, enlarged picture on click. */
+.capture span{display:inline-block;padding:12px 0 8px} /* Let readers know each screenshot opens full size. */
+.return{padding:42px 0;border-top:1px solid var(--line)} /* Give the invitation one last resting place after the Archive. */
+.return .actions,.return .secondary{justify-content:center;margin-top:6px} /* Centre the way back into Witchful. */
+@media(min-width:831px){ /* Give the crescent room beyond the title on wide screens. */
+  .cottage{left:auto;width:86%;object-position:30% 45%} /* Put quiet water behind the words and keep the full height of the roof. */
+} /* Phones keep the full-width scene. */
+@media(max-width:1240px){ /* Adapt to small laptops and tablets before controls crowd the artwork. */
+  .intro{max-width:43%;padding-block:40px} /* Keep enough width for both buttons. */
+  .hero:after{background:linear-gradient(90deg,#1c1524 15%,#1b1225e8 29%,#21162dbe 41%,transparent 61%)} /* Preserve contrast where the bay window begins. */
+  .hero .actions{gap:8px} /* Tighten the button gap on intermediate screens. */
+  .button{padding-inline:14px;font-size:15px} /* Keep the wording intact before stacking the buttons. */
+  .chapter{grid-template-columns:minmax(0,1fr) minmax(0,1.18fr)} /* Keep story text readable beside a smaller preview. */
+} /* End tablet adjustments. */
+@media(max-width:830px){ /* On phones put the words below the cottage. */
+  .hero{display:block;min-height:0;background:#211829} /* Put actions on solid plum where the photograph would compete. */
+  .cottage{position:static;height:clamp(182px,52vw,365px);object-position:67% 46%;mask-image:linear-gradient(#000 75%,transparent)} /* Fade the picture into the text without obscuring its doorway. */
+  .hero:after{content:none} /* No shadow is needed over the unobstructed image. */
+  .intro{max-width:560px;margin:-14px auto 0;padding:0 0 28px;position:relative} /* Tuck the heading close to the scene and keep controls reachable. */
+  h1{font-size:clamp(66px,15.7vw,100px)} /* Keep Witchful on one line on common small phones. */
+  .label{font-size:11px;margin-bottom:6px} /* Let the product title sit near its category. */
+  .deck{font-size:clamp(24px,6.4vw,30px);margin:8px 0 15px} /* Let the subtitle wrap at a natural break. */
+  body{font-size:16px;line-height:1.55} /* Keep body copy readable at mobile size. */
+  .actions{margin-top:20px} /* Keep the first action high on the screen. */
+  .inside,.chapter{grid-template-columns:minmax(0,1fr);gap:30px;padding-block:44px;max-width:600px} /* Stack each paragraph with its image at full readable width. */
+  .chapter h2{font-size:clamp(40px,7vw,54px)} /* Use the longest title to set the phone scale. */
+  .opening nav{display:grid;grid-template-columns:1fr 1fr;text-align:center;gap:4px 12px} /* Keep the four jumps in paired rows on a phone. */
+  .opening nav a{justify-content:center} /* Centre short names as well as long ones. */
+  .mast .wrap{min-height:60px} /* Save space above the picture. */
+  footer .wrap{display:block;padding-block:20px} /* Put privacy on the next line after the credit. */
+} /* End phone layout. */
+@media(max-width:580px){ /* Prioritise the product controls over extra navigation when space is scarce. */
+  .mast nav{gap:14px;font-size:14px} /* Keep the two main site links side by side. */
+  .mast nav a:nth-child(2){display:none} /* The map still leads to all the projects. */
+  .brand img{width:58px} /* Leave enough space for the map and account links. */
+  .brand{gap:6px;font-size:17px;letter-spacing:.1em} /* Keep the airship beside the wordmark. */
+  .actions .button{flex:1;padding-inline:8px;text-wrap:balance} /* Make two equally easy targets when the labels wrap. */
+  .inside h2{font-size:42px} /* Keep the Hermit question comfortably in view. */
+} /* End narrow-phone layout. */
+@media(max-width:379px){ /* Keep long labels readable on the smallest phones. */
+  .brand img{width:44px} /* Reserve space for the account link. */
+  .mast .wrap{gap:8px} /* Keep navigation alongside the airship. */
+  .mast nav{gap:10px;font-size:13px} /* Maintain readable labels without horizontal scrolling. */
+  .actions .button{flex-basis:100%} /* Let each action use its own line. */
+} /* End compact layout. */

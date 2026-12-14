@@ -1,0 +1,65 @@
+/* Fill the view with the atlas art and keep the normal navigation above it. */
+body.atlas-review{display:grid;grid-template-rows:auto minmax(0,1fr);height:100svh;min-height:0}
+.atlas-review main{position:relative;min-width:0;min-height:0;overflow:hidden;background:#2c667f} /* Reserve the whole remaining viewport for the three destinations. */
+.atlas-review .atlas-paint,.atlas-review .atlas-paint img{position:absolute;inset:0;width:100%;height:100%;display:block} /* Bring the art to both screen edges. */
+.atlas-review .atlas-paint img{object-fit:fill} /* Each layout uses its own painting and keeps every shoreline in view. */
+.atlas-review h1{z-index:1;position:absolute;top:3%;left:50%;transform:translateX(-50%);margin:0;width:min(34%,450px);text-align:center;color:#fff4d4;filter:drop-shadow(0 2px 6px #18394aaa)} /* Place the new title in the real sky. */
+.atlas-review h1 img{display:block;width:100%;height:auto} /* Let the lettering retain its aspect ratio. */
+.atlas-review .atlas-links{position:absolute;inset:0;pointer-events:none} /* Make only the island links interactive above the art. */
+.atlas-review .atlas-island{position:absolute;left:var(--x);top:var(--y);width:var(--w);height:var(--h);display:flex;align-items:flex-end;justify-content:center;text-decoration:none;pointer-events:auto;color:#fff2d6} /* Match each wide tap target to its island. */
+.atlas-review .atlas-island:focus-visible{outline:2px solid #fff3cc;outline-offset:3px;border-radius:20px} /* Give keyboard users a visible island outline. */
+.atlas-review .atlas-tag{display:grid;place-items:center;min-height:44px;padding:3px clamp(8px,2vw,24px);background:#253f48;border:1px solid #e7d4a2;border-radius:5px;color:#fff4df;box-shadow:0 3px 14px #18344388;font:700 clamp(16px,2.1vw,30px)/1.1 var(--head);white-space:nowrap} /* Use real labels above the dark sea. */
+.atlas-review .atlas-island:first-child .atlas-tag{background:#46314f}.atlas-review .atlas-island:nth-child(2) .atlas-tag{background:#fff1cf;color:#342617}.atlas-review .atlas-island:nth-child(3) .atlas-tag{background:#19504b} /* Give each destination its own color. */
+.atlas-review .atlas-postcard{position:absolute;pointer-events:none;width:min(100%,260px);bottom:54px;padding:6px;margin:0;background:#fff0d7;color:#372821;border-radius:5px;box-shadow:0 5px 25px #0e2d38aa;text-align:center;visibility:hidden;opacity:0} /* Keep postcards out of the way until invited. */
+.atlas-review .atlas-postcard img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover} /* Use one image proportion across the three interiors. */
+@media(hover:hover) and (pointer:fine){.atlas-review .atlas-island:hover .atlas-postcard,.atlas-review .atlas-island:focus-visible .atlas-postcard{opacity:1;visibility:visible}} /* Offer the preview on pointer and keyboard focus. */
+@media(max-aspect-ratio:1/1){.atlas-review h1{width:min(68%,410px);top:2%}.atlas-review .atlas-island{left:var(--px);top:var(--py);width:var(--pw);height:var(--ph)}.atlas-review .atlas-postcard{display:none}} /* Use the vertical composition and direct taps on phones. */
+.atlas-review .mvp-nav{z-index:5} /* Keep the mobile menu over the painting. */
+.atlas-review .atlas-privacy{font-size:.875rem;display:flex;align-items:center;margin-left:10px} /* Keep privacy controls accessible without a bottom strip. */
+@media(max-width:860px){.atlas-review .atlas-privacy{padding:10px 0;margin:0}.atlas-review .atlas-privacy a{border:0;padding:4px}} /* Put these controls inside the existing menu on phones. */
+.reviewer-projects{max-width:1540px;padding-block:clamp(12px,2vw,26px) 40px} /* Use the available width for images and labels. */
+.reviewer-projects .projects-heading{text-align:center;margin:0 0 24px} /* Center the full title and introductory line. */
+.reviewer-projects .projects-heading p{margin:5px 0 0;font:500 clamp(18px,2vw,24px) var(--head)} /* Keep the invitation to explore directly under Projects. */
+.reviewer-projects .archipelago-kicker{display:block;color:#70502d;font:600 clamp(13px,1.5vw,19px) var(--wordmark);letter-spacing:.08em} /* Keep the archipelago title together with Projects. */
+.reviewer-projects .project-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,1.75vw,24px)} /* Let Witchful anchor the left column and center La Laguna. */
+@media(min-width:901px){.reviewer-projects article:nth-child(-n+2){grid-row:span 2}.reviewer-projects article:nth-child(-n+2) img{flex:1;min-height:290px}.reviewer-projects article:nth-child(n+3) img{aspect-ratio:3/1}} /* Place the two other projects in the right column, each with a wide picture. */
+.reviewer-projects article{display:flex;flex-direction:column;gap:8px;min-width:0;padding:0 0 14px;overflow:hidden} /* Use the whole card width for the art. */
+.reviewer-projects article img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover} /* Make the images fill the card without stretching. */
+.reviewer-projects article :is(h2,p,a,small){margin:0 14px} /* Give text a consistent inset below the image. */
+.reviewer-projects article :is(a,small){align-self:flex-start;margin-top:auto} /* Keep access labels below the descriptions. */
+@media(max-width:900px){.reviewer-projects .project-grid{grid-template-columns:repeat(2,minmax(0,1fr))}} /* Keep the first two projects paired on tablets. */
+@media(max-width:530px){.reviewer-projects .project-grid{grid-template-columns:1fr}} /* Give each project a large image and heading on a phone. */
+main.story-review.story-review-update{margin-top:0;padding-top:3px} /* Bring the title immediately below the navigation. */
+.story-review-update .story-top{margin-top:10px} /* Keep the profile close to its title. */
+.story-review-update .story-support{display:flex;flex-direction:column;min-height:100%} /* Let the first slider’s arrows sit below the reading area. */
+.story-review-update .story-support .story-slider-tools:not([hidden]){margin-top:auto;padding-top:16px;justify-content:flex-end;gap:7px} /* Move the controls to the bottom right and leave the text room. */
+.story-review-update .story-support .story-slider-tools output{min-width:2.6em} /* Take less width while retaining comfortable buttons. */
+.portfolio-gallery{margin:14px 0 0;min-width:0} /* Leave a small gap between a chapter and its screenshots. */
+.portfolio-gallery .gallery-track{display:grid;grid-auto-flow:column;grid-auto-columns:100%;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-inline:contain;scrollbar-width:none} /* Show one screenshot with touch swipe. */
+.portfolio-gallery figure{min-width:0;margin:0;scroll-snap-align:start} /* Each screenshot has an independent caption. */
+.portfolio-gallery img{width:100%;aspect-ratio:8/5;height:auto;object-fit:contain;background:#251f25;border-radius:4px;display:block} /* Avoid cropping app controls and jumpy heights. */
+.portfolio-gallery figcaption{font-size:.875rem;margin-top:5px;color:#664721} /* Identify real screenshots and any provisional asset. */
+.portfolio-gallery .gallery-controls{display:flex;justify-content:flex-end;align-items:center;gap:8px;margin-top:4px} /* Put navigation below each image. */
+.portfolio-gallery button{min-width:44px;min-height:44px;background:#fff3dd;border:1px solid #9a734a;border-radius:4px;color:#4f3119;cursor:pointer} /* Keep accessible touch targets with restrained styling. */
+[hidden]{display:none!important} /* Keep inactive controls out of the layout. */
+body.contact-layout{display:flex;flex-direction:column;min-height:100svh} /* Use the full screen for the image, links and footer. */
+body.contact-layout main.contact-review{flex:1;align-content:center;margin-block:0;padding-block:clamp(24px,4vw,65px)} /* Center the contact spread in the space between the header and footer. */
+body.contact-layout .mvp-foot{margin-top:auto} /* Anchor the contact footer to the bottom on short pages. */
+body.contact-layout .office-image{aspect-ratio:5/4;object-position:center} /* Keep both the desk and the view in the picture. */
+.hq-stories{max-width:1380px;padding-block:24px 48px} /* Give the two open stories room to breathe. */
+.hq-hero{position:relative;display:grid;align-content:end;min-height:clamp(210px,35vw,420px);padding:clamp(18px,5vw,72px);color:#fff1d2;border-radius:6px;background:linear-gradient(0deg,#172e2ce8,transparent 83%),url('/assets/mvp/closeup-hq.webp') center 53%/cover} /* Set the title at the edge of the painted room. */
+.hq-hero h1{margin:0;font:700 clamp(45px,7vw,100px)/.95 var(--head);color:inherit} /* Make the room name the main heading. */
+.hq-hero a{width:max-content;margin-top:14px} /* Keep a single sign-in action alongside the open stories. */
+.hq-open-stories{display:grid;grid-template-columns:1fr 1fr;gap:clamp(18px,3vw,45px);margin-top:24px} /* Show both stories without making the visitor navigate. */
+.hq-open-stories article{min-width:0;padding:clamp(15px,3vw,35px);background:#fff4dc;border:1px solid #c8a378;border-radius:6px} /* Use quiet readable panels for the stories. */
+.hq-open-stories h2{margin:0;font:700 clamp(30px,4.2vw,52px)/1.05 var(--head)} /* Give each story an obvious starting point. */
+.hq-open-stories :is(p,h3){max-width:63ch} /* Keep the paragraphs readable on wide screens. */
+.hq-open-stories img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;display:block;border-radius:4px;margin:15px 0} /* Illustrate each story without replacing the body. */
+.hq-open-stories .hq-profile-photo{aspect-ratio:3/2;object-position:center 34%} /* Keep Noah’s face visible in the landscape crop. */
+@media(max-width:760px){.hq-open-stories{grid-template-columns:1fr}} /* Stack the open stories on smaller screens. */
+.account-benefits{width:min(100%,440px);padding:0;margin:0 auto 20px;list-style:none;text-align:left} /* Keep the beta benefits beside the native email form. */
+.account-benefits li{padding:9px 0;border-top:1px solid #e0c39355;line-height:1.35} /* Give each app its own readable explanation. */
+.hq-account-panel .local-account{min-height:44px;min-width:0;display:inline-flex;align-items:center} /* Keep live account access reachable from the local review. */
+.hq-open-stories .hq-facts{margin:12px 0 24px;padding-bottom:14px;border-bottom:1px solid #c8a378} /* Keep the same profile facts and contact actions alongside the story. */
+.hq-open-stories .hq-facts a{display:inline-flex;margin:5px 12px 5px 0;min-height:44px;align-items:center} /* Keep the real contact routes reachable on touch screens. */
+.hq-open-stories .portfolio-gallery img{margin:0;object-fit:contain;aspect-ratio:8/5} /* Show the real interface in either story without cropping its controls. */
