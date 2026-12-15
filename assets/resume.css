@@ -67,6 +67,22 @@
   .cv-langs{grid-template-columns:1fr}
 }
 
+@media screen and (min-width:960px){ /* Enlarge the short résumé on desktop without changing the CV or printed sheets. */
+  body.atlas.doc-resume .wrap.doc-main{width:min(95vw,1280px);max-width:1280px} /* Give an employer a larger document on a wide screen. */
+  .doc-resume .doc-main :is(.sheet,.doc-bar){max-width:none;width:100%;margin-inline:auto} /* Align the document tools with both outer edges of the sheet. */
+  .doc-resume .sheet{padding:clamp(38px,3.8vw,60px) clamp(36px,4.2vw,72px);--body-size:clamp(16px,1.3vw,18px)} /* Allow generous margins while keeping line lengths comfortable. */
+  .doc-resume .sheet .resume-cols{grid-template-columns:minmax(0,1fr) 29%;column-gap:clamp(28px,3vw,52px)} /* Preserve a legible sidebar next to the work history. */
+  .doc-resume .sheet h1{font-size:clamp(50px,4.45vw,66px)} /* The name leads the page. */
+  .doc-resume .sheet .sheet-role{font-size:clamp(24px,2.1vw,30px)} /* Keep the job title distinct from the contact details. */
+  .doc-resume .sheet .sheet-summary{font-size:calc(var(--body-size) + 1px);line-height:1.55} /* Keep the introduction at an easy reading size. */
+  .doc-resume .sheet .sheet-h{font-size:clamp(26px,2.1vw,32px);margin-top:1.1em} /* Let the section labels guide the eye between columns. */
+  .doc-resume .sheet .job h3,.doc-resume .sheet .side-item h3{font-size:clamp(21px,1.65vw,25px)} /* Bring schools and employers forward. */
+  .doc-resume .sheet :is(.job li,.job p.job-text,.langs div,.sheet-contact){font-size:var(--body-size);line-height:1.54} /* Scale each line of experience and all supporting details together. */
+  .doc-resume .sheet :is(.job-dates,.job-role,.side-item p){font-size:calc(var(--body-size) - 1px);line-height:1.5} /* Dates and locations remain legible at a glance. */
+  .doc-resume .sheet .tags li{font-size:max(15px,calc(var(--body-size) - 2px));padding:6px 12px;max-width:100%;overflow-wrap:anywhere} /* Longer Spanish skill labels fit the wider column. */
+  .doc-resume .doc-bar :is(.doc-btn,.doc-switch a){font-size:clamp(18px,1.5vw,22px)} /* Keep the CV, print and contact choices proportional to the document. */
+} /* Phones and print retain their separate, established sizes. */
+
 /* ---------- Paper editions of the résumé and CV ---------- */
 @media print{ /* These rules never apply to the on-screen document. */
   @page{size:auto;margin:.44in .5in} /* Honor the chosen paper size, with comfortable margins on Letter and A4. */
