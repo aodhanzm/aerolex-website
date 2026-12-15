@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="176" height="176" viewBox="0 0 176 176" fill="none" stroke="#edbf75" stroke-linecap="round" stroke-linejoin="round"><!-- A transparent brass repeat for the parlour. -->
+ <defs><!-- Two sizes of cutwork share the same small quatrefoil. -->
+  <g id="foil"><path d="M-5-5C-8-16 8-16 5-5C16-8 16 8 5 5C8 16-8 16-5 5C-16 8-16-8-5-5Z"/><path d="M0-6Q1-1 6 0Q1 1 0 6Q-1 1-6 0Q-1-1 0-6Z" fill="#edbf75" stroke="none"/></g><!-- A quatrefoil with a bright centre. -->
+  <g id="scroll"><path d="M0-43Q1-34 14-30C27-26 35-20 32-11Q29-5 25-9Q22-13 26-15Q30-16 29-12M32-11Q34-4 43 0M0-36Q7-29 17-28M36-1Q34-7 29-5Q28-1 36-1Z"/><path d="M6-39Q18-38 21-33Q14-32 6-39Z" fill="#edbf75" stroke="none"/></g><!-- A curling vine connects the lanterns. -->
+  <g id="lamp"><use href="#scroll"/><use href="#scroll" transform="rotate(90)"/><use href="#scroll" transform="rotate(180)"/><use href="#scroll" transform="rotate(270)"/><!-- Four turned corners. -->
+   <path d="M0-32V-28M-4-25A4 4 0 1 1 4-25L14-15H-14L-4-25ZM-4-25H4M-14-12H14M-12-11L-9 12H9L12-11M-9 12L-12 16H12L9 12M-8 19Q0 24 8 19M0 22V31M-7-10V10M7-10V10"/><!-- A suspended lantern with a loop and brass rail. -->
+   <path d="M0 7Q-7 4 0-6Q0-3 3 0Q6 6 0 7Z" fill="#edbf75" stroke="none"/><circle cy="26" r="1.6"/><path d="M-3 30L0 34L3 30"/><!-- Tiny flame and tassel. -->
+  </g><!-- End lantern. -->
+  <g id="cell"><use href="#lamp" opacity=".29"/><use href="#foil" x="44" opacity=".27"/><use href="#foil" y="44" opacity=".27"/></g><!-- Alternate lanterns with smaller ornaments. -->
+ </defs><!-- Place four quarter repeats on adjoining edges. -->
+ <use href="#cell" x="44" y="44"/><use href="#cell" x="132" y="132" transform="rotate(180 132 132)"/><!-- Place the bright motifs along the diagonal. -->
+ <g opacity=".17"><use href="#foil" transform="translate(132 44) scale(1.7)"/><use href="#foil" transform="translate(44 132) scale(1.7)"/><path d="M44 0L88 44L132 0M0 44L44 88L0 132M176 44L132 88L176 132M44 176L88 132L132 176"/></g><!-- The connecting threads continue into the next tile. -->
+ <g opacity=".26"><use href="#foil" x="44"/><use href="#foil" x="44" y="176"/><use href="#foil" x="132"/><use href="#foil" x="132" y="176"/><use href="#foil" y="44"/><use href="#foil" y="132"/><use href="#foil" x="176" y="44"/><use href="#foil" x="176" y="132"/></g><!-- Join the open flowers across tile boundaries. -->
+</svg><!-- End parlour repeat. -->

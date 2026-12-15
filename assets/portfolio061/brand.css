@@ -1,0 +1,11 @@
+/* The reddish-orange ribs of the original airship are the portfolio’s ink. The product colors stay inside their own covers. */
+:root{--rust61:#8a3716;--deep61:#6b2b13;--rim61:#b16b36;--muted61:#73452e;--light61:#fff0d3} /* Warm copper on the existing cream paper. */
+@media screen{ /* Preserve both the old résumé and CV print layouts. */
+ body.mvp:not(:has(.launch60.laguna60)) :is(.mvp-head,.mvp-foot,.doc-main,.contact-review,.review-privacy){--amber-deep:var(--rust61);--amber:var(--rust61);--ink-head:var(--deep61)} /* Apply the same accent to the public navigation and career pages. */
+ body.mvp .mvp-brand b,body.mvp .mvp-head .mvp-nav>a[aria-current=page],body.mvp .mvp-head .air-language{color:var(--deep61)} /* Ground the identity and current route in the original copper. */
+ body.mvp .mvp-head .mvp-nav>a>svg:first-child,body.mvp .mvp-head .mvp-menu-btn svg{color:var(--rust61)} /* Keep the same warm engraved icons on every portfolio surface. */
+ body.mvp .mvp-head .mvp-nav>a:is(:hover,:focus-visible){color:var(--rust61);border-color:var(--rim61)} /* Use color and a visible edge for the active item. */
+ body.mvp .contact-review h1,body.mvp .review-privacy h1,body.mvp .doc-main .doc-bar a:not([aria-current]){color:var(--deep61)} /* Treat all portfolio headings as part of the same suite. */
+ body.mvp .contact-review .mvp-btn:not(.quiet),body.mvp .doc-main .doc-bar .primary{color:#fff5da;background:var(--rust61);border-color:var(--deep61)} /* Preserve contrast on the working contact and print buttons. */
+ body.mvp .mvp-foot a:hover{color:var(--deep61)} /* The global footer only appears on parchment pages. */
+} /* Keep the chart, guest and private account UI outside this file. */

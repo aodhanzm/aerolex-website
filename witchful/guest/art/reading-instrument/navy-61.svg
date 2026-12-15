@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="176" height="176" viewBox="0 0 176 176" fill="none" stroke="#c6d9eb" stroke-linecap="round" stroke-linejoin="round"><!-- A quieter nautical repeat for navy. -->
+ <defs><!-- Compass, waves, and a single navigation star. -->
+  <g id="rose"><circle r="22" stroke-dasharray="1 3"/><circle r="17"/><path d="M0-32L4-6L15-15L6-4L32 0L6 4L15 15L4 6L0 32L-4 6L-15 15L-6 4L-32 0L-6-4L-15-15L-4-6Z"/><!-- The long points show the four compass directions. -->
+   <path d="M0-32V0L4-6ZM32 0H0L6 4ZM0 32V0L-4 6ZM-32 0H0L-6-4Z" fill="#dfbb73" stroke="none"/><circle r="3" fill="#dfbb73"/><!-- Gold stitches divide the four needles. -->
+  </g><!-- End compass. -->
+  <path id="wave" d="M-24 0Q-18 6-12 0Q-6-6 0 0Q6 6 12 0Q18-6 24 0"/><!-- A short paired wave. -->
+  <g id="tide"><use href="#wave" y="5"/><use href="#wave" y="11"/><use href="#wave" y="17"/><path d="M0-24Q1-14 8-13Q1-12 0-2Q-1-12-8-13Q-1-14 0-24Z" stroke="#dfbb73"/><circle cx="-12" cy="-8" r="1"/><circle cx="12" cy="-8" r="1"/></g><!-- A navigation star over the water. -->
+ </defs><!-- The repeat is intentionally finer than the other cloths. -->
+ <g opacity=".23"><use href="#rose" x="44" y="44"/><use href="#rose" x="132" y="132"/></g><!-- Alternating compass centres. -->
+ <g opacity=".2"><use href="#tide" x="132" y="44"/><use href="#tide" x="44" y="132"/></g><!-- Leave the other half of the field quiet. -->
+ <path opacity=".13" stroke-dasharray="2 5" d="M0 88H176M88 0V176"/><path opacity=".35" stroke="#dfbb73" d="M88 83L93 88L88 93L83 88Z"/><!-- Fine stitches link neighbouring tiles. -->
+</svg><!-- End nautical repeat. -->
