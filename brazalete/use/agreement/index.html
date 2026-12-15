@@ -11,11 +11,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Noun and adjective agreement · Brazalete</title>
+<title>Noun and adjective agreement – The Conjugator</title>
 <meta name="description" content="Build Spanish phrases such as los mapas nuevos one word at a time and see why each word takes its form."/>
 <meta name="robots" content="noindex"/> <!-- Preview: kept out of search results until NZ approves it (2026-11-20). -->
 <link href="https://aerolex.dev/brazalete/use/agreement/" rel="canonical"/>
-<meta content="Noun and adjective agreement · Brazalete" property="og:title"/><meta content="Build Spanish phrases such as los mapas nuevos one word at a time." property="og:description"/><meta content="website" property="og:type"/><meta content="https://aerolex.dev/brazalete/use/agreement/" property="og:url"/><meta content="https://aerolex.dev/assets/og/brazalete.jpg" property="og:image"/><meta content="summary_large_image" name="twitter:card"/> <!-- Link-preview tags, same picture as the other Brazalete pages. -->
+<meta content="Noun and adjective agreement – The Conjugator" property="og:title"/><meta content="Build Spanish phrases such as los mapas nuevos one word at a time." property="og:description"/><meta content="website" property="og:type"/><meta content="https://aerolex.dev/brazalete/use/agreement/" property="og:url"/><meta content="https://aerolex.dev/assets/og/brazalete.jpg" property="og:image"/><meta content="summary_large_image" name="twitter:card"/> <!-- Link-preview tags, same picture as the other The Conjugator pages. -->
 <link href="/assets/portfolio/mark.svg" rel="icon" type="image/svg+xml"/>
 <link href="/assets/favicon/favicon-32.png" rel="icon" sizes="32x32" type="image/png"/>
 <style>
@@ -102,7 +102,7 @@
 
   .result { margin:16px auto 0; width:700px; max-width:100%; min-height:54px; background:#fff; border:2px solid #fff; border-radius:18px; padding:8px 14px; text-align:center; box-shadow:0 8px 22px #2a7fb855; }
   .result b { font-size:1.2rem; } .result span { display:block; font-size:.74rem; color:var(--muted); }
-  /* Site bar (2026-11-20): the Brazalete blue-glass strip, with the way back to the device chooser. */
+  /* Site bar (2026-11-20): The Conjugator blue-glass strip, with the way back to the device chooser. */
   .sitebar { display:flex; align-items:center; gap:16px; max-width:940px; margin:0 auto 12px; padding:10px 18px; border-radius:25px; border:1px solid #fff; color:#fff; background:linear-gradient(175deg,#c2f7ff 0%,#159fe5 18%,#0077c1 50%,#00c5e3 100%); box-shadow:inset 0 2px 2px #fff9, inset 0 -2px 2px #8dffff, 0 4px 9px #168ab328; }
   .sitebar a { color:#fff; text-decoration:none; font-family:"Trebuchet MS",sans-serif; font-weight:700; text-shadow:0 1px 2px #09588580; }
   .sitebar .back { border:1px solid #fff; border-radius:999px; padding:7px 14px; font-size:.8rem; background:linear-gradient(#fff,#cfeefb); color:#10427d; text-shadow:none; }
@@ -121,7 +121,7 @@
 <link href="/brazalete/band/band.css" rel="stylesheet"/>
 </head>
 <body>
-<header class="sitebar"><a class="back" href="/brazalete/use/">Devices</a><a class="brand" href="/brazalete/"><span class="drop" aria-hidden="true"></span>Brazalete</a><span class="preview-tag">Preview</span></header>
+<header class="sitebar"><a class="back" href="/brazalete/use/">Devices</a><a class="brand" href="/brazalete/"><span class="drop" aria-hidden="true"></span>The Conjugator</a><span class="preview-tag">Preview</span></header>
 <h1>Noun and adjective agreement</h1>
 <p class="note">Build a phrase one word at a time. Tap a slot, choose a word from the chart, then check. Explore lets you build freely. Play with the band gives you an English phrase to say in Spanish while a band plays on the beat: every phrase you get right brings in another instrument. This is a preview, and the tutorial is still to come.</p>
 
@@ -149,20 +149,20 @@
   // Articles and demonstratives, by [kind or distance][number][gender].
   const ART = { def:{ s:{m:'el', f:'la'}, p:{m:'los', f:'las'} }, indef:{ s:{m:'un', f:'una'}, p:{m:'unos', f:'unas'} } };
   const DEM = { near:{ s:{m:'este', f:'esta'}, p:{m:'estos', f:'estas'} }, far:{ s:{m:'ese', f:'esa'}, p:{m:'esos', f:'esas'} }, vfar:{ s:{m:'aquel', f:'aquella'}, p:{m:'aquellos', f:'aquellas'} } };
-  const DIST_LABEL = { near:'NEAR · this / these', far:'FAR · that / those', vfar:'VERY FAR · that over there' };
+  const DIST_LABEL = { near:'NEAR – this / these', far:'FAR – that / those', vfar:'VERY FAR – that over there' };
   const KIND_TITLE = { def:['Definite', 'the'], indef:['Indefinite', 'a / an / some'], dem:['Demonstrative', 'this / that / those'] };
   // Word entries. noun and adj hold the REAL forms by gender and number (ms fs mp fp). ngrid and agrid are what the grids SHOW: made-up words fill the spots a learner might wrongly pick.
   // type: 'at' (ending changes), 'same' (same word for both genders), 'fixed' (one grammatical gender), 'pair' (two different words).
   const ENTRIES = [
-    { key:'chic@ · nuev@', gloss:'boy / girl · new', type:'at', noun:{ ms:'chico', fs:'chica', mp:'chicos', fp:'chicas' }, adj:{ ms:'nuevo', fs:'nueva', mp:'nuevos', fp:'nuevas' } },
-    { key:'artista · alt@', gloss:'artist · tall', type:'same', noun:{ ms:'artista', fs:'artista', mp:'artistas', fp:'artistas' }, adj:{ ms:'alto', fs:'alta', mp:'altos', fp:'altas' },
+    { key:'chic@ – nuev@', gloss:'boy / girl – new', type:'at', noun:{ ms:'chico', fs:'chica', mp:'chicos', fp:'chicas' }, adj:{ ms:'nuevo', fs:'nueva', mp:'nuevos', fp:'nuevas' } },
+    { key:'artista – alt@', gloss:'artist – tall', type:'same', noun:{ ms:'artista', fs:'artista', mp:'artistas', fp:'artistas' }, adj:{ ms:'alto', fs:'alta', mp:'altos', fp:'altas' },
       ngrid:{ ms:'artisto', fs:'artista', mp:'artistos', fp:'artistas' } },
     { key:'mesa', gloss:'table', type:'fixed', fixed:'f', noun:{ ms:'mesa', fs:'mesa', mp:'mesas', fp:'mesas' }, adj:null, ngrid:{ ms:'meso', fs:'mesa', mp:'mesos', fp:'mesas' } },
-    { key:'libro · grande', gloss:'book · big', type:'fixed', fixed:'m', noun:{ ms:'libro', fs:'libro', mp:'libros', fp:'libros' }, adj:{ ms:'grande', fs:'grande', mp:'grandes', fp:'grandes' },
+    { key:'libro – grande', gloss:'book – big', type:'fixed', fixed:'m', noun:{ ms:'libro', fs:'libro', mp:'libros', fp:'libros' }, adj:{ ms:'grande', fs:'grande', mp:'grandes', fp:'grandes' },
       ngrid:{ ms:'libro', fs:'libra', mp:'libros', fp:'libras' }, agrid:{ ms:'grande', fs:'granda', mp:'grandes', fp:'grandas' } },
     { key:'le@', gloss:'log / firewood', type:'pair', noun:{ ms:'leño', fs:'leña', mp:'leños', fp:'leñas' }, adj:null },
-    { key:'gat@ · pequeñ@', gloss:'cat · small', type:'at', noun:{ ms:'gato', fs:'gata', mp:'gatos', fp:'gatas' }, adj:{ ms:'pequeño', fs:'pequeña', mp:'pequeños', fp:'pequeñas' } },
-    { key:'mapa · nuev@', gloss:'map · new', type:'fixed', fixed:'m', noun:{ ms:'mapa', fs:'mapa', mp:'mapas', fp:'mapas' }, adj:{ ms:'nuevo', fs:'nueva', mp:'nuevos', fp:'nuevas' },
+    { key:'gat@ – pequeñ@', gloss:'cat – small', type:'at', noun:{ ms:'gato', fs:'gata', mp:'gatos', fp:'gatas' }, adj:{ ms:'pequeño', fs:'pequeña', mp:'pequeños', fp:'pequeñas' } },
+    { key:'mapa – nuev@', gloss:'map – new', type:'fixed', fixed:'m', noun:{ ms:'mapa', fs:'mapa', mp:'mapas', fp:'mapas' }, adj:{ ms:'nuevo', fs:'nueva', mp:'nuevos', fp:'nuevas' },
       ngrid:{ ms:'mapo', fs:'mapa', mp:'mapos', fp:'mapas' } },
     { key:'mano', gloss:'hand', type:'fixed', fixed:'f', noun:{ ms:'mano', fs:'mano', mp:'manos', fp:'manos' }, adj:null, ngrid:{ ms:'mano', fs:'mana', mp:'manos', fp:'manas' } }
   ];
@@ -224,17 +224,17 @@
       t.className = 'tray';
       // Three charts at once: definite, indefinite, demonstrative (the last one scrolls through near, far, very far).
       const chart = k => { const a = ART[k]; return `<div class="chart"><h4>${KIND_TITLE[k][0]}</h4><p>${KIND_TITLE[k][1]}</p>${gridHTML({ ms:a.s.m, fs:a.s.f, mp:a.p.m, fp:a.p.f }, k)}</div>`; };
-      const dem = `<div class="chart"><h4>${KIND_TITLE.dem[0]}</h4><p>${KIND_TITLE.dem[1]} · scroll for farther ▲▼</p><div class="scroller">` +
+      const dem = `<div class="chart"><h4>${KIND_TITLE.dem[0]}</h4><p>${KIND_TITLE.dem[1]} – scroll for farther ▲▼</p><div class="scroller">` +
         ['near', 'far', 'vfar'].map(d => { const a = DEM[d]; return `<div><div class="dlabel">${DIST_LABEL[d]}</div>${gridHTML({ ms:a.s.m, fs:a.s.f, mp:a.p.m, fp:a.p.f }, 'dem:' + d)}</div>`; }).join('') + `</div></div>`;
-      h += `<h3>ARTICLE · CHOOSE ONE</h3><div class="charts">${chart('def')}${chart('indef')}${dem}</div>`;
+      h += `<h3>ARTICLE – CHOOSE ONE</h3><div class="charts">${chart('def')}${chart('indef')}${dem}</div>`;
     } else if (S.typing && S.mode === 'practice') {
       t.className = 'tray narrow';
-      h += `<h3>${SLOT_NAME[id]} · TYPE IT</h3><input id="typed" autocomplete="off" value="${S.fill[id] || ''}"><div class="accents">${'áéíóúñü'.split('').map(c => `<button data-ch="${c}">${c}</button>`).join('')}</div><button class="pill" data-ok>OK</button>`;
+      h += `<h3>${SLOT_NAME[id]} – TYPE IT</h3><input id="typed" autocomplete="off" value="${S.fill[id] || ''}"><div class="accents">${'áéíóúñü'.split('').map(c => `<button data-ch="${c}">${c}</button>`).join('')}</div><button class="pill" data-ok>OK</button>`;
     } else {
       t.className = 'tray narrow big';
       const f = id === 'noun' ? (e.ngrid || e.noun) : (e.agrid || e.adj);
       const same = S.mode === 'explore' ? (id === 'noun' ? (e.type === 'same' ? `“${e.noun.ms}” is the same word for him or her.` : e.type === 'fixed' ? `“${e.noun.ms}” is always ${e.fixed === 'm' ? 'masculine' : 'feminine'}.` : '') : (e.adj.ms === e.adj.fs ? `“${e.adj.ms}” is the same word for him or her.` : '')) : '';
-      h += `<h3>${SLOT_NAME[id]} · CHOOSE ONE</h3>${gridHTML(f, id)}<div class="fakenote" id="fakenote"></div><div class="samenote">${same}</div>`;
+      h += `<h3>${SLOT_NAME[id]} – CHOOSE ONE</h3>${gridHTML(f, id)}<div class="fakenote" id="fakenote"></div><div class="samenote">${same}</div>`;
     }
     t.innerHTML = h; t.hidden = false;
     const ty = $('typed'); if (ty) ty.focus();
@@ -242,7 +242,7 @@
   function renderTop() {
     const t = $('top'); $('mTyping').hidden = S.mode !== 'practice'; if (S.mode === 'practice' && !PH()) { t.innerHTML = ''; return; }
     if (S.mode === 'explore') {
-      t.innerHTML = `<button class="wordbox" id="pickbtn"><small>WORD · TAP TO CHANGE</small><b>${E().key}</b><span>${E().gloss}</span></button><button class="pill" id="shuf">🔀 Shuffle</button>`;
+      t.innerHTML = `<button class="wordbox" id="pickbtn"><small>WORD – TAP TO CHANGE</small><b>${E().key}</b><span>${E().gloss}</span></button><button class="pill" id="shuf">🔀 Shuffle</button>`;
       $('pickbtn').onclick = () => $('picklist').hidden = !$('picklist').hidden;
       $('shuf').onclick = () => { let n; do { n = Math.floor(Math.random() * ENTRIES.length); } while (n === S.idx); chooseEntry(n); };
     } else {
@@ -283,7 +283,7 @@
     redraw(); progress();
   });
   $('tray').addEventListener('keydown', ev => { if (ev.key === 'Enter') { const ok = document.querySelector('#tray [data-ok]'); if (ok) ok.click(); } });
-  $('picklist').innerHTML = ENTRIES.map((e, i) => `<button data-i="${i}"><b>${e.key}</b> · ${e.gloss}</button>`).join('');
+  $('picklist').innerHTML = ENTRIES.map((e, i) => `<button data-i="${i}"><b>${e.key}</b> – ${e.gloss}</button>`).join('');
   $('picklist').addEventListener('click', ev => { const b = ev.target.closest('[data-i]'); if (b) chooseEntry(+b.dataset.i); });
 
   function progress() {
@@ -359,7 +359,7 @@
     const info = Band.resolve({ correct: allRight, form: full, timedOut: !!timeUp });   // the whole phrase is ONE answer: the band, streak and instruments follow it
     ids.forEach(id => { if (res[id]) S.ok[id] = true; else S.bad[id] = true; });
     renderTray(); renderLine();
-    const bs = Band.state, score = `${bs.right} of ${bs.asked} phrases right · streak ${bs.streak}.`, band = (info.joined ? ` ${info.joined} the band.` : '') + (info.dropped ? ` ${info.dropped} dropped out.` : '');
+    const bs = Band.state, score = `${bs.right} of ${bs.asked} phrases right – streak ${bs.streak}.`, band = (info.joined ? ` ${info.joined} the band.` : '') + (info.dropped ? ` ${info.dropped} dropped out.` : '');
     const hint = (res.noun && !res.article && e.type === 'fixed') ? ` “${e.noun.ms}” always takes ${e.fixed === 'm' ? 'masculine' : 'feminine'} words; the English cannot tell you that.` : '';
     setResult(allRight ? `<b>${full} ✓</b><span>Every word right.${band} ${score}</span>` : `<b>${timeUp ? 'Time. ' : ''}Right answer: ${full}</b><span>${wrong.map(id => SLOT_NAME[id].toLowerCase()).join(', ')} ${wrong.length > 1 ? 'were' : 'was'} wrong.${hint}${band} ${score}</span>`);
     // After the red flash, put the right answer into each wrong slot, then move on by itself.

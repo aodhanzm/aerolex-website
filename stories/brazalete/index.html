@@ -1,20 +1,20 @@
 <!DOCTYPE html>
 
-<!-- Design-process story for the Brazalete. Copy rewrite 2026-11-18 from NZ's own account: the problem, a new passive versus active learning section, six design decisions, a before and after, and what is next. Draft wording for NZ's review, not published. -->
+<!-- Design-process story for The Conjugator. Copy rewrite 2026-11-18 from NZ's own account: the problem, a new passive versus active learning section, six design decisions, a before and after, and what is next. Draft wording for NZ's review, not published. -->
 <html lang="en">
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
 <meta content="#0b1720" name="theme-color"/>
 <!-- The words search engines and link previews show for this page. -->
-<title>How I turned a conjugation chart into a Spanish grammar wristband: the Brazalete design story</title>
-<meta content="The design story of the Brazalete, an interactive Spanish grammar tool: the problem, passive versus active learning, six decisions, a before and after, and what is still planned." name="description"/>
+<title>How I turned a conjugation chart into a Spanish grammar wristband: The Conjugator design story</title>
+<meta content="The design story of The Conjugator, an interactive Spanish grammar tool: the problem, passive versus active learning, six decisions, a before and after, and what is still planned." name="description"/>
 <link href="https://aerolex.dev/stories/brazalete/" rel="canonical"/>
 <!-- Link-preview tags (the title, sentence and picture shown when this page is shared on LinkedIn, X or in a message). -->
 <meta content="article" property="og:type"/>
 <meta content="AeroLex - Noah Zepter-Martínez" property="og:site_name"/>
 <meta content="How I turned a conjugation chart into a Spanish grammar wristband" property="og:title"/>
-<meta content="The design story of the Brazalete: six decisions behind an interactive Spanish grammar tool." property="og:description"/>
+<meta content="The design story of The Conjugator: six decisions behind an interactive Spanish grammar tool." property="og:description"/>
 <meta content="https://aerolex.dev/stories/brazalete/" property="og:url"/>
 <meta content="https://aerolex.dev/assets/og/story-brazalete.jpg" property="og:image"/>
 <meta content="1200" property="og:image:width"/>
@@ -22,25 +22,25 @@
 <meta content="A concept sheet of a brass wristband with a wheel of six coloured sections." property="og:image:alt"/>
 <meta content="summary_large_image" name="twitter:card"/>
 <meta content="How I turned a conjugation chart into a Spanish grammar wristband" name="twitter:title"/>
-<meta content="The design story of the Brazalete: six decisions behind an interactive Spanish grammar tool." name="twitter:description"/>
+<meta content="The design story of The Conjugator: six decisions behind an interactive Spanish grammar tool." name="twitter:description"/>
 <meta content="https://aerolex.dev/assets/og/story-brazalete.jpg" name="twitter:image"/>
 <!-- Browser-tab icons: a sharp vector one for modern browsers, a small picture for older ones, and one for phone home screens. -->
 <link href="/assets/portfolio/mark.svg" rel="icon" type="image/svg+xml"/>
 <link href="/assets/favicon/favicon-32.png" rel="icon" sizes="32x32" type="image/png"/>
 <link href="/assets/favicon/apple-touch-icon.png" rel="apple-touch-icon"/>
-<!-- Shared Brazalete styles, then the small shared script. -->
-<link href="/brazalete/ui/preview.css" rel="stylesheet"/><link href="/brazalete/ui/art.css" rel="stylesheet"/><link href="/brazalete/ui/reference.css" rel="stylesheet"/><link href="/brazalete/ui/button-alignment.css" rel="stylesheet"/><link href="/brazalete/ui/release.css" rel="stylesheet"/><script defer="" src="/brazalete/ui/site.js"></script></head>
-<body class="story-page" data-page="story" id="top"><header class="aero-bar"><a class="brand" href="/brazalete/"><span aria-hidden="true" class="drop"></span>Brazalete</a><nav aria-label="Story navigation"><a href="/brazalete/">Home</a><a aria-current="page" href="#main">Design story</a></nav><a class="secondary" href="/brazalete/use/">Use the Brazalete</a></header>
+<!-- Shared The Conjugator styles, then the small shared script. -->
+<link href="/brazalete/ui/preview.css" rel="stylesheet"/><link href="/brazalete/ui/art.css" rel="stylesheet"/><link href="/brazalete/ui/reference.css" rel="stylesheet"/><link href="/brazalete/ui/button-alignment.css" rel="stylesheet"/><link href="/brazalete/ui/release.css" rel="stylesheet"/><script defer="" src="/brazalete/ui/site.js?v=62"></script></head>
+<body class="story-page" data-page="story" id="top"><header class="aero-bar"><a class="brand" href="/brazalete/"><span aria-hidden="true" class="drop"></span>The Conjugator</a><nav aria-label="Story navigation"><a href="/brazalete/">Home</a><a aria-current="page" href="#main">Design story</a></nav><a class="secondary" href="/brazalete/use/">Use The Conjugator</a></header>
 <a class="skip-link" href="#main">Skip to content</a>
 <main class="page-main" id="main">
 <!-- The story's opening: what it is about, how long it takes to read, and jump links to each part. -->
 <header class="story-head"><div class="story-opening">
 <p class="eyebrow">Design story: game-based learning design</p>
 <h1>How I turned a conjugation chart into a Spanish grammar wristband</h1>
-<p class="lead">The Brazalete is a Spanish grammar tool for students who know the theory but struggle in execution.</p>
+<p class="lead">The Conjugator is a Spanish grammar tool for students who know the theory but struggle in execution.</p>
 <!-- Read time raised from 4 to 9 minutes because the story now carries the passive versus active section and six decisions. -->
 <p class="story-meta">A 9-minute read. Updated November 2026.</p>
-</div><img alt="A pearl-white Brazalete wristband" class="story-device" height="260" src="/brazalete/ui/landing-device.webp" width="210"/><ul aria-label="In this story" class="story-toc"><li><a class="secondary" href="#problem">The problem</a></li><li><a class="secondary" href="#learning">Passive and active</a></li><li><a class="secondary" href="#decisions">Six decisions</a></li><li><a class="secondary" href="#before-after">Before and after</a></li><li><a class="secondary" href="#devlog-story">The dev log</a></li><li><a class="secondary" href="#next">What’s next</a></li></ul></header>
+</div><img alt="A pearl-white grammar wristband" class="story-device" height="260" src="/brazalete/ui/landing-device.webp" width="210"/><ul aria-label="In this story" class="story-toc"><li><a class="secondary" href="#problem">The problem</a></li><li><a class="secondary" href="#learning">Passive and active</a></li><li><a class="secondary" href="#decisions">Six decisions</a></li><li><a class="secondary" href="#before-after">Before and after</a></li><li><a class="secondary" href="#devlog-story">The dev log</a></li><li><a class="secondary" href="#next">What’s next</a></li></ul></header>
 <!-- Part 1: the problem the tool answers, in NZ's own wording. -->
 <section aria-labelledby="problem-title" class="page-section" id="problem">
 <h2 id="problem-title">My students said they knew the theory, but still stumbled when it came time to use it</h2>
@@ -65,7 +65,7 @@
 <p>A 2006 study by Roediger and Karpicke put numbers on it. Students who tested themselves on the material remembered about 61% of it a week later. A control group that simply reread the material remembered about 40%.</p>
 <p>I trained as a scientist, so I turned the problem into a hypothesis. If I gave each student a short daily exercise that forced them to produce the forms we were learning, would their test scores go up?</p>
 <p>I tried the game with students at the tutoring company.</p><!-- Keep the classroom trial without an unverified exam comparison. -->
-<p class="aside">The 2006 study covers self-testing in general. It says nothing about the Brazalete, which is why I ran my own test.</p>
+<p class="aside">The 2006 study covers self-testing in general. It says nothing about The Conjugator, which is why I ran my own test.</p>
 <p class="aside">Dev log: Episode 1, “The wall of grammar”, and Episode 2, “Knowing isn’t using”. Both are coming soon on the <a href="/brazalete/#devlog">dev log</a>.</p>
 </div>
 </section>
@@ -87,7 +87,7 @@
 <figure class="history-figure"><a aria-label="Open the Skyrim door picture at full size" href="/assets/stories/brazalete/inspirations/skyrim-door.webp" rel="noopener" target="_blank"><img alt="A character in armor holding a glowing light before a large circular stone puzzle door carved with spirals and animal symbols" decoding="async" height="688" loading="lazy" src="/assets/stories/brazalete/inspirations/skyrim-door.webp" width="1100"/></a><figcaption>A Skyrim puzzle door in the Puzzle Door 4K texture mod. Skyrim belongs to Bethesda. Image: <a href="https://www.nexusmods.com/skyrimspecialedition/mods/13212" rel="noopener" target="_blank">Puzzle Door 4K on Nexus Mods</a>.</figcaption></figure>
 </div>
 <p>I made the concept below with ChatGPT’s image generator, from a written description. I also built a rough working version in the browser. I wanted to know one thing before spending anything on art: is it fun to use?</p>
-<p>I designed the Brazalete for <a href="/stories/the-scene/">The Scene</a>, a Spanish-learning game. A character who forgets a word can’t pull out a grammar table without breaking the scene, so the table lives on something stylish the player wears.</p>
+<p>I designed The Conjugator for <a href="/stories/the-scene/">The Scene</a>, a Spanish-learning game. A character who forgets a word can’t pull out a grammar table without breaking the scene, so the table lives on something stylish the player wears.</p>
 <p class="aside">Dev log: Episode 3, “Finding its shape”. Coming soon on the <a href="/brazalete/#devlog">dev log</a>.</p>
 </div>
 </div>
@@ -171,7 +171,7 @@
 <ul>
 <li>Episode 1, “The wall of grammar”: why Spanish grammar stops learners, and why I built a tool.</li>
 <li>Episode 2, “Knowing isn’t using”: charts, streaks, and what practice has to do instead.</li>
-<li>Episode 3, “Finding its shape”: why the Brazalete is something you wear and turn.</li>
+<li>Episode 3, “Finding its shape”: why The Conjugator is something you wear and turn.</li>
 <li>Episode 4, “Why the wheel has six sections”: a place for every person.</li>
 </ul>
 <p>More episodes follow, one decision at a time. They’ll collect on the <a href="/brazalete/#devlog">dev log page</a> as each one goes up.</p>
@@ -180,7 +180,7 @@
 <!-- Part 5: honest status and what comes next. -->
 <section aria-labelledby="next-title" class="page-section" id="next">
 <!-- 2026-11-19: reworded. The old note said "earlier version" and clashed with the "On this site now" list. -->
-<p class="status-note">The pictures in this story show earlier versions of the device. The current Brazalete has a new pearl-white look, and you can try it on the Use the Brazalete page.</p>
+<p class="status-note">The pictures in this story show earlier versions of the device. The current version of The Conjugator has a new pearl-white look, and you can try it on the practice page.</p>
 <h2 id="next-title">Built and planned</h2>
 <div class="built-planned">
 <div>
@@ -191,7 +191,7 @@
 <li>Seven optional walkthroughs that use the device.</li>
 <li>The switch between tú and vos, and a separate vosotros form.</li>
 </ul>
-<p style="margin-top:14px"><a href="/brazalete/">Try the Brazalete</a>. It’s free and needs no account.</p>
+<p style="margin-top:14px"><a href="/brazalete/">Try The Conjugator</a>. It’s free and needs no account.</p>
 </div>
 <div>
 <span class="tag tag-planned">Planned</span>
@@ -213,7 +213,7 @@
 </div>
 </section>
 <!-- Ways onward: the tool, the Scene pages, then the other projects. The small labels and arrows were removed. -->
-<a class="next-card" href="/brazalete/use/"><span><strong>The Brazalete tool</strong></span></a>
+<a class="next-card" href="/brazalete/use/"><span><strong>The Conjugator tool</strong></span></a>
 <a class="next-card" href="/stories/the-scene/" style="margin-top:18px"><span><strong>The Scene design story</strong></span></a>
 <a class="next-card" href="/the-scene/" style="margin-top:18px"><span><strong>The world of The Scene</strong></span></a>
 <a class="next-card" href="/sanctum/about/" style="margin-top:18px"><span><strong>The Sanctum design story</strong></span></a>

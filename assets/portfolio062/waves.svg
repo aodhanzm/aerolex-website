@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360" viewBox="0 0 640 360" fill="none" stroke="#fff9d8" stroke-linecap="round"><!-- A few hand-drawn highlights for the painted sea. -->
+<path d="M22 37q35 3 66-1M265 67q39-5 72-1M373 23q18 2 38-1M501 96q45-5 90-1M171 315q52 2 101-1M361 291q26-5 81 0M115 166q39-5 81-2M426 184q56-7 103 1M9 273q51 3 90-1M313 207q17-2 37 0M290 346q26-5 60-2" stroke-width="2.4" opacity=".8"/><!-- Long highlights between the shallows. -->
+<path d="M50 44h31m11-7h14M217 72h21M250 80q10 3 55 0M471 100h16M532 104q12-2 27 0M143 171h33m9 0h8M435 192q26 3 40 0M478 194h17M40 280h21M391 302h21M222 322h21M567 244h25M35 83h18M511 30h43M185 40h31M331 170h40M23 215h29" stroke-width="1.7" opacity=".78"/><!-- Shorter marks lift and fade separately. -->
+<path d="M50 144q30-4 60-1M450 235q12-3 44 0M205 211q25-4 65-1M581 314q14 1 43-1M104 295q12 2 29-1M335 115q10 3 72 0M237 27h47" stroke="#528f94" stroke-width="1.9" opacity=".48"/><!-- Faint ripples on the shaded sides. -->
+</svg>

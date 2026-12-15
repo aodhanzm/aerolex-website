@@ -19,7 +19,7 @@
   // retype them. This list now holds only what the page can't hold: each clearing's backdrop picture and where it is centred on phones.
   const worlds = [
     // The Brazalete's backdrop: NZ's original brazalete concept art (device close-up, edges blended into a dark background).
-    { name: 'The Brazalete', image: '/assets/forest/brazalete-clearing-v1.webp', mobileFocus: '42%',
+    { name: 'The Conjugator', image: '/assets/forest/brazalete-clearing-v1.webp', mobileFocus: '42%', // Keep the new public name and the original practice address.
       imageLabel: 'A brass and enamel wristband with a glowing wheel of coloured segments for choosing verb forms' },
     // The Sanctum's backdrop: compressed copy of the clearing picture (2026-11-12).
     { name: 'The Sanctum', image: '/assets/forest/the-sanctum-clearing-v1.webp', mobileFocus: '30%',
