@@ -1,5 +1,5 @@
 @font-face{font-family:Laguna;src:url('/la-laguna/LuckiestGuy-Regular.ttf') format('truetype');font-display:swap} /* Use La Gruta's local title face from the first episode. */
-body.mvp{background-color:#fbf0d9;background-image:linear-gradient(#fff9eb99,#fff9eb99),url('/assets/atlas-art/paper-tile.webp')} /* Lighten the existing paper to match the private mural review. */
+/* Use the same painted paper as My Story. */
 .mvp-brand img{width:clamp(68px,7vw,100px)} /* Use the larger airship across the two reviewed pages. */
 .episode{width:min(1240px,100% - 48px);border-top:1px solid #ad8c6066} /* Keep the same generous paper margins on laptops. */
 .spread{display:grid;grid-template-columns:1.15fr 1fr;gap:0 clamp(28px,5vw,76px);grid-template-areas:'art intro' 'art words';padding:clamp(36px,6vh,80px) 0 42px} /* Let the mural sit against the full story column. */

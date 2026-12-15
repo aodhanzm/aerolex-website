@@ -7,7 +7,7 @@
   const lifetime = 365 * 86400000; // Remember the visitor's choice on this browser for one year.
   const pages = new Map(Object.entries({ // Only these launch pages have permission to measure a visit.
     '/': 'Home', '/projects/': 'Projects', '/about/': 'My Story', '/contact/': 'Contact', // The four navigation destinations.
-    '/resume/': 'Résumé', '/cv/': 'CV', '/privacy/': 'Privacy', // The career documents and the privacy notice.
+    '/resume/': 'Resume', '/cv/': 'CV', '/privacy/': 'Privacy', // The career documents and the privacy notice.
     '/la-rutina/': 'La Laguna', '/la-laguna/': 'La Laguna' // The source address and its intended public address.
   })); // A retired story, tool, reviewer or game route is deliberately absent.
   const path = location.pathname.replace(/\/index\.html$/, '/').replace(/([^/])$/, '$1/'); // Use the canonical landing path in reports.
