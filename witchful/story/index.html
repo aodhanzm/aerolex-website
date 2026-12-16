@@ -7,7 +7,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="canonical" href="https://aerolex.dev/witchful/story/">
-<meta name="theme-color" content="#19131f">
+<meta name="theme-color" content="#f1e9fa"><meta name="description" content="How I built Witchful for a client learning astrology, from a 3D solar system to a tarot cloth she could share with friends."><!-- Give the public page its own search summary. -->
 <title>The design of Witchful – AeroLex</title>
 <link rel="stylesheet" href="/assets/mvp.css?v=portfolio-feedback-1">
 <link rel="stylesheet" href="/witchful/product.css?v=20261214-stable">
@@ -25,8 +25,8 @@
 <link rel="icon" type="image/png" href="/assets/favicon/airship-58.png"><link rel="apple-touch-icon" href="/assets/favicon/apple-touch-icon.png?v=58"><!-- Use the same ship on new and bookmarked tabs. -->
 <link rel="stylesheet" href="/assets/portfolio061/paper.css?v=61"><!-- Apply the preview to this public page only. -->
 <link rel="stylesheet" href="/assets/portfolio061/brand.css?v=61"><!-- Match the ink to the original AeroLex airship. -->
-<link rel="stylesheet" href="/assets/portfolio062/friends.css?v=62"><!-- Style only the final design example. --></head>
-<body id="top">
+<link rel="stylesheet" href="/assets/portfolio062/friends.css?v=62"><!-- Style only the final design example. --><link rel="stylesheet" href="/assets/linen64/witchful.css?v=66"><!-- Keep the board materials consistent across the portfolio. --></head>
+<body class="linen64" id="top">
 <a class="skip" href="#main">Skip to content</a>
 <header class="mast"><div class="wrap">
   <a class="brand" href="/" aria-label="AeroLex map"><img src="/assets/brand/aerolex-airship-b.webp" alt="" width="150" height="49">AeroLex</a><!-- Use the same brand across the story and its public entrance. -->
@@ -36,61 +36,57 @@
 <article class="story wrap">
 <header class="opening">
 <a class="back" href="/witchful/">← Witchful</a>
-<h1>Designing <em>Witchful</em></h1>
+<h1>Designing <img src="/assets/linen64/wordmark.png" alt="Witchful"></h1><!-- Keep the original lettering and give screen readers the same title. -->
 
 
-<nav aria-label="In this story"><a href="#celestial">Celestial Realm</a><a href="#dome">Constellation Dome</a><a href="#cloth">Reading Cloth</a><a href="#archive">Archive</a><a href="#friends">Friends and privacy</a><!-- Make the privacy chapter directly reachable. --></nav>
+<nav aria-label="Chapters"><a href="#celestial">Celestial Realm</a><a href="#dome">Constellation Dome</a><a href="#cloth">Reading Cloth</a><a href="#archive">Archive</a><a href="#friends">Growing the coven</a></nav><!-- Each chapter remains a normal deep link. -->
 
 <!--Jump straight to the selected part of the design.--></header>
 <section aria-labelledby="celestial-title" class="chapter" id="celestial">
 <div class="explanation">
 <p aria-hidden="true" class="label">01</p>
 <h2 id="celestial-title">The Celestial Realm</h2>
-<p>My client wanted to know what it meant to have Saturn in Aries. They also wanted to <em>see</em> it. I put a model of the solar system next to a birth chart and gave them the same clock.</p>
-<p>Change the date. On the chart, the inner ring stays where it was at birth. The outer ring moves with the planets in the model.</p>
+<p>My client wanted to see what it meant to have Saturn in Aries, or for two planets in her chart to form a trine. She asked me to build a 3D model of the solar system.</p><!-- Tell the client’s story beside the working example. -->
+<p>I started with the Sun, the Moon and the planets you’d typically look at in modern astrology. Then I added a panel that slides in from the right with her birth chart. She could look at the planets in the model and see the 120° angle of a trine on the chart beside it.</p><!-- Tell the client’s story beside the working example. -->
 </div>
-<a class="capture" href="/witchful/story/celestial-dec14.webp">
-<img alt="A model of the solar system beside a fictional birth chart, with the sky at the chosen time in the outer ring." fetchpriority="high" height="900" src="/witchful/story/celestial-dec14.webp" width="1440"/>
-<span>Enlarge Celestial Realm <b aria-hidden="true">↗</b></span>
+<a class="capture" href="/witchful/story/celestial-day66.webp"><!-- Use the guest capture with the new daylight controls. -->
+<img alt="A model of the solar system beside a fictional birth chart, with the sky at the chosen time in the outer ring." fetchpriority="high" height="900" src="/witchful/story/celestial-day66.webp" width="1440"/><!-- Use the guest capture with the new daylight controls. -->
 </a>
 </section>
 <section aria-labelledby="dome-title" class="chapter" id="dome">
 <div class="explanation">
 <p aria-hidden="true" class="label">02</p>
 <h2 id="dome-title">The Constellation Dome</h2>
-<p>The model gives you a vantage point I suspect very few of us will ever have. What would you see if you put your feet back on the ground?</p>
-<p>In the Dome you can pick a place and an hour. Find Orion and trace the outline of the hunter. Now look for the three stars of his belt. Which did you recognise first?</p>
+<p>My client also wanted to see the sky from where she was standing. To show her what her ascendant meant, I wanted her to be able to face east and see which sign was rising over the horizon.</p><!-- Tell the client’s story beside the working example. -->
+<p>In the Dome you can trace the constellations of the zodiac and compare the planets’ positions with the houses in your chart. Go back a few hours and watch the horizon move. Go forward a few months and you can see which constellations are visible that season.</p><!-- Tell the client’s story beside the working example. -->
 </div>
-<a class="capture" href="/witchful/story/dome-dec14.webp">
-<img alt="Orion and its stars marked against the sky from Thessaloniki in the Constellation Dome." height="900" loading="lazy" src="/witchful/story/dome-dec14.webp" width="1440"/>
-<span>Enlarge Constellation Dome <b aria-hidden="true">↗</b></span>
+<a class="capture" href="/witchful/story/dome-day65.webp"><!-- Use the guest capture with the new daylight controls. -->
+<img alt="Orion and its stars marked against the sky from Thessaloniki in the Constellation Dome." height="900" loading="lazy" src="/witchful/story/dome-day65.webp" width="1440"/><!-- Use the guest capture with the new daylight controls. -->
 </a>
 </section>
 <section aria-labelledby="cloth-title" class="chapter" id="cloth">
 <div class="explanation">
 <p aria-hidden="true" class="label">03</p>
 <h2 id="cloth-title">The Reading Cloth</h2>
-<p>There are six cards in this reading. How many groups do you see? The gap down the middle tells you something about how the reader laid them out. So does the direction of the Hermit.</p>
-<p>I wanted to keep that arrangement intact. When you reopen the reading, the cards go back to their places on the cloth. The question you asked sits just below the arc of planets.</p>
+<p>My client wanted to keep a record of her tarot readings the way she’d laid them out on the table. We liked the idea of making a collage on a cloth. Even the space she’d left between two cards told her something about how she’d read them.</p><!-- Tell the client’s story beside the working example. -->
+<p>You can write on a slip of paper or record what came to mind when you pulled a card. I used little crystals to mark the recordings and link back to earlier readings. You can come back to the same cloth and keep adding to it.</p><!-- Tell the client’s story beside the working example. -->
 </div>
-<a class="capture" href="/witchful/story/cloth-dec14.webp">
-<img alt="A six-card spread with two marked pairs. The reversed Hermit sits below the Star." height="900" loading="lazy" src="/witchful/story/cloth-dec14.webp" width="1440"/>
-<span>Enlarge Reading Cloth <b aria-hidden="true">↗</b></span>
+<a class="capture" href="/witchful/story/cloth-day65.webp"><!-- Use the guest capture with the new daylight controls. -->
+<img alt="A six-card spread with two marked pairs. The reversed Hermit sits below the Star." height="900" loading="lazy" src="/witchful/story/cloth-day65.webp" width="1440"/><!-- Use the guest capture with the new daylight controls. -->
 </a>
 </section>
 <section aria-labelledby="archive-title" class="chapter" id="archive">
 <div class="explanation">
 <p aria-hidden="true" class="label">04</p>
 <h2 id="archive-title">The Archive</h2>
-<p>When the same card turns up twice, I might want to look up what it means. I might also want to remember who taught me to read it that way. Those are two different things to go looking for.</p>
-<p>I gave them separate places on the shelves. In the astrology section, I wanted to be able to go from a question about Mercury to a picture of the planet and a few words to remember it by.</p>
+<p>Part of the reason she’d asked me to build Witchful was that she was learning astrology. If she came across a term in her birth chart, she wanted to be able to look it up right there.</p><!-- Tell the client’s story beside the working example. -->
+<p>I put the planets, houses and signs together in the Archive. There’s also a guide to the tarot cards and an introduction to numerology.</p><!-- Tell the client’s story beside the working example. -->
 </div>
-<a class="capture" href="/witchful/story/archive-dec14.webp">
-<img alt="The Archive open to ten illustrated entries for the Sun, Moon and planets." height="900" loading="lazy" src="/witchful/story/archive-dec14.webp" width="1440"/>
-<span>Enlarge Archive <b aria-hidden="true">↗</b></span>
+<a class="capture" href="/witchful/story/archive-day65.webp"><!-- Use the guest capture with the new daylight controls. -->
+<img alt="The Archive open to ten illustrated entries for the Sun, Moon and planets." height="900" loading="lazy" src="/witchful/story/archive-day65.webp" width="1440"/><!-- Use the guest capture with the new daylight controls. -->
 </a>
 </section>
-<section class="chapter" id="friends" aria-labelledby="friends-title"><div class="explanation"><p class="label" aria-hidden="true">05</p><h2 id="friends-title">Meeting other witches</h2><p>Suppose I meet another witch and we get to talking about the Hermit. I’d like to show her where he turned up in my spread. I’d rather keep the question I asked to myself.</p><p>I designed two separate steps. We become friends when one of us accepts the other’s request. Then I can send her a reading. I can leave out the question, check the preview and decide whether she can add a note. My Grimoire stays private.</p><p>For a Story, I wanted to show where I’d left a voice note without putting my voice online. I can choose to include a little microphone in the still image. The recording stays out. A personal photo only goes into an export if I choose to include it.</p></div><figure class="exchange62"><div class="pair62"><img src="/witchful/guest/art/tarot/maj-9.webp" alt="The Hermit" width="300" height="513" loading="lazy"><img src="/witchful/guest/art/tarot/maj-17.webp" alt="The Star" width="300" height="517" loading="lazy"><svg class="marker62" aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><rect x="11" y="2" width="10" height="17" rx="5"/><path d="M7 14a9 9 0 0 0 18 0M16 23v6m-5 0h10"/></svg></div><figcaption>The microphone marks a voice note. This picture contains no audio.<small>Card illustrations by Pamela Colman Smith, 1909.<br>Rider–Waite–Smith</small></figcaption></figure></section><!-- Illustrate a choice without disclosing a real reading. --><div class="return">
+<section class="chapter" id="friends" aria-labelledby="friends-title"><div class="explanation"><p class="label" aria-hidden="true">05</p><h2 id="friends-title">Growing the coven</h2><p>She wanted to share readings with friends. I might want to show somebody the cards I pulled and keep the question I asked to myself.</p><p>When you send a reading to a friend, you choose which parts to include and whether they can reply. You can check the preview before you send it. The rest of your journal stays private.</p></div><figure class="exchange62"><div class="pair62"><img src="/witchful/guest/art/tarot/maj-9.webp" alt="The Hermit" width="300" height="513" loading="lazy"><img src="/witchful/guest/art/tarot/maj-17.webp" alt="The Star" width="300" height="517" loading="lazy"><svg class="marker62" aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><rect x="11" y="2" width="10" height="17" rx="5"/><path d="M7 14a9 9 0 0 0 18 0M16 23v6m-5 0h10"/></svg></div><figcaption>The microphone marks a voice note. This picture contains no audio.<small>Card illustrations by Pamela Colman Smith, 1909.<br>Rider–Waite–Smith</small></figcaption></figure></section><!-- Illustrate a choice without disclosing a real reading. --><div class="return">
 <div class="actions">
 <a class="button" href="https://app.aerolex.dev/witchful/enter/">Open Witchful</a>
 <a class="button quiet" href="/witchful/">About Witchful</a>
@@ -103,5 +99,6 @@
   <span>Designed and built by <a href="/about/">Noah Zepter-Martínez</a></span>
   <nav aria-label="Footer"><a href="/privacy/#witchful">Witchful privacy</a><a href="#top">Back to top ↑</a></nav>
 </div></footer>
+<script src="/assets/linen64/story66.js" defer></script><!-- A second tap or Escape brings readers back to their place. -->
 </body>
 </html>
