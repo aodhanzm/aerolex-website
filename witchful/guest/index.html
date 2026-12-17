@@ -28,14 +28,30 @@
         /* storage blocked: the stylesheet's defaults apply */
       }
     </script>
-    <script type="module" crossorigin src="/witchful/guest/assets/index-BsqWgA_a.js"></script>
+    <script type="module" crossorigin src="/witchful/guest/assets/index-DG9kNFPR.js"></script>
     <link rel="modulepreload" crossorigin href="/witchful/guest/assets/rolldown-runtime-XKyaHtl9.js">
-    <link rel="modulepreload" crossorigin href="/witchful/guest/assets/SkyFieldNotes-D_0iPe8o.js">
-    <link rel="modulepreload" crossorigin href="/witchful/guest/assets/three.module-BNzm51oK.js">
+    <link rel="modulepreload" crossorigin href="/witchful/guest/assets/guest-DoAflp-R.js">
+    <link rel="modulepreload" crossorigin href="/witchful/guest/assets/esMX-D5cBS1ap.js">
+    <link rel="modulepreload" crossorigin href="/witchful/guest/assets/react-BdmHECUP.js">
+    <link rel="modulepreload" crossorigin href="/witchful/guest/assets/react-DQW-3TyJ.js">
+    <link rel="modulepreload" crossorigin href="/witchful/guest/assets/jsx-runtime-BDV73BHf.js">
+    <link rel="modulepreload" crossorigin href="/witchful/guest/assets/SkyFieldNotes-CrnooBYB.js">
+    <link rel="modulepreload" crossorigin href="/witchful/guest/assets/PlaceSearch-DQ2csBLM.js">
+    <link rel="modulepreload" crossorigin href="/witchful/guest/assets/import-wrapper-C5IgI3yM.js">
+    <link rel="modulepreload" crossorigin href="/witchful/guest/assets/preload-helper-DI_MaK95.js">
+    <link rel="modulepreload" crossorigin href="/witchful/guest/assets/account-BAt9hDTi.js">
+    <link rel="modulepreload" crossorigin href="/witchful/guest/assets/positionAt-BkdFLsKD.js">
+    <link rel="modulepreload" crossorigin href="/witchful/guest/assets/chart-q1HYa0Xx.js">
+    <link rel="modulepreload" crossorigin href="/witchful/guest/assets/store-Bxgq1VsF.js">
+    <link rel="modulepreload" crossorigin href="/witchful/guest/assets/luxon-CnRqhQiE.js">
+    <link rel="modulepreload" crossorigin href="/witchful/guest/assets/sky-B92rm7En.js">
+    <link rel="modulepreload" crossorigin href="/witchful/guest/assets/clockTime-NfxIsYrJ.js">
+    <link rel="modulepreload" crossorigin href="/witchful/guest/assets/transits-DWLjFVKT.js">
+    <link rel="modulepreload" crossorigin href="/witchful/guest/assets/bodyColors-CZgn1dCb.js">
     <link rel="modulepreload" crossorigin href="/witchful/guest/assets/browser-D1MBlXh4.js">
-    <link rel="modulepreload" crossorigin href="/witchful/guest/assets/Readings-CqK3bvAt.js">
+    <link rel="modulepreload" crossorigin href="/witchful/guest/assets/Readings-CWfbOkxA.js">
     <link rel="stylesheet" crossorigin href="/witchful/guest/assets/Readings-CjVax4EI.css">
-    <link rel="stylesheet" crossorigin href="/witchful/guest/assets/index-CWcGg-7S.css">
+    <link rel="stylesheet" crossorigin href="/witchful/guest/assets/index-D-mNtLH7.css">
   </head>
   <body>
     <div id="root"></div><!-- This layer paints before the app loads and vanishes once the room is ready. -->
@@ -73,6 +89,8 @@
   @media(max-height:475px) { #wf-opening { grid-template-columns:auto auto; align-items:center; gap:0; } #wf-opening .wl-stage { scale:.78; } } /* Put the mark beside the moving picture in landscape. */
   :root[data-motion="reduce"] #wf-opening,:root[data-motion="reduce"] #wf-opening *,:root[data-motion="reduce"] #wf-opening *::after { animation:none!important; transition:none; } /* The saved setting also keeps the opening still. */
   @media(prefers-reduced-motion:reduce) { #wf-opening,#wf-opening *,#wf-opening *::after { animation:none!important; transition:none; } #wf-opening .deck b { rotate:var(--a); } #wf-opening .moon::after { translate:-112% 0; } } /* Show the finished picture for reduced motion. */
+  html[data-appearance="day"] #wf-opening,html[data-opening67="day"]:not([data-appearance]) #wf-opening{background:#f1ebf8;color:#301b40} /* Match the destination even while the sky is being calculated. */
+  html[data-appearance="day"] #wf-opening .wl-mark img[alt="Witchful"],html[data-opening67="day"]:not([data-appearance]) #wf-opening .wl-mark img[alt="Witchful"]{filter:brightness(.18) sepia(.6) hue-rotate(235deg)} /* Use a dark signature on the lilac page. */
 </style>
 <div id="wf-opening" role="status"> <!-- Start before React and the sky calculator. -->
   <div class="wl-stage" aria-hidden="true"> <!-- Choose one scene, all decorative. -->
@@ -92,6 +110,7 @@
   (() => { // Keep the startup details separate from the room itself.
     const screen = document.getElementById("wf-opening"); // Show this layer only until the first room is ready.
     try { // Respect an explicit choice even before the language module loads.
+      if(!location.pathname.includes("/guest/"))document.documentElement.dataset.opening67=JSON.parse(localStorage.getItem("astro-map:display")||"{}").appearance||"night"; // Respect an existing display choice without opening a personal book.
       const lang=new URLSearchParams(location.search).get("lang") || (location.pathname.includes("/guest/")?null:localStorage.getItem("witchful:language")) || navigator.languages?.[0] || navigator.language; // The sample leaves no preference on this device.
       if(/^es(?:-|$)/i.test(lang)){screen.querySelector(".wl-mark span").textContent="Abriendo…";document.documentElement.lang="es-MX";} // Localize the cover immediately.
     } catch { /* Continue opening when web storage is unavailable. */ }
