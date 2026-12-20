@@ -28,7 +28,7 @@
         /* storage blocked: the stylesheet's defaults apply */
       }
     </script>
-    <script type="module" crossorigin src="/witchful/guest/assets/index-B-rmPC0q.js"></script>
+    <script type="module" crossorigin src="/witchful/guest/assets/index-Bf6t_4mM.js"></script>
     <link rel="modulepreload" crossorigin href="/witchful/guest/assets/rolldown-runtime-XKyaHtl9.js">
     <link rel="modulepreload" crossorigin href="/witchful/guest/assets/guest-DoAflp-R.js">
     <link rel="modulepreload" crossorigin href="/witchful/guest/assets/esMX-D5cBS1ap.js">
@@ -39,7 +39,7 @@
     <link rel="modulepreload" crossorigin href="/witchful/guest/assets/PlaceSearch-CUtCUEkW.js">
     <link rel="modulepreload" crossorigin href="/witchful/guest/assets/import-wrapper-C5IgI3yM.js">
     <link rel="modulepreload" crossorigin href="/witchful/guest/assets/preload-helper-DI_MaK95.js">
-    <link rel="modulepreload" crossorigin href="/witchful/guest/assets/account-DY4De6mp.js">
+    <link rel="modulepreload" crossorigin href="/witchful/guest/assets/account-ow-mLrnA.js">
     <link rel="modulepreload" crossorigin href="/witchful/guest/assets/positionAt-BkdFLsKD.js">
     <link rel="modulepreload" crossorigin href="/witchful/guest/assets/chart-q1HYa0Xx.js">
     <link rel="modulepreload" crossorigin href="/witchful/guest/assets/store-V3so8hNd.js">
@@ -49,7 +49,7 @@
     <link rel="modulepreload" crossorigin href="/witchful/guest/assets/transits-DWLjFVKT.js">
     <link rel="modulepreload" crossorigin href="/witchful/guest/assets/bodyColors-CZgn1dCb.js">
     <link rel="modulepreload" crossorigin href="/witchful/guest/assets/browser-D1MBlXh4.js">
-    <link rel="modulepreload" crossorigin href="/witchful/guest/assets/Readings-EsudIYS3.js">
+    <link rel="modulepreload" crossorigin href="/witchful/guest/assets/Readings-DrfNTr_d.js">
     <link rel="stylesheet" crossorigin href="/witchful/guest/assets/Readings-CjVax4EI.css">
     <link rel="stylesheet" crossorigin href="/witchful/guest/assets/index-BBYPQCC_.css">
   </head>
@@ -152,7 +152,17 @@
       screen.addEventListener("click",finish,{once:true}); // A tap skips the rest once the room is usable.
     }); // End the first-render observer.
     observer.observe(root,{childList:true,subtree:true,attributes:true,attributeFilter:["data-opening-book"]}); // A failed restore must reveal the retry controls.
-    setTimeout(() => { if (screen.isConnected && (!root.firstElementChild || root.querySelector("[data-opening-book]"))) { screen.querySelector(".wl-mark span").textContent="Still waiting. Tap to reload."; screen.onclick=()=>location.reload(); } },20000); // Offer a retry on a failed script download.
+    setTimeout(() => { // Give a stalled start a clear action that works with touch and keyboard.
+      if(!screen.isConnected || (root.firstElementChild && !root.querySelector("[data-opening-book]")))return; // A ready room will reveal itself normally.
+      const message=screen.querySelector(".wl-mark span"); // Keep the brand and loading art in place.
+      const spanish=document.documentElement.lang.startsWith("es"); // Follow the language selected at startup.
+      message.textContent=spanish?"Witchful tarda en abrir.":"Witchful is taking too long to open."; // Explain why there is a new button.
+      const retry=document.createElement("button"); // Use a real focusable control, including for screen readers.
+      retry.type="button"; // Retrying never submits an underlying form.
+      retry.textContent=spanish?"Volver a intentar":"Try again"; // Keep the action clear.
+      retry.addEventListener("click",()=>location.reload()); // Retain the current URL and browser data.
+      screen.append(retry); // Put the retry beside the loading status.
+    },20000); // Let the account request finish or reach its own error first.
   })(); // End this opening.
 </script>
 
